@@ -43,7 +43,7 @@ svg{display:block;flex-shrink:0}
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .topin{display:flex;align-items:center;gap:22px;height:66px}
 .brand{display:flex;align-items:center;gap:9px;color:var(--navy);text-decoration:none!important;white-space:nowrap}
-.brand svg{width:40px;height:auto}.brand b{font-size:1.5rem;font-weight:800;line-height:1}
+.brand svg{width:46px;height:auto}.brand b{font-size:1.5rem;font-weight:800;line-height:1}
 .brand span{display:block;font-size:.72rem;color:var(--muted);font-weight:500;line-height:1.2;margin-top:3px}
 nav.main{display:flex;gap:4px;height:100%;align-items:stretch;flex:1;overflow-x:auto;scrollbar-width:none}
 nav.main::-webkit-scrollbar{display:none}
@@ -87,11 +87,44 @@ main{padding:20px 0 30px;min-height:72vh}
 .fields label>input,.fields label>select,.fields label>textarea{font-weight:500;width:100%}
 .fields .full{grid-column:1/-1}
 .check{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
+[hidden]{display:none!important}
 .check input{width:auto!important}
 .hint{font-size:.85rem;color:var(--muted);font-weight:500}
 .notice{display:flex;gap:10px;align-items:flex-start;padding:12px 15px;border-radius:11px;background:#E8F5F3;color:#0B5C57;line-height:1.75;font-size:.93rem}
 .notice svg{margin-top:4px}.notice.warn{background:#FFF4E2;color:#7A4B05}.notice.err{background:#FBEAEE;color:#8A2F43}
 .notice a,.notice .link{color:inherit;text-decoration:underline}
+details>summary{cursor:pointer;font-weight:700;color:#0B5C57;padding:6px 0;list-style:none;display:flex;align-items:center;gap:9px}details>summary::-webkit-details-marker{display:none}details>summary::before{content:'';flex:none;width:7px;height:7px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}details[open]>summary::before{transform:rotate(-45deg)}
+details>summary:focus-visible{outline:3px solid #17A398;outline-offset:2px;border-radius:6px}
+button.link{text-decoration:underline;font-weight:700;cursor:pointer}
+.kpi.bad b{color:#9B2C3F}.kpi.warn b{color:#8A5A0A}
+.kpis.bi-k{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}.bi-k .kpi{padding:9px 12px}.bi-k .kpi b{font-size:1.25rem}
+.bi-tb td{vertical-align:top}.bi-tb input{min-width:70px;max-width:130px;height:36px}.bi-tb select{min-width:170px}.bi-tb tr.skip td{opacity:.5}
+.bi-names{display:grid;gap:6px}.bi-names div{display:flex;gap:10px;font-size:.9rem;line-height:1.7}.bi-names b{min-width:70px}
+.bi-why{margin:0;padding-inline-start:20px;line-height:1.9}
+.cp-src{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;color:#0B5C57}.cp-src svg{margin-top:4px;flex:none}.cp-src div{display:grid;gap:2px}.cp-src span{font-size:.82rem;color:#4E6169}.cp-src small{color:#4E6169}
+.fp-resume{margin:22px 28px 0;background:#fff;border-radius:18px;box-shadow:0 10px 28px #3b4a7a14;padding:18px 26px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px 26px}
+.fp-resume .rs-h{display:flex;align-items:center;gap:10px;color:var(--petrol);padding-inline-end:22px;border-inline-end:1.5px solid var(--line);align-self:stretch}
+.fp-resume .rs-h h2{font-size:1.08rem;font-weight:700;margin:0;color:var(--petrol)}
+.fp-resume .rs-b{display:grid;gap:2px;min-width:0}.fp-resume .rs-b b{font-size:1.05rem;color:var(--ink)}.fp-resume .rs-b span{color:#4E6169;font-size:.9rem}.fp-resume small{color:#6A7D88;font-size:.82rem}
+.rs-p{height:7px;background:#E6EEF2;border-radius:9px;overflow:hidden;max-width:380px;margin-top:6px}.rs-p i{display:block;height:100%;background:linear-gradient(270deg,#17A398,#9C8FE0);border-radius:9px}
+.fp-resume .rs-a{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:980px){.fp-resume{grid-template-columns:1fr;margin-inline:16px}.fp-resume .rs-h{border:0;padding:0}.fp-resume .rs-a{justify-content:flex-start}}
+@media (max-width:760px){.fp-resume{margin:14px 8px 0;padding:14px 16px}.fp-resume .rs-a .btn{flex:1 1 100%;justify-content:center}}
+.flash{animation:flash 2.4s ease-out}@keyframes flash{0%,55%{background:#FFF1CC;box-shadow:inset 0 0 0 2px #E3AC4C}100%{background:transparent;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;background:#FFF1CC}}
+.rv-sum{display:flex;gap:10px;flex-wrap:wrap}.rv-sum span{border-radius:10px;padding:6px 12px;font-size:.92rem;background:#F3F7FA}.rv-sum b{font-size:1.1rem;margin-inline-end:4px}
+.rv-sum .e{background:#FBEAEE;color:#8A2F43}.rv-sum .w{background:#FFF4E2;color:#7A4B05}.rv-sum .s{background:#E8F5F3;color:#0B5C57}
+.rvw{margin-top:16px}.rvw h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 8px}.rvw ul{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.rvw li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #E6EEF2;line-height:1.7;font-size:.93rem}.rvw li:last-child{border-bottom:0}.rvw li .btn{flex:none}
+.rvw-err h3{color:#8A2F43}.rvw-warn h3{color:#7A4B05}.rvw-sug h3{color:#0B5C57}.rvw-err li{background:#FFF8F9}
+@media (max-width:760px){.rvw li{flex-direction:column;align-items:stretch}}
+tr.flash td{animation:flash 2.4s ease-out}
+.rinc{margin:2mm 0 0;padding:1.6mm 3mm;border:1px solid #E9C98A;background:#FFF7E8;color:#7A4B05;border-radius:2mm;font-size:9pt;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.saved .svl{display:none}
+@media screen and (min-width:901px) and (max-width:1380px){nav.main a .lf{display:none}nav.main a .ls{display:inline}}
+.nudge{margin-bottom:12px}.bk-st .kpi small{display:block;color:var(--muted);font-size:.8rem}.bk-st .kpi b{font-size:1.08rem;direction:rtl}.kpi.warn b{color:#8A5A0A}
+.cp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px}
+.cp-from{display:grid;gap:6px;font-size:.92rem;font-weight:600;background:var(--snow);border:1px dashed var(--line);border-radius:11px;padding:10px 12px}
 /* tables */
 .tw{overflow:auto;border:1px solid var(--line);border-radius:11px;background:#fff}
 table{border-collapse:separate;border-spacing:0;width:100%}
@@ -162,8 +195,8 @@ kbd{font-family:inherit;background:#EEF3F6;border-radius:5px;padding:0 6px;font-
 .tag{display:inline-flex;align-items:center;font-size:.78rem;font-weight:700;background:#EEF3F6;color:#4A6073;border-radius:7px;padding:2px 9px;white-space:nowrap}
 .tag.q{background:#E6F3F8;color:#176579}.tag.d{background:#EFEDF8;color:#4F4588}.tag.demo{background:#FFF1D6;color:#7A4B05}
 footer.foot{padding:22px 0 30px;color:var(--muted);font-size:.85rem}
-.foot .cr{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:8px 24px;border-top:1px solid var(--line);padding-top:16px;color:#4E6169;font-size:.86rem;line-height:1.7}
-.foot .cr b{display:block;color:var(--ink);font-weight:600;font-size:.92rem}.foot .ct{text-align:right}.foot .cp{text-align:left}.foot .cy{text-align:center;font-size:.82rem}.foot .cy small{display:block;margin-top:2px;font-size:.8rem}
+.foot .cr{display:grid;grid-template-columns:auto auto;grid-template-areas:"t p" "c c";justify-content:center;align-items:start;gap:12px 96px;border-top:1px solid var(--line);padding-top:18px;color:#4E6169;font-size:.86rem;line-height:1.7;text-align:center}
+.foot .cr b{display:block;color:var(--ink);font-weight:600;font-size:.92rem}.foot .ct{grid-area:t;text-align:center}.foot .cp{grid-area:p;text-align:center}.foot .cy{grid-area:c;text-align:center;font-size:.82rem}.foot .cy small{display:block;margin-top:2px;font-size:.8rem}
 .eyebrow{display:block;font-size:.86rem;font-weight:600;color:var(--petrol);margin-bottom:2px}
 /* الواجهة الرئيسية */
 .helpl{display:inline-flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);min-height:44px;padding:0 6px;white-space:nowrap}.helpl:hover{color:var(--petrol)}
@@ -172,6 +205,24 @@ footer.foot{padding:22px 0 30px;color:var(--muted);font-size:.85rem}
 .fp-deco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .fp-hero h1{position:relative;font-size:3.1rem;font-weight:700;line-height:1.35}.fp-hero h1 span{color:var(--petrol)}
 .fp-hero p{position:relative;font-size:1.2rem;color:#4E6169;margin-top:12px}
+.fp-txt{position:relative;min-width:0}
+.fp-hero.has-vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:44px;align-items:center;text-align:right;padding:52px 52px 156px}
+.fp-hero.has-vid h1 span{display:block}
+.fp-vid{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 22px 50px #3b4a7a38;border:5px solid #fff;background:#E7EDF3;padding:0;cursor:pointer;text-align:right;font:inherit;color:#fff}
+.fp-vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top right}
+.fp-vid .sh{position:absolute;inset:0;background:linear-gradient(to top,#13303Ae0 0%,#13303A55 42%,#13303A0a 72%)}
+.fp-vid .pl{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:#fff;color:var(--petrol);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px #13303A55;padding-left:4px;transition:transform .15s}
+.fp-vid .pl::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #ffffffa0}
+.fp-vid:hover .pl{transform:translate(-50%,-50%) scale(1.06)}
+.fp-vid .cp{position:absolute;bottom:14px;right:18px;left:18px;display:flex;flex-direction:column;line-height:1.6}
+.fp-vid .cp b{font-size:1.12rem;font-weight:600}.fp-vid .cp span{font-size:.86rem;opacity:.92}
+.fp-pill{display:none}
+.fp-vid:focus-visible,.fp-pill:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
+dialog.vdlg{width:min(980px,96vw);padding:0;background:#0E2530;color:#fff;overflow:hidden}
+dialog.vdlg .hd{padding:10px 12px 10px 20px;margin:0}dialog.vdlg .hd h2{color:#fff}dialog.vdlg .iconbtn{color:#fff}
+dialog.vdlg video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+dialog.vdlg .verr{padding:48px 24px;text-align:center;color:#fff;line-height:1.8}
+@media (prefers-reduced-motion:reduce){.fp-vid .pl{transition:none}}
 .fp-cards{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:-118px 28px 0}
 .fp-card{background:#fff;border-radius:24px;padding:28px 28px 22px;box-shadow:0 18px 44px #3b4a7a1f;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-width:0}
 .fp-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
@@ -278,7 +329,7 @@ body{overflow-x:hidden}
 @media screen and (pointer:coarse){.ck{width:8.5mm;height:8.5mm;font-size:12pt}.pin{height:8mm;width:17mm;font-size:11pt}.grid input{min-height:36px}.chips button{min-height:36px}.iconbtn{width:42px;height:42px}}
 @media screen and (max-width:1100px){.brand span{display:none}.saved span{display:none}nav.main a{padding:0 10px}.helpl span{display:none}}
 @media screen and (max-width:900px){nav.main a{padding:0 8px;gap:5px;font-size:.93rem}nav.main a .lf{display:none}nav.main a .ls{display:inline}.topin{gap:12px}.tbl .dt{display:none}}
-@media screen and (max-width:980px){.cols2,.paths{grid-template-columns:1fr}.radio-cards{grid-template-columns:1fr}.fp-hero h1{font-size:2.5rem}.fp-cards{margin-inline:16px;gap:16px}.fp-card{padding:22px 20px 18px}.fp-ill{width:108px}.fp-card h2{font-size:1.45rem}.fp-card p{font-size:.95rem}.fp-last{margin-inline:16px}}
+@media screen and (max-width:980px){.cols2,.paths{grid-template-columns:1fr}.radio-cards{grid-template-columns:1fr}.fp-hero h1{font-size:2.5rem}.fp-hero.has-vid{gap:28px;padding:40px 32px 140px}.fp-hero.has-vid h1{font-size:2.2rem}.fp-hero.has-vid p{font-size:1rem}.fp-cards{margin-inline:16px;gap:16px}.fp-card{padding:22px 20px 18px}.fp-ill{width:108px}.fp-card h2{font-size:1.45rem}.fp-card p{font-size:.95rem}.fp-last{margin-inline:16px}}
 @media screen and (max-width:760px){
 .topin{height:58px;gap:10px;justify-content:space-between}.brand span{display:none}.saved span{display:none}.helpl{display:none}
 .menub{display:grid;order:3}
@@ -296,10 +347,10 @@ nav.main a{min-height:48px;padding:0 12px;border-radius:10px;border-bottom:0;gap
 .grid .nmc{min-width:0;width:138px;max-width:138px}.nmrow{flex-wrap:wrap;gap:3px 5px}.nmrow .ix{display:none}.nmrow .n{flex:1 1 90px;max-width:none;white-space:normal;line-height:1.35;font-size:.85rem}
 .grid input.nmi{width:120px}.grid input{width:46px}
 .sheet{margin-bottom:10px}.chips button{height:32px;padding:0 11px;font-size:.85rem}
-.fp-hero{padding:34px 16px 104px;border-radius:22px}.fp-hero h1{font-size:1.75rem;line-height:1.5}.fp-hero h1 span{display:block}.fp-hero p{display:none}
+.fp-hero{padding:34px 16px 104px;border-radius:22px}.fp-hero h1{font-size:1.75rem;line-height:1.5}.fp-hero h1 span{display:block}.fp-hero p{display:none}.fp-hero.has-vid{display:block;text-align:center;padding:34px 16px 104px}.fp-vid{display:none}.fp-pill{position:relative;display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:6px 8px 6px 18px;min-height:48px;border-radius:999px;background:#ffffffd9;border:1px solid #fff;box-shadow:0 8px 22px #3b4a7a1a;color:var(--ink);font:inherit;font-weight:600;font-size:1rem;cursor:pointer}.fp-pill i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--petrol);color:#fff;display:flex;align-items:center;justify-content:center;padding-left:3px}
 .fp-cards{grid-template-columns:1fr;gap:14px;margin:-78px 8px 0}.fp-card{padding:18px 18px 16px;gap:14px;border-radius:20px}.fp-card h2{font-size:1.35rem}.fp-card .fp-more{display:none}.fp-ill{width:112px}.fp-btn{height:50px;font-size:1rem;border-radius:14px}
 .fp-last{margin:14px 8px 0;padding:10px 16px;justify-content:space-between}.fp-last .lt,.fp-last .li{display:none}.fp-last .go{width:100%;justify-content:space-between;flex-direction:row-reverse}.fp-note{margin:14px 8px 0}
-.foot .cr{grid-template-columns:1fr 1fr;grid-template-areas:"t p" "c c";gap:10px 12px;font-size:.8rem}
+.foot .cr{gap:10px 36px;font-size:.8rem}
 .foot .ct{grid-area:t}.foot .cp{grid-area:p}.foot .cy{grid-area:c;font-size:.76rem}
 }
 @media print{
@@ -374,7 +425,7 @@ const P={
  shield:'M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z',archive:'M3 4h18v4H3z M5 8v12h14V8 M10 12h4'
 }
 const ico=(id,w=19)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[id]}"/></svg>`
-const mark=()=>`<svg viewBox="0 0 75 58" aria-hidden="true"><path fill="#13303A" d="M2 27C12 13 23 7 37 7s26 7 36 20c-10-7-19-11-26-12a15 15 0 1 1-19 0C17 17 10 22 2 27Z"/><circle cx="37.5" cy="26" r="8" fill="white"/><circle cx="37.5" cy="26" r="5" fill="#0B7A75"/><path d="M1 29c17 1 26 5 36.5 16C48 34 57 30 74 29L64 41c-10 1-17 4-26.5 12C28 45 21 42 11 41Z" fill="#0B7A75"/><path fill="#9C8FE0" d="M37.5 45C48 34 57 30 74 29L64 41c-10 1-17 4-26.5 12Z"/><path fill="#0B7A75" d="M34.5 2.8 37.5 0l3 2.8-3 2.8z"/></svg>`
+const mark=()=>`<svg viewBox="24 10 201 166" aria-hidden="true"><path d="M124.5 15.4L133.1 24.0L124.5 32.6L115.9 24.0Z" fill="#0B7A75"/><path d="M32.0 93.0C60.0 17.00 189.0 17.00 217.0 93.0C185.0 39.67 64.0 39.67 32.0 93.0Z" fill="#13303A"/><circle cx="124.5" cy="96.5" r="35.9" fill="none" stroke="#13303A" stroke-width="9.0"/><rect x="103.00" y="96.50" width="12.0" height="17.5" rx="0.8" fill="#0B7A75"/><rect x="118.50" y="87.00" width="12.0" height="27.0" rx="0.8" fill="#0B7A75"/><rect x="134.00" y="77.00" width="12.0" height="37.0" rx="0.8" fill="#0B7A75"/><path d="M30.5 107.0Q80.0 112.0 124.5 155.0L124.5 172.0Q94.0 144.0 55.0 140.0Z" fill="#0B7A75"/><path d="M218.5 107.0Q169.0 112.0 124.5 155.0L124.5 172.0Q155.0 144.0 194.0 140.0Z" fill="#9C8FE0"/></svg>`
 const MOE_LOGO='data:image/png;base64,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'
 
 /* ============ التقديرات والمستويات ============ */
@@ -442,16 +493,23 @@ async function persist(now){
  try{
   if(storeMode==='idb')await kvPut('state',clone(S))
   else if(storeMode==='ls')localStorage.setItem(KEYLS,JSON.stringify(S))
-  saveOK=storeMode!=='mem'
+  saveOK=storeMode!=='mem';if(saveOK){META.lastSave=Date.now();putMeta()}
  }catch(e){
   if(storeMode==='idb'){storeMode='ls';return persist(now)}
   saveOK=false
  }
  setSaved()
 }
-function save(){const e=ex();if(e)e.updatedAt=Date.now();clearTimeout(saveTimer);setSaved(true);saveTimer=setTimeout(()=>persist(),250)}
-function setSaved(busy){const el=$('#saved');if(!el)return;if(busy){el.className='saved';el.innerHTML='<span>جارٍ الحفظ…</span>';return}
- el.className='saved'+(saveOK?'':' warn');el.title=saveOK?'محفوظ في متصفح هذا الجهاز':'تعذّر الحفظ التلقائي';el.innerHTML=saveOK?ico('check',15)+'<span>محفوظ</span>':ico('alert',15)+'<span>تعذّر الحفظ</span>'}
+function save(){const e=ex();if(e)e.updatedAt=Date.now();META.changes++;putMeta();clearTimeout(saveTimer);setSaved(true);saveTimer=setTimeout(()=>persist(),250)}
+/* حالة الحفظ والنسخ الاحتياطي: تُحفظ في هذا المتصفح خارج بيانات التحليلات، ولا تتضمن أسماء أو درجات */
+const MK='miyar-meta',META0={changes:0,lastSave:0,lastBackup:0,snooze:0}
+let META=(()=>{try{return Object.assign({},META0,JSON.parse(localStorage.getItem(MK)||'{}'))}catch{return {...META0}}})(),metaT=null
+function putMeta(){clearTimeout(metaT);metaT=setTimeout(()=>{try{localStorage.setItem(MK,JSON.stringify(META))}catch{}},400)}
+const fmtTime=t=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn',{hour:'numeric',minute:'2-digit'}).format(new Date(t))}catch{return ''}}
+function setSaved(busy){const el=$('#saved');if(!el)return;if(busy){el.className='saved';el.innerHTML='<span>جارٍ الحفظ…</span>';el.setAttribute('aria-label','جارٍ الحفظ');return}
+ const t=META.lastSave?fmtTime(META.lastSave):'',lab=saveOK?'تم الحفظ على هذا الجهاز':'تعذّر الحفظ'
+ el.className='saved'+(saveOK?'':' warn');el.title=saveOK?'تم الحفظ على هذا الجهاز'+(t?' · آخر حفظ: '+t:''):'تعذّر الحفظ التلقائي. تُحفظ نسخة احتياطية الآن من الإعدادات.';el.setAttribute('aria-label',lab+(saveOK&&t?' · '+t:''))
+ el.innerHTML=saveOK?ico('check',15)+'<span class="svs">محفوظ</span>':ico('alert',15)+'<span>تعذّر الحفظ</span>'}
 window.addEventListener('beforeunload',e=>{if(!saveOK||saveTimer&&$('#saved').textContent.includes('جارٍ')){persist();if(!saveOK){e.preventDefault();e.returnValue=''}}})
 
 /* ============ النموذج والحساب ============ */
@@ -536,6 +594,8 @@ function render(){
  abar(p,e)
  ;({home:pHome,archive:pArchive,setup:pSetup,entry:pEntry,results:pResults,plan:pPlan,reports:pReports,compare:pCompare,settings:pSettings})[p]()
  fitSheets()
+ if(WORK.includes(p)&&e)markRes(p==='entry'?{page:p,cls:UI.ecls,...(RPOS&&RPOS.exam===e.id&&RPOS.cls===UI.ecls?{}:{cell:'',row:0}),y:0}:{page:p,y:0,...(p==='reports'?{rtype:UI.rtype}:{})})
+ if(UI.after){const f=UI.after;UI.after=null;setTimeout(f,0)}
 }
 function rerender(){
  const a=document.activeElement,k=a&&a.dataset?a.dataset.k:null,gw=$('.gw'),gs=gw?[gw.scrollLeft,gw.scrollTop]:null,y=scrollY
@@ -566,7 +626,7 @@ function pArchive(){
  main.innerHTML=`<div class="ph"><div><h1>التحليلات</h1><p>كل تحليل محفوظ هنا للرجوع إليه وإعادة استخراج تقاريره.</p></div><button class="btn primary" onclick="newExam()">${ico('plus')}تحليل جديد</button></div>
  ${loadNote?note(loadNote,'warn')+'<div class="mt2"></div>':''}
  ${!saveOK?note('الحفظ التلقائي غير متاح في طريقة الفتح الحالية. يُرجى حفظ نسخة احتياطية قبل إغلاق الصفحة.','warn')+'<div class="mt2"></div>':''}
- ${!st.school||!st.teacher?note(`أكمل بيانات المدرسة واسم ${T('teacher')} في <a href="#settings">الإعدادات</a> لتظهر تلقائيًا في التقارير.`)+'<div class="mt2"></div>':''}
+ ${backupNudge('nudge')}${!st.school||!st.teacher?note(`أكمل بيانات المدرسة واسم ${T('teacher')} في <a href="#settings">الإعدادات</a> لتظهر تلقائيًا في التقارير.`)+'<div class="mt2"></div>':''}
  ${S.exams.length?`<div class="card"><div class="row wrapr" style="gap:8px"><label class="search">${ico('search',17)}<input data-k="hq" type="search" placeholder="بحث" value="${esc(UI.q)}" oninput="UI.q=this.value;rerender()" aria-label="بحث في التحليلات"></label>${sel('year',years,'كل الأعوام')}${sel('subject',subs,'كل المواد')}${sel('grade',grades,'كل الصفوف')}<select aria-label="نوع التحليل" onchange="UI.f.mode=this.value;rerender()"><option value="">كل الأنواع</option><option value="quick" ${f.mode==='quick'?'selected':''}>سريع</option><option value="detailed" ${f.mode==='detailed'?'selected':''}>تفصيلي</option></select></div>
  <div class="tw mt2"><table class="tbl arch"><thead><tr><th class="r">المادة والصف</th><th>الفترة</th><th>العام</th><th>النوع</th><th>الفصول</th><th>المرصود</th><th class="dt">آخر تعديل</th><th></th></tr></thead><tbody>${rows||`<tr><td colspan="8" class="muted">لا توجد نتائج مطابقة.</td></tr>`}</tbody></table></div></div>`
  :`<div class="card empty">${ico('archive',40)}<h2>ابدأ أول تحليل</h2><p class="muted">اختر نوع التحليل المناسب لما لديك من بيانات.</p>
@@ -581,20 +641,52 @@ const ILL_D=`<svg viewBox="0 0 170 150" aria-hidden="true"><rect x="12" y="30" w
 const ARR=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`
 function lastExam(){return [...S.exams].sort((a,b)=>b.updatedAt-a.updatedAt)[0]}
 function pHome(){
- const st=S.settings,last=lastExam(),m=st.gender==='m'
+ const st=S.settings,last=lastExam(),m=st.gender==='m',V=VID.ok
  const deco=`<svg class="fp-deco" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"><path d="M-20 70C120 90 190 180 210 300S300 420 360 440"/><path d="M-20 120C90 140 150 220 160 330S230 430 290 450"/><path d="M1220 70C1080 90 1010 180 990 300S900 420 840 440"/><path d="M1220 120C1110 140 1050 220 1040 330S970 430 910 450"/></g></svg>`
  main.innerHTML=`${loadNote?note(loadNote,'warn')+'<div class="mt2"></div>':''}
  ${!saveOK?note('الحفظ التلقائي غير متاح في طريقة الفتح الحالية. يُرجى حفظ نسخة احتياطية قبل إغلاق الصفحة.','warn')+'<div class="mt2"></div>':''}
- <section class="fp-hero">${deco}<h1>دقةٌ في القياس، <span>ووضوحٌ في الأثر</span></h1><p>منظومة رقمية لتحليل نواتج التعلّم وتشخيص الفاقد المهاري</p></section>
+ <section class="fp-hero${V?' has-vid':''}">${deco}<div class="fp-txt"><h1>دقةٌ في القياس، <span>ووضوحٌ في الأثر</span></h1><p>منظومة رقمية لتحليل نواتج التعلّم وتشخيص الفاقد المهاري</p>${V?`<button type="button" class="fp-pill" onclick="playIntro()"><i>${PLAYI(16)}</i>تعرّفي على مِعيار</button>`:''}</div>${V?`<button type="button" class="fp-vid" onclick="playIntro()" aria-label="تشغيل الفيديو التعريفي: تعرّفي على مِعيار"><img alt="" src="${VID.poster}" loading="lazy" onerror="this.remove()"><span class="sh"></span><span class="pl">${PLAYI(30)}</span><span class="cp"><b>تعرّفي على مِعيار</b><span>جولة سريعة للتعرّف على البرنامج وآلية استخدامه</span></span></button>`:''}</section>
  <div class="fp-cards">
  <section class="fp-card"><div class="fp-row"><div><h2>تحليل سريع</h2><p>لديّ الدرجات الكلية فقط</p><p class="fp-more">عرض التقديرات ونسب النجاح</p></div><span class="fp-ill">${ILL_Q}</span></div>
  <button class="fp-btn q" onclick="newExam('','quick')">${m?'ابدأ':'ابدئي'} التحليل السريع${ARR}</button></section>
  <section class="fp-card"><div class="fp-row"><div><h2>تحليل تفصيلي</h2><p>لديّ درجات الأسئلة</p><p class="fp-more">تحديد المهارات التي تحتاج إلى دعم</p></div><span class="fp-ill">${ILL_D}</span></div>
  <button class="fp-btn d" onclick="newExam('','detailed')">${m?'ابدأ':'ابدئي'} التحليل التفصيلي${ARR}</button></section>
  </div>
- ${last?`<div class="fp-last"><span class="lt">${ico('clock',24)}آخر تحليل</span><span class="li">${[last.subject,last.grade,last.period].filter(Boolean).map(esc).join('<i>•</i>')}</span><button class="go" onclick="openExam('${last.id}')">متابعة التحليل${ARR}</button></div>`:''}
- ${!st.school||!st.teacher?'<div class="fp-note">'+note(`أكمل بيانات المدرسة واسم ${T('teacher')} في <a href="#settings">الإعدادات</a> لتظهر تلقائيًا في التقارير.`)+'</div>':''}`
+ ${last?resumeCard(m):''}
+ ${backupNudge('fp-note')}${!st.school||!st.teacher?'<div class="fp-note">'+note(`أكمل بيانات المدرسة واسم ${T('teacher')} في <a href="#settings">الإعدادات</a> لتظهر تلقائيًا في التقارير.`)+'</div>':''}`
 }
+/* ============ استكمال العمل من حيث توقف ============ */
+/* يُحفظ موضع العمل (التحليل والصفحة والفصل والخانة) في هذا المتصفح فقط، دون أسماء أو درجات */
+const WORK=['setup','entry','results','plan','reports'],RSK='miyar-resume'
+let RPOS=(()=>{try{return JSON.parse(localStorage.getItem(RSK)||'null')}catch{return null}})(),resT=null
+function markRes(o){const e=S&&ex();if(!e)return;RPOS=Object.assign({},RPOS&&RPOS.exam===e.id?RPOS:{},{exam:e.id,at:Date.now()},o);clearTimeout(resT);resT=setTimeout(()=>{try{localStorage.setItem(RSK,JSON.stringify(RPOS))}catch{}},300)}
+document.addEventListener('focusin',ev=>{const t=ev.target;if(page()!=='entry'||!t.matches||!t.matches('.grid input[data-k]'))return;const tr=t.closest('tr');markRes({page:'entry',cls:UI.ecls,cell:t.dataset.k,row:tr&&tr.parentNode?[...tr.parentNode.children].indexOf(tr)+1:0})})
+window.addEventListener('scroll',()=>{const p=page();if(S&&RPOS&&RPOS.exam===S.current&&RPOS.page===p&&WORK.includes(p))markRes({y:Math.round(scrollY)})},{passive:true})
+const resumeExam=()=>(RPOS&&S.exams.find(x=>x.id===RPOS.exam))||lastExam()
+const agoN=(n,[a,b,c,d])=>n===1?a:n===2?b:n<=10?n+' '+c:n+' '+d
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);if(m<2)return 'قبل لحظات';if(m<60)return 'قبل '+agoN(m,['دقيقة','دقيقتين','دقائق','دقيقة']);const h=Math.floor(m/60);if(h<24)return 'قبل '+agoN(h,['ساعة','ساعتين','ساعات','ساعة']);if(h<48)return 'أمس';const d=Math.floor(h/24);return d<=30?'قبل '+agoN(d,['يوم','يومين','أيام','يومًا']):fmtDate(t)}
+function firstEmpty(e){if(!e||!e.classes.length)return null;const Q=e.mode==='quick';if(Q?!(totalOf(e)>0):!e.items.length)return null
+ const qs=Q?[]:orderedItems(e).flatMap(g=>g.qs)
+ for(const c of e.classes)for(const s of c.students){if(s.absent)continue
+  if(Q){if(!isNum(s.score))return {c,s,k:'s-'+s.id}}else{const q=qs.find(q=>!isNum(s.marks[q.id]));if(q)return {c,s,k:`g-${s.id}-${q.id}`}}}
+ return null}
+function resumeCard(m){const e=resumeExam();if(!e)return ''
+ const r=RPOS&&RPOS.exam===e.id?RPOS:null,PN={setup:'إعداد التحليل',entry:'رصد الدرجات',results:'النتائج',plan:'المعالجة',reports:'التقارير'},c=r&&r.cls?clsOf(e,r.cls):null
+ const where=r?[PN[r.page]||'',r.page==='entry'&&c?classLabel(e,c):'',r.page==='entry'&&r.row?'السطر '+r.row:''].filter(Boolean).join(' · '):''
+ const g=gstats(listOf(e)),done=g.n+g.abs,F=firstEmpty(e)
+ return `<section class="fp-resume" aria-labelledby="rsH"><div class="rs-h">${ico('clock',22)}<h2 id="rsH">${m?'استكمل من حيث توقفت':'استكملي من حيث توقفتِ'}</h2></div>
+ <div class="rs-b"><b>${[e.subject,shortGrade(e.grade),e.period].filter(Boolean).map(esc).join(' · ')}</b><span>${where?'آخر موضع: '+esc(where)+' · '+ago(r.at):'آخر تعديل: '+ago(e.updatedAt)}</span>
+ ${g.enrolled?`<div class="rs-p" role="progressbar" aria-label="نسبة الرصد" aria-valuenow="${Math.round(done*100/g.enrolled)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(done*100/g.enrolled)}%"></i></div><small>المرصود ${done} من ${g.enrolled}${F?'':' · اكتمل الرصد'}</small>`:''}</div>
+ <div class="rs-a"><button class="btn primary" onclick="resumeWork()">متابعة العمل ${ico('next',17)}</button>${F?`<button class="btn" onclick="gotoFirstEmpty()">الانتقال إلى أول درجة غير مرصودة</button>`:''}</div></section>`}
+function flashEl(el){const t=el.closest('td')||el;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),2600)}
+function focusCell(k){const el=k&&document.querySelector(`[data-k="${CSS.escape(k)}"]`);if(!el||el.disabled)return false;el.scrollIntoView({block:'center',inline:'center'});el.focus({preventScroll:true});flashEl(el);return true}
+function resumeWork(){const e=resumeExam();if(!e)return;const r=RPOS&&RPOS.exam===e.id?RPOS:null
+ if(!r)return openExam(e.id)
+ S.current=e.id;UI.cls='all';if(r.cls&&clsOf(e,r.cls))UI.ecls=r.cls;if(r.page==='reports'&&r.rtype)UI.rtype=r.rtype
+ const p=WORK.includes(r.page)?r.page:'results',cell=p==='entry'?r.cell:'',y=r.y||0
+ UI.after=()=>{if(cell&&focusCell(cell))return;scrollTo(0,y)};go(p)}
+function gotoFirstEmpty(){const e=resumeExam(),F=firstEmpty(e);if(!F){toast('كل الدرجات مرصودة');return}
+ S.current=e.id;UI.cls='all';UI.ecls=F.c.id;UI.after=()=>focusCell(F.k);go('entry')}
 function toggleMenu(force){const o=typeof force==='boolean'?force:!document.body.classList.contains('menu-open');document.body.classList.toggle('menu-open',o);const b=$('#menuBtn');if(b)b.setAttribute('aria-expanded',o)}
 
 function openExam(id){S.current=id;UI.cls='all';UI.ecls='';save();const e=ex(),g=gstats(listOf(e));go(g.n?'results':e.classes.length&&(e.mode==='quick'||e.items.length)?'entry':'setup')}
@@ -603,10 +695,12 @@ const STAGES={'الابتدائية':['الأول','الثاني','الثالث'
 const PERIODS=['الفترة الأولى','الفترة الثانية','الفترة الثالثة','الاختبار النهائي']
 const SUBJECTS=['الدراسات الإسلامية','القرآن الكريم','التجويد','لغتي','اللغة العربية','الرياضيات','العلوم','اللغة الإنجليزية','الدراسات الاجتماعية','المهارات الرقمية','المهارات الحياتية والأسرية','التربية الفنية','التربية البدنية']
 function newExam(copyId='',mode='quick'){
- const src=S.exams.find(x=>x.id===copyId);if(src)mode=src.mode
+ if(copyId&&S.exams.some(x=>x.id===copyId))return copyDialog(copyId)
+ const src=null
  const st=S.settings,subs=[...new Set([...(st.subjects||[]),...SUBJECTS])]
  modal(src?'نسخة لتحليل جديد':'تحليل جديد',`<p>${src?'تُنسخ البيانات والإعداد دون الدرجات.':'اختر نوع التحليل ثم أدخل بيانات الاختبار.'}</p>
- <form id="nf"><div class="radio-cards" ${src?'style="display:none"':''}><label class="rc"><input type="radio" name="mode" value="quick" ${mode==='quick'?'checked':''}><b>${ico('bolt',17)} تحليل سريع</b><span class="hint">الدرجة الكلية فقط، والأسماء اختيارية</span></label><label class="rc"><input type="radio" name="mode" value="detailed" ${mode==='detailed'?'checked':''}><b>${ico('layers',17)} تحليل تفصيلي</b><span class="hint">الأسئلة والمهارات والأسماء</span></label></div>
+ ${S.exams.length?`<label class="cp-from mt2">أو إنشاء من تحليل سابق (تُنسخ الفصول والأسماء والأسئلة دون الدرجات)<select id="nfFrom"><option value="">اختيار تحليل…</option>${[...S.exams].sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>`<option value="${x.id}">${esc(examLabel(x))}${x.year?' · '+esc(x.year):''}${x.demo?' (تجريبي)':''}</option>`).join('')}</select></label>`:''}
+ <form id="nf" class="mt2"><div class="radio-cards" ${src?'style="display:none"':''}><label class="rc"><input type="radio" name="mode" value="quick" ${mode==='quick'?'checked':''}><b>${ico('bolt',17)} تحليل سريع</b><span class="hint">الدرجة الكلية فقط، والأسماء اختيارية</span></label><label class="rc"><input type="radio" name="mode" value="detailed" ${mode==='detailed'?'checked':''}><b>${ico('layers',17)} تحليل تفصيلي</b><span class="hint">الأسئلة والمهارات والأسماء</span></label></div>
  <div class="fields mt2">
  <label>المادة<input name="subject" list="subs" required maxlength="60" value="${esc(src?.subject||'')}" autocomplete="off" placeholder="اختيار أو كتابة"><datalist id="subs">${subs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>
  <label>المرحلة<select name="stage" id="stage">${Object.keys(STAGES).map(s=>`<option ${(src?.stage||'الابتدائية')===s?'selected':''}>${s}</option>`).join('')}</select></label>
@@ -623,6 +717,7 @@ function newExam(copyId='',mode='quick'){
  const upd=()=>{const s=f.stage.value,old=f.grade?.value;$('#gradeBox').innerHTML='الصف'+(STAGES[s].length?`<select name="grade">${STAGES[s].map(g=>`<option ${old==='الصف '+g||(!old&&src?.grade==='الصف '+g)?'selected':''}>الصف ${g}</option>`).join('')}</select>`:`<input name="grade" required maxlength="40" value="${esc(src?.grade||'')}">`)}
  const md=()=>{const m=f.mode.value;$$('#nf .qOnly').forEach(x=>x.hidden=m!=='quick');$$('#nf .dOnly').forEach(x=>x.hidden=m!=='detailed')}
  f.stage.onchange=upd;upd();$$('#nf input[name=mode]').forEach(r=>r.onchange=md);md()
+ const fr=$('#nfFrom');if(fr)fr.onchange=()=>{if(fr.value)copyDialog(fr.value)}
  f.onsubmit=ev=>{ev.preventDefault();const m=f.mode.value,err=t=>{$('#nfErr').textContent=t}
   const subject=f.subject.value.trim(),grade=f.grade.value.trim(),period=f.period.value
   if(!subject||!grade||!period)return err('أكمل المادة والصف والفترة التقويمية.')
@@ -633,6 +728,55 @@ function newExam(copyId='',mode='quick'){
   if(subject&&!SUBJECTS.includes(subject)&&!(st.subjects||[]).includes(subject)){st.subjects=[...(st.subjects||[]),subject]}
   S.exams.push(e);S.current=e.id;UI.cls='all';UI.ecls='';save();dialog.close();go('setup');toast('أُنشئ التحليل')}
 }
+
+/* ============ إنشاء تحليل من تحليل سابق ============ */
+/* لا تُنسخ الدرجات ولا الغياب ولا الخطط ولا نتائج إعادة القياس، ويبقى التحليل الأصلي كما هو */
+const nextPeriod=p=>{const i=PERIODS.indexOf(p);return i>=0&&i<PERIODS.length-1?PERIODS[i+1]:p}
+function copyDialog(id){const src=S.exams.find(x=>x.id===id);if(!src)return
+ const st=S.settings,subs=[...new Set([...(st.subjects||[]),...SUBJECTS])],D=src.mode==='detailed'
+ const nCls=src.classes.length,nStu=sum(src.classes.map(c=>c.students.length)),nNames=sum(src.classes.map(c=>c.students.filter(s=>s.name).length))
+ const per=nextPeriod(src.period),pers=[...PERIODS,...[src.period,per].filter(p=>p&&!PERIODS.includes(p))]
+ const chk=(n,l,on=true,cls='')=>`<label class="check ${cls}"><input type="checkbox" name="${n}" ${on?'checked':''}> ${l}</label>`
+ modal('إنشاء تحليل من تحليل سابق',`<div class="cp-src">${ico('copy',20)}<div><span>التحليل السابق</span><b>${esc(examLabel(src))}</b><small>${[src.year,src.term?'الفصل الدراسي '+src.term:'',src.mode==='quick'?'تحليل سريع':'تحليل تفصيلي'].filter(Boolean).map(esc).join(' · ')}</small></div></div>
+ <form id="cpf"><h3 class="mt">بيانات التحليل الجديد</h3><div class="fields mt2">
+ <label>نوع التحليل<select name="mode"><option value="quick" ${!D?'selected':''}>تحليل سريع</option><option value="detailed" ${D?'selected':''}>تحليل تفصيلي</option></select></label>
+ <label>المادة<input name="subject" list="cpsubs" required maxlength="60" value="${esc(src.subject)}" autocomplete="off"><datalist id="cpsubs">${subs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></label>
+ <label>المرحلة<select name="stage">${Object.keys(STAGES).map(x=>`<option ${(src.stage||'الابتدائية')===x?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label id="cpGrade">الصف</label>
+ <label>الفترة التقويمية<select name="period">${pers.map(p=>`<option ${p===per?'selected':''}>${esc(p)}</option>`).join('')}</select></label>
+ <label>العام الدراسي<input name="year" maxlength="20" value="${esc(src.year||st.year||'')}" placeholder="مثل: 1448هـ"></label>
+ <label>الفصل الدراسي<select name="term"><option value="">—</option>${['الأول','الثاني','الثالث'].map(t=>`<option ${(src.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label class="qOnly">الدرجة الكلية للاختبار<input name="total" inputmode="decimal" value="${esc(nf(src.mode==='quick'?+src.total:itemsSum(src))||20)}"></label>
+ <label class="dOnly">معيار إتقان المهارة (%)<input name="limit" inputmode="numeric" value="${D?src.limit:st.mastery||80}"></label>
+ <label class="dOnly">حد التعزيز (%)<input name="reinforce" inputmode="numeric" value="${D?src.reinforce:st.reinforce||60}"></label></div>
+ <h3 class="mt">ما يُنسخ من التحليل السابق</h3><div class="cp-opts mt2">
+ ${chk('cls',`الفصول (${fcnt(nCls)})`,nCls>0)}${nNames?chk('names',`أسماء ${T('students')} (${nNames})`):''}
+ ${D&&src.skills.length?chk('skills',`المهارات (${src.skills.length})`,true,'dOnly'):''}${D&&src.items.length?chk('items',`الأسئلة ودرجاتها (${src.items.length})`,true,'dOnly'):''}</div>
+ <div id="cpSum" class="mt2"></div><p class="err" id="cpErr" role="alert"></p>
+ <div class="row mt"><button class="btn primary" type="submit">إنشاء التحليل</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div></form>`)
+ const f=$('#cpf'),on=n=>!!(f[n]&&f[n].checked&&!f[n].disabled&&!f[n].closest('[hidden]'))
+ const gr=()=>{const s=f.stage.value,old=f.grade?.value;$('#cpGrade').innerHTML='الصف'+(STAGES[s].length?`<select name="grade">${STAGES[s].map(g=>`<option ${(old||src.grade)==='الصف '+g?'selected':''}>الصف ${g}</option>`).join('')}</select>`:`<input name="grade" required maxlength="40" value="${esc(old||src.grade||'')}">`)}
+ const upd=()=>{const m=f.mode.value;$$('#cpf .qOnly').forEach(x=>x.hidden=m!=='quick');$$('#cpf .dOnly').forEach(x=>x.hidden=m!=='detailed')
+  if(f.names){f.names.disabled=!f.cls||!f.cls.checked}
+  const sk=on('skills'),it=on('items'),parts=[]
+  if(on('cls'))parts.push(fcnt(nCls)+(on('names')?` مع أسماء ${T('students')}`:m==='quick'?` بعدد ${T('students')} (${nStu}) دون أسماء`:' دون أسماء'))
+  if(sk)parts.push(`${src.skills.length} مهارة`)
+  if(it)parts.push(`${src.items.length} سؤال بدرجة كلية ${nf(itemsSum(src))}${sk?'':' دون ربط بالمهارات'}`)
+  const subj=f.subject.value.trim(),grade=(f.grade?.value||'').trim(),period=f.period.value,year=f.year.value.trim()
+  const same=S.exams.some(x=>x.subject===subj&&x.grade===grade&&x.period===period&&(x.year||'')===year)
+  $('#cpSum').innerHTML=note(`يُنشأ تحليل ${m==='quick'?'سريع':'تفصيلي'} جديد: <b>${esc([subj,shortGrade(grade),period].filter(Boolean).join(' · '))}</b>${parts.length?'، ويتضمن: '+parts.join('، '):' فارغ'}.<br>لا تُنسخ الدرجات ولا الغياب ولا الخطط العلاجية ولا نتائج إعادة القياس، ويبقى التحليل السابق كما هو.`)+(same?'<div class="mt2">'+note('يوجد تحليل محفوظ بالمادة والصف والفترة والعام نفسها. يُتأكد من اختيار الفترة الصحيحة.','warn')+'</div>':'')}
+ f.stage.onchange=()=>{gr();upd()};gr();f.oninput=upd;f.onchange=upd;upd()
+ f.onsubmit=ev=>{ev.preventDefault();const m=f.mode.value,err=t=>{$('#cpErr').textContent=t}
+  const subject=f.subject.value.trim(),grade=(f.grade?.value||'').trim(),period=f.period.value
+  if(!subject||!grade||!period)return err('أكمل المادة والصف والفترة التقويمية.')
+  const e={id:uid(),mode:m,createdAt:Date.now(),updatedAt:Date.now(),subject,stage:f.stage.value,grade,period,title:'اختبار '+period,year:f.year.value.trim(),term:f.term.value,total:'',limit:80,reinforce:60,skills:[],items:[],classes:[],notes:{},plans:{},from:src.id}
+  if(m==='quick'){const t=parseMark(f.total.value);if(!(isNum(t)&&t>0))return err('أدخل الدرجة الكلية للاختبار (رقم أكبر من صفر).');e.total=t}
+  else{e.limit=Math.round(numv(f.limit.value));e.reinforce=Math.round(numv(f.reinforce.value));if(!(e.limit>=50&&e.limit<=100)||!(e.reinforce>0&&e.reinforce<e.limit))return err('حد التعزيز يجب أن يكون أقل من معيار الإتقان.')
+   if(on('skills'))e.skills=clone(src.skills)
+   if(on('items'))e.items=clone(src.items).map(q=>({id:q.id,label:q.label,max:q.max,skill:on('skills')?q.skill:''}))}
+  if(on('cls'))e.classes=src.classes.map(c=>({id:uid(),name:c.name,students:on('names')?c.students.filter(s=>s.name||m==='quick').map(s=>({id:uid(),name:s.name,absent:false,done:false,marks:{},score:''})):m==='quick'?c.students.map(()=>({id:uid(),name:'',absent:false,done:false,marks:{},score:''})):[]}))
+  if(!SUBJECTS.includes(subject)&&!(st.subjects||[]).includes(subject))st.subjects=[...(st.subjects||[]),subject]
+  S.exams.push(e);S.current=e.id;UI.cls='all';UI.ecls='';save();dialog.close();go('setup');toast('أُنشئ التحليل من التحليل السابق')}}
 
 /* ============ الإعداد ============ */
 function pSetup(){
@@ -651,8 +795,8 @@ function pSetup(){
  <section class="card mt"><div class="hd"><div><h2>٣. أسئلة الاختبار وربطها بالمهارات</h2><p>كل سؤال أو فقرة ودرجتها والمهارة التي تقيسها. السؤال الذي يقيس أكثر من مهارة يُقسَّم إلى فقرات.</p></div><span class="tag" id="qTotal">${totalTag(e)}</span></div>
  ${e.items.length?`<div class="tw"><table class="tbl"><thead><tr><th class="r">السؤال أو الفقرة</th><th>الدرجة</th><th class="r">المهارة</th><th></th></tr></thead><tbody>${e.items.map(q=>`<tr><td><input data-k="q-${q.id}-l" value="${esc(q.label)}" aria-label="رقم السؤال" onchange="setItem('${q.id}','label',this.value)"></td><td style="width:96px"><input data-k="q-${q.id}-m" class="ltr" inputmode="decimal" value="${nf(+q.max)}" aria-label="درجة السؤال" onchange="setItem('${q.id}','max',this.value)"></td><td><select data-k="q-${q.id}-s" aria-label="المهارة" onchange="setItem('${q.id}','skill',this.value)" style="${e.skills.some(s=>s.id===q.skill)?'':'border-color:#E59AAA;background:#FFF7F8'}"><option value="">— اختيار المهارة —</option>${e.skills.map(s=>`<option value="${s.id}" ${s.id===q.skill?'selected':''}>${esc(s.name)}</option>`).join('')}</select></td><td style="width:50px"><button class="iconbtn danger" aria-label="حذف السؤال" title="حذف" onclick="delItem('${q.id}')">${ico('trash',17)}</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لا توجد أسئلة بعد.</p>'}
  <div class="row wrapr mt2"><button class="btn soft" onclick="addItem()">${ico('plus')}سؤال</button><button class="btn" onclick="addItems()">إضافة عدة أسئلة</button><button class="btn" onclick="perSkill()" title="إذا كانت درجة كل مهارة مجموعة مسبقًا">عمود واحد لكل مهارة</button></div></section>`}
- <section class="card mt"><div class="hd"><div><h2>${Q?'٢':'٤'}. الفصول</h2><p>${Q?`يكفي عدد ${T('students')} لكل فصل، ويمكن إضافة الأسماء أو استيرادها من Excel.`:`الأسماء تُلصق من Excel أو نور، أو تُستورد من ملف.`}</p></div><button class="btn soft" onclick="classDialog()">${ico('plus')}إضافة فصل</button></div>
- ${e.classes.length?`<div class="tw"><table class="tbl"><thead><tr><th class="r">الفصل</th><th>${T('enrolledP')}</th><th>المرصودة</th><th>${T('absentP')}</th><th>${T('notRecP')}</th><th></th></tr></thead><tbody>${e.classes.map(c=>{const g=gstats(listOf(e,[c]));return `<tr><td class="r"><b>${esc(classLabel(e,c))}</b></td><td class="num">${g.enrolled}</td><td class="num">${g.n}</td><td class="num">${g.abs}</td><td class="num">${g.none}</td><td><div class="row" style="justify-content:flex-end;gap:4px"><button class="btn sm" onclick="UI.ecls='${c.id}';go('entry')">رصد</button><button class="btn sm" onclick="classDialog('${c.id}')">${ico('edit',15)}${Q?'العدد والأسماء':'الأسماء'}</button><button class="iconbtn danger" aria-label="حذف الفصل" title="حذف الفصل" onclick="delClass('${c.id}')">${ico('trash',17)}</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">لا توجد فصول بعد.</p>'}</section>
+ <section class="card mt"><div class="hd"><div><h2>${Q?'٢':'٤'}. الفصول</h2><p>${Q?`يكفي عدد ${T('students')} لكل فصل، ويمكن إضافة الأسماء أو استيرادها من Excel.`:`الأسماء تُلصق من Excel أو نور، أو تُستورد من ملف.`}</p></div><div class="row wrapr" style="gap:6px"><button class="btn" onclick="bulkDialog()">${ico('upload',17)}استيراد كل الفصول</button><button class="btn soft" onclick="classDialog()">${ico('plus')}إضافة فصل</button></div></div>
+ ${undoHTML(e)}${e.classes.length?`<div class="tw"><table class="tbl"><thead><tr><th class="r">الفصل</th><th>${T('enrolledP')}</th><th>المرصودة</th><th>${T('absentP')}</th><th>${T('notRecP')}</th><th></th></tr></thead><tbody>${e.classes.map(c=>{const g=gstats(listOf(e,[c]));return `<tr><td class="r"><b>${esc(classLabel(e,c))}</b></td><td class="num">${g.enrolled}</td><td class="num">${g.n}</td><td class="num">${g.abs}</td><td class="num">${g.none}</td><td><div class="row" style="justify-content:flex-end;gap:4px"><button class="btn sm" onclick="UI.ecls='${c.id}';go('entry')">رصد</button><button class="btn sm" onclick="classDialog('${c.id}')">${ico('edit',15)}${Q?'العدد والأسماء':'الأسماء'}</button><button class="iconbtn danger" aria-label="حذف الفصل" title="حذف الفصل" onclick="delClass('${c.id}')">${ico('trash',17)}</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">لا توجد فصول بعد. تُضاف الفصول واحدًا تلو الآخر، أو تُستورد كلها من ملف Excel واحد.</p>'}</section>
  <div class="row mt" style="justify-content:flex-end"><button class="btn primary" onclick="go('entry')" ${e.classes.length&&(Q?totalOf(e)>0:e.items.length)?'':'disabled'}>التالي: رصد الدرجات ${ico('next',18)}</button></div>`
 }
 function legendHTML(e){return `<span><i class="dot" style="--c:var(--s0)"></i>${T('mastered')}: <bdi>${e.limit}%</bdi> فأكثر من درجة المهارة</span><span><i class="dot" style="--c:var(--s1)"></i>${T('reinf')}: من <bdi>${e.reinforce}%</bdi> إلى أقل من <bdi>${e.limit}%</bdi></span><span><i class="dot" style="--c:var(--s2)"></i>${T('remed')}: أقل من <bdi>${e.reinforce}%</bdi></span>`}
@@ -724,7 +868,7 @@ function pEntry(){
  const e=ex();fixCls(e);const Q=e.mode==='quick'
  if(!e.classes.length||(Q?!(totalOf(e)>0):!e.items.length)){main.innerHTML=`<div class="card empty">${ico('settings',40)}<h2>أكمل الإعداد أولًا</h2><p class="muted">${!e.classes.length?'أضف فصلًا واحدًا على الأقل.':Q?'حدد الدرجة الكلية للاختبار.':'سجّل أسئلة الاختبار ودرجاتها.'}</p><button class="btn primary" onclick="go('setup')">فتح الإعداد</button></div>`;return}
  const c=clsOf(e,UI.ecls)
- main.innerHTML=`<div class="ph"><div><h1>رصد الدرجات</h1><p>${Q?`درجة كل ${T('one')} من ${nf(totalOf(e))}. الخانة الفارغة تعني «${T('notRec1')}»، وحرف «غ» يعني الغياب، والصفر درجة مرصودة.`:`تعبئة الدرجة الكاملة للجميع، ثم تعديل درجات الأسئلة الخاطئة فقط. البرنامج يجمع ويحلل تلقائيًا.`}</p></div><div class="row wrapr"><button class="btn" onclick="importDialog('${c.id}')">${ico('upload',17)}استيراد من Excel</button><button class="btn primary" onclick="go('results')">النتائج ${ico('next',17)}</button></div></div>
+ main.innerHTML=`<div class="ph"><div><h1>رصد الدرجات</h1><p>${Q?`درجة كل ${T('one')} من ${nf(totalOf(e))}. الخانة الفارغة تعني «${T('notRec1')}»، وحرف «غ» يعني الغياب، والصفر درجة مرصودة.`:`تعبئة الدرجة الكاملة للجميع، ثم تعديل درجات الأسئلة الخاطئة فقط. البرنامج يجمع ويحلل تلقائيًا.`}</p></div><div class="row wrapr"><button class="btn" onclick="importDialog('${c.id}')">${ico('upload',17)}استيراد من Excel</button><button class="btn" onclick="reviewDialog()">${ico('check',17)}مراجعة البيانات</button><button class="btn primary" onclick="go('results')">النتائج ${ico('next',17)}</button></div></div>
  <section class="card">${chips(e.classes.map(k=>[k.id,classLabel(e,k)]),UI.ecls,'setECls')}
  ${Q?quickGrid(e,c):detailedGrid(e,c)}</section>`
  updProgress();bindGrid()
@@ -826,7 +970,7 @@ function pResults(){
   <div class="card"><h2>${T('countBy')}</h2><div class="hbars mt">${GR.map((g,i)=>`<div class="hbar" style="${gvars(i)}"><span>${g.k}</span><span class="trk"><span style="width:${G.n?G.c[i]*100/G.n:0}%"></span></span><b>${G.c[i]}</b></div>`).join('')}</div></div></section>
   ${UI.cls==='all'&&e.classes.length>1?`<section class="card mt"><h2>مقارنة الفصول</h2><div class="tw">${cmpTableHTML(e)}</div></section>`:''}
   ${e.mode==='detailed'?skillsSectionHTML(e):''}`}
- main.innerHTML=`<div class="ph"><div><span class="eyebrow">نستقرئ النتائج، ونستشرف التحسّن</span><h1>النتائج</h1><p>تُحسب النسب من الدرجات المرصودة فقط، ويُستبعد الغياب وغير المرصود.</p></div>${chips(opts,UI.cls,'setCls')}</div>
+ main.innerHTML=`<div class="ph"><div><span class="eyebrow">نستقرئ النتائج، ونستشرف التحسّن</span><h1>النتائج</h1><p>تُحسب النسب من الدرجات المرصودة فقط، ويُستبعد الغياب وغير المرصود. <button class="link" onclick="reviewDialog()">مراجعة البيانات</button></p></div>${chips(opts,UI.cls,'setCls')}</div>
  ${iss.length?note(iss.join('<br>'),'warn'):''}${body}`
 }
 function setCls(id){UI.cls=id;rerender()}
@@ -878,7 +1022,7 @@ function repClass(e,c){
  const st=S.settings,G=gstats(listOf(e,[c])),tot=totalOf(e),named=c.students.some(s=>s.name)
  const rows=c.students.map((s,i)=>{const R=res(e,s);return `<tr><td>${i+1}</td>${named?`<td class="nm">${esc(s.name)}</td>`:''}<td>${R.state==='rec'?nf(R.s):R.state==='abs'?'غ':'—'}</td><td>${R.state==='rec'?pf(R.pct):'—'}</td>${R.state==='rec'?`<td class="gc" style="${gvars(R.g)}">${GR[R.g].k}</td>`:`<td class="na">${R.state==='abs'?T('absent1'):T('notRec1')}</td>`}</tr>`}).join('')
  return `<section class="sheet">${rHeader(T('classTitle'),e.demo)}
- ${rInfo([['المادة',e.subject],['الصف',shortGrade(e.grade)],['الفصل',c.name],['الفترة التقويمية',e.period],['اسم '+T('teacher'),st.teacher],[T('nStudents'),G.enrolled],['الدرجة الكلية للاختبار',nf(tot)],['العام الدراسي',yearTerm(e)]])}
+ ${rInfo([['المادة',e.subject],['الصف',shortGrade(e.grade)],['الفصل',c.name],['الفترة التقويمية',e.period],['اسم '+T('teacher'),st.teacher],[T('nStudents'),G.enrolled],['الدرجة الكلية للاختبار',nf(tot)],['العام الدراسي',yearTerm(e)]])}${incMark(G)}
  <div class="rb cr"><div><table class="rtb"><thead><tr><th style="width:8mm">م</th>${named?`<th>${T('nameOf')}</th>`:''}<th>الدرجة</th><th>النسبة</th><th>التقدير</th></tr></thead><tbody>${rows}</tbody></table></div>
  <div>${bx('الإحصاءات العددية',countTable(G))}${bx('النسب المئوية',pctTable(G))}${bx(T('countBy'),rBars(G),1)}${bx(T('gradesOf'),rDonut(G),1)}${bx('مفتاح التقديرات',keyTable())}${bx('المؤشرات الإحصائية',indTable(G))}</div></div>
  ${rFoot(e.demo)}</section>`}
@@ -896,7 +1040,7 @@ function sumBody(G,scope,noteKey,global){return `<div class="rb sumgrid"><div>${
 /* ملخص الصف (تحليل واحد) */
 function repGrade(e){const st=S.settings,{html,G}=sumTable([{e,classes:e.classes}],false)
  return `<section class="sheet">${rHeader('ملخص تحليل نتائج الفصول',e.demo)}
- ${rInfo([['المادة',e.subject],['الصف',shortGrade(e.grade)],['الفصول',clsRange(e.classes)],['الفترة التقويمية',e.period],['اسم '+T('teacher'),st.teacher],[T('nStudents'),G.enrolled],['الدرجة الكلية للاختبار',nf(totalOf(e))],['العام الدراسي',yearTerm(e)]])}
+ ${rInfo([['المادة',e.subject],['الصف',shortGrade(e.grade)],['الفصول',clsRange(e.classes)],['الفترة التقويمية',e.period],['اسم '+T('teacher'),st.teacher],[T('nStudents'),G.enrolled],['الدرجة الكلية للاختبار',nf(totalOf(e))],['العام الدراسي',yearTerm(e)]])}${incMark(G)}
  <div class="rb">${html}</div>
  ${sumBody(G,`<b>يشمل ${e.classes.length} ${e.classes.length>2&&e.classes.length<11?'فصول':'فصلًا'} من ${esc(e.grade)}</b><br><small>مادة ${esc(e.subject)} · ${esc(e.period)}</small>`)}
  ${rFoot(e.demo,notesBox('sum','تُكتب الملاحظات والتوصيات هنا قبل الطباعة، وتُحفظ تلقائيًا.'))}</section>`}
@@ -941,7 +1085,7 @@ function pReports(){
  <div class="card"><div class="rtools" style="margin:0"><label class="row">التحليل<select onchange="S.current=this.value;UI.rcls='';render()">${[...S.exams].sort((a,b)=>b.updatedAt-a.updatedAt).map(x=>`<option value="${x.id}" ${x.id===e.id?'selected':''}>${esc(examLabel(x))}${x.year?' · '+esc(x.year):''}</option>`).join('')}</select></label>${chips(types,UI.rtype,'setRType')}</div>${controls?`<div class="row wrapr mt2" style="gap:12px">${controls}</div>`:''}</div>
  ${inFrame?`<div class="mt2">${note('البرنامج مفتوح الآن داخل معاينة، والطباعة من المعاينة قد تُخرج ملفًا مختلفًا عن الشاشة. للحصول على PDF مطابق: نزّل الملف وافتحه مباشرة في متصفح Chrome أو Edge على الحاسب، أو افتحه من رابط الموقع.','warn')}</div>`:''}
  <details class="mt2"><summary class="link" style="cursor:pointer">إعدادات الطباعة الصحيحة</summary><div class="card mt2" style="padding:12px 16px"><ol style="margin:0;padding-inline-start:20px;line-height:2"><li>المتصفح المفضل: Chrome أو Edge على الحاسب.</li><li>الوجهة: «حفظ بتنسيق PDF»، وحجم الورق: A4.</li><li>الهوامش: «افتراضي»، والمقياس: «افتراضي» (100%).</li><li>تفعيل خيار «رسومات الخلفية» إن ظهر.</li></ol><p class="hint mt2">زر «تصدير Excel» يُخرج البيانات والجداول للتحليل، ولا يُخرج شكل التقرير المطبوع.</p></div></details>
- ${miss.length?`<div class="mt2">${note(`بيانات ناقصة في التقرير: ${miss.join('، ')}. تُستكمل من <a href="#settings">الإعدادات</a>.`,'warn')}</div>`:''}</div>
+ ${miss.length?`<div class="mt2">${note(`بيانات ناقصة في التقرير: ${miss.join('، ')}. تُستكمل من <a href="#settings">الإعدادات</a>.`,'warn')}</div>`:''}${e.classes.length?reviewNote(e):''}</div>
  <div class="pview mt">${sheets||`<div class="card empty">${ico('info',36)}<p>لا توجد بيانات كافية لهذا التقرير.</p></div>`}</div>`
  bindNotes()
 }
@@ -999,9 +1143,12 @@ function pSettings(){const st=S.settings,f=(k,l,ph='')=>`<label>${l}<input data-
  <div><h4>شعار المدرسة (اختياري)</h4><div class="row mt2" style="min-height:70px">${st.schoolLogo?`<img src="${st.schoolLogo}" alt="" style="max-height:64px">`:'<span class="muted">لا يوجد</span>'}</div><div class="row wrapr mt2"><label class="btn sm">${ico('upload',16)}رفع الشعار<input type="file" accept="image/png,image/jpeg,image/svg+xml" hidden onchange="setLogo('schoolLogo',this)"></label>${st.schoolLogo?`<button class="btn sm danger" onclick="setSt('schoolLogo','')">إزالة</button>`:''}</div></div></div></section>
  <section class="card mt"><h2>المواد الدراسية</h2><div class="fields"><label class="full">مواد إضافية تظهر في القائمة (مادة في كل سطر)<textarea rows="3" onchange="setSt('subjects',this.value)">${esc((st.subjects||[]).join('\n'))}</textarea></label></div></section>
  <section class="card mt"><h2>البيانات والنسخ الاحتياطي</h2>
- ${note(`البيانات محفوظة في متصفح هذا الجهاز وعلى هذا الرابط فقط${storeMode==='idb'?'':' (بطريقة تخزين احتياطية)'}، ولا تُرسل إلى أي خادم. قد تُفقد عند مسح بيانات المتصفح، ولا تنتقل تلقائيًا إلى جهاز آخر. لذلك تُحفظ نسخة احتياطية بانتظام.`)}
- <div class="row wrapr mt"><button class="btn primary" onclick="backup()">${ico('download')}حفظ نسخة احتياطية</button><label class="btn">${ico('upload')}استعادة نسخة<input type="file" accept=".json,application/json" hidden onchange="restore(this)"></label></div>
- <p class="hint mt2">ملف النسخة الاحتياطية يتضمن بيانات ${T('students')} ودرجاتهم، فيُحفظ في مكان آمن ولا يُشارك.</p>
+ ${note(`البيانات محفوظة في متصفح هذا الجهاز وعلى هذا الرابط فقط${storeMode==='idb'?'':' (بطريقة تخزين احتياطية)'}، ولا تُرسل إلى أي خادم، ولا تنتقل تلقائيًا إلى جهاز آخر. ومسح بيانات التصفح أو سجل المتصفح لهذا الموقع يحذفها؛ لذلك تُحفظ نسخة احتياطية بانتظام.`)}
+ <div class="kpis bi-k bk-st mt2"><div class="kpi"><span>آخر حفظ على هذا الجهاز</span><b>${META.lastSave?fmtTime(META.lastSave):'—'}</b><small>${META.lastSave?fmtDate(META.lastSave):''}</small></div><div class="kpi ${!META.lastBackup&&hasRealData()?'warn':''}"><span>آخر نسخة احتياطية</span><b>${META.lastBackup?fmtDate(META.lastBackup):'لم تُحفظ بعد'}</b><small>${META.lastBackup?ago(META.lastBackup):''}</small></div><div class="kpi"><span>تعديلات بعد آخر نسخة</span><b>${META.changes}</b></div></div>
+ <div class="row wrapr mt"><button class="btn primary" onclick="backup()">${ico('download')}حفظ نسخة احتياطية</button><label class="btn">${ico('upload')}استعادة أو دمج نسخة<input type="file" accept=".json,application/json" hidden onchange="restore(this)"></label></div>
+ <p class="hint mt2">${'showSaveFilePicker'in window&&!inFrame?'يُطلب اختيار مكان الحفظ، ويتذكر المتصفح المجلد في المرات التالية. ويُقترح مجلد OneDrive على الحاسب.':'تُحفظ النسخة في مجلد التنزيلات، ويمكن نقلها بعد ذلك إلى OneDrive.'} الملف يتضمن بيانات ${T('students')} ودرجاتهم، فيُحفظ في مكان آمن ولا يُشارك.</p>
+ <details class="mt2"><summary>حفظ النسخة في OneDrive</summary><ol class="bi-why mt2"><li>على الحاسب (Chrome أو Edge): عند الضغط على «حفظ نسخة احتياطية» تظهر نافذة اختيار المكان، فيُختار مجلد OneDrive من الشريط الجانبي، ويتذكره المتصفح بعد ذلك.</li><li>إذا نُزّل الملف إلى «التنزيلات» مباشرة: يُنقل منه إلى مجلد OneDrive.</li><li>على iPad أو الجوال: يُحفظ الملف في تطبيق «الملفات»، ثم يُنقل إلى OneDrive من التطبيق نفسه.</li><li>هذا حفظ يدوي لنسخة من البيانات وليس مزامنة تلقائية، لذلك تُحفظ نسخة جديدة بعد كل عمل مهم.</li></ol></details>
+ ${PRE_AT?`<div class="mt2">${note(`حُفظت نقطة استعادة قبل آخر استعادة أو دمج (${fmtDate(PRE_AT)} · ${fmtTime(PRE_AT)}). <button class="link" onclick="rollback()">إعادة البيانات كما كانت قبلها</button>`)}</div>`:''}
  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
  <h3>الأمثلة التجريبية</h3><p class="hint">${nDemo?`يوجد ${nDemo} تحليل تجريبي، وتظهر تقاريره بعبارة «نموذج توضيحي».`:'لا توجد أمثلة تجريبية.'}</p><div class="row wrapr mt2">${nDemo?`<button class="btn danger" onclick="delDemo()">حذف الأمثلة التجريبية</button>`:`<button class="btn" onclick="addDemo()">إضافة أمثلة تجريبية</button>`}<button class="btn danger" onclick="wipeAll()">حذف جميع البيانات</button></div></section>`
 }
@@ -1066,18 +1213,36 @@ async function unzip(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e
   const st=lho+30+dv.getUint16(lho+26,true)+dv.getUint16(lho+28,true),data=u.subarray(st,st+cs)
   if(m===0)out[name]=dec.decode(data);else if(m===8){let t;if('DecompressionStream'in window&&!window.__noDS){try{t=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(_){}}out[name]=t!=null?t:dec.decode(inflateRaw(data))}}
  return out}
-async function readXlsx(buf){const f=await unzip(buf),X=t=>new DOMParser().parseFromString(t,'application/xml')
+const RELNS='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+/* كل الأوراق الظاهرة في ملف Excel مع أرقام الصفوف الأصلية: [{name, rows, rn}] */
+async function readBook(buf){const f=await unzip(buf),X=t=>new DOMParser().parseFromString(t||'<x/>','application/xml')
  const ss=f['xl/sharedStrings.xml']?[...X(f['xl/sharedStrings.xml']).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[]
- let target='xl/worksheets/sheet1.xml';try{const wb=X(f['xl/workbook.xml']),sh=wb.getElementsByTagName('sheet')[0],rid=sh.getAttribute('r:id')||sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'),rel=[...X(f['xl/_rels/workbook.xml.rels']).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);if(rel){const t=rel.getAttribute('Target').replace(/^\//,'');target=t.startsWith('xl/')?t:'xl/'+t}}catch{}
- const doc=X(f[target]||Object.entries(f).find(([k])=>k.includes('worksheets/'))?.[1]||'<x/>'),rows=[]
- ;[...doc.getElementsByTagName('row')].forEach(r=>{const ri=(+r.getAttribute('r')||rows.length+1)-1,arr=[];[...r.getElementsByTagName('c')].forEach((c,ci)=>{const ref=c.getAttribute('r'),col=ref?ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1:ci,t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent
-  arr[col]=t==='s'?ss[+v]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):t==='b'?v:v!=null?(isNaN(+v)?v:+v):''});rows[ri]=arr})
- return rows.filter(Boolean).map(r=>Array.from(r,x=>x??''))}
+ let list=[]
+ try{const rels=[...X(f['xl/_rels/workbook.xml.rels']).getElementsByTagName('Relationship')]
+  list=[...X(f['xl/workbook.xml']).getElementsByTagName('sheet')].filter(sh=>!/hidden/i.test(sh.getAttribute('state')||'')).map(sh=>{const rid=sh.getAttribute('r:id')||sh.getAttributeNS(RELNS,'id'),rel=rels.find(r=>r.getAttribute('Id')===rid);if(!rel)return null;const t=rel.getAttribute('Target').replace(/^\//,'');return {name:sh.getAttribute('name')||'',path:t.startsWith('xl/')?t:'xl/'+t}}).filter(x=>x&&f[x.path])}catch{}
+ if(!list.length)list=Object.keys(f).filter(k=>/^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map((k,i)=>({name:'',path:k}))
+ return list.map(({name,path})=>{const rows=[],rn=[]
+  ;[...X(f[path]).getElementsByTagName('row')].forEach(r=>{const arr=[];[...r.getElementsByTagName('c')].forEach((c,ci)=>{const ref=c.getAttribute('r'),col=ref?ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1:ci,t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0]?.textContent
+   arr[col]=t==='s'?ss[+v]:t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):t==='b'?v:v!=null?(isNaN(+v)?v:+v):''});rows.push(Array.from(arr,x=>x??''));rn.push(+r.getAttribute('r')||rn.length+1)})
+  return {name,rows,rn}})}
+async function readXlsx(buf){const b=await readBook(buf);return b.length?b[0].rows:[]}
+/* النصوص: UTF-8 أولًا، ثم ترميز Windows العربي الذي يحفظ به Excel ملفات CSV أحيانًا */
+function decodeText(buf){const u=new Uint8Array(buf);try{return new TextDecoder('utf-8',{fatal:true}).decode(u)}catch{try{return new TextDecoder('windows-1256').decode(u)}catch{return new TextDecoder().decode(u)}}}
+function parseDelim(t){t=String(t).replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');const head=t.split('\n').slice(0,30).join('\n'),c=ch=>head.split(ch).length,d=c('\t')>1?'\t':c(';')>c(',')?';':','
+ const rows=[],rn=[];let row=[],cell='',q=false,line=1,start=1
+ for(let i=0;i<t.length;i++){const ch=t[i]
+  if(q){if(ch==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else{if(ch==='\n')line++;cell+=ch}continue}
+  if(ch==='"'&&cell.trim()===''){q=true;cell='';continue}
+  if(ch===d){row.push(cell.trim());cell='';continue}
+  if(ch==='\n'){row.push(cell.trim());rows.push(row);rn.push(start);row=[];cell='';line++;start=line;continue}
+  cell+=ch}
+ if(cell.trim()!==''||row.length){row.push(cell.trim());rows.push(row);rn.push(start)}
+ return {rows,rn}}
 function readText(t){const lines=t.replace(/^\ufeff/,'').replace(/\r/g,'').split('\n').filter(l=>l.trim());const d=lines.some(l=>l.includes('\t'))?'\t':lines.some(l=>l.includes(';'))?';':',';return lines.map(l=>l.split(d).map(x=>x.replace(/^"|"$/g,'').trim()))}
 function importDialog(cid){const e=ex(),c=clsOf(e,cid),Q=e.mode==='quick',tot=totalOf(e);let rows=null
  modal(`استيراد إلى فصل ${esc(classLabel(e,c))}`,`<p>ملف Excel (‎.xlsx) أو CSV، أو لصق جدول منسوخ. ${Q?'يُستورد عمود الاسم وعمود الدرجة الكلية.':'تُستورد الأسماء فقط.'}</p>
  <div class="row wrapr mt2"><label class="btn">${ico('upload',17)}اختيار ملف<input type="file" accept=".xlsx,.csv,.txt" hidden id="impF"></label><span class="muted">أو</span></div>
- <textarea id="impT" rows="3" class="mt2" placeholder="لصق الجدول هنا"></textarea><div id="impCfg" class="mt2"></div>`)
+ <textarea id="impT" rows="3" class="mt2" placeholder="لصق الجدول هنا"></textarea><div id="impCfg" class="mt2"></div><p class="hint mt2">لكل الفصول من ملف واحد: <button type="button" class="link" onclick="bulkDialog()">استيراد كل الفصول</button></p>`)
  dialog.classList.add('wide')
  const cfg=()=>{if(!rows||!rows.length){$('#impCfg').innerHTML='';return}
   const nc=Math.max(...rows.map(r=>r.length)),head=rows[0].some(x=>/الاسم|اسم|الدرجة|درجة|المجموع|name|score/i.test(String(x))),body=rows.slice(head?1:0,40),cols=[...Array(nc).keys()]
@@ -1112,14 +1277,328 @@ function importDialog(cid){const e=ex(),c=clsOf(e,cid),Q=e.mode==='quick',tot=to
  $('#impF').onchange=ev=>{const f=ev.target.files[0];if(f)load(f)}
  $('#impT').oninput=ev=>{const t=ev.target.value;if(t.trim()){rows=readText(t);cfg()}}}
 
+/* ============ الاستيراد الجماعي لكل الفصول ============ */
+/* البيانات المستوردة غير موثوقة: تُنظَّف النصوص وتُحدّ أطوالها، ولا يُحفظ منها إلا الفصل والاسم والدرجات */
+let BI=null,UNDO=null
+const UNDOK='undo-import'
+const cleanCell=v=>String(v??'').replace(/[\u0000-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g,' ').replace(/\s+/g,' ').trim()
+const normH=v=>normName(cleanCell(v)).replace(/\(.*?\)/g,'').replace(/[:：*]/g,'').replace(/\s+/g,' ').trim().toLowerCase()
+const H_NAME=/(^|\s)(ال)?اسم(\s|$)|اسم ال|^name|student/i,H_NOTSTU=/مدرس|معلم|مدير|مكتب|ادار|ولي|مشرف/
+const H_ID=/هوي|سجل|اقام|جواز|رقم ال(طالب|طالبه|طالبة)|^id$|national|iqama/i
+const H_SER=/^(م|#|ر|ت|الرقم|رقم|تسلسل|التسلسل|no\.?|n)$/i
+const H_GRD=/^(ال)?صف$|^grade$/i
+const H_SCORE=/درج|مجموع|اجمالي|الكلي|score|total|mark|نتيج/i,H_SKIP=/نسب|%|تقدير|ملاحظ|حال/i
+const isClsH=t=>/(^|\s|ال)(فصل|شعب)/.test(t)&&!/دراس/.test(t)||/^(class|section)/i.test(t)
+const fcnt=n=>n===1?'فصل واحد':n===2?'فصلان':n>=3&&n<=10?n+' فصول':n+' فصلًا'
+const rcnt=n=>n===1?'سجل واحد':n===2?'سجلان':n>=3&&n<=10?n+' سجلات':n+' سجلًا'
+/* اسم الفصل: «الرابع / 1» أو «4-1» أو «فصل 2» يُختصر إلى رقم الفصل كما في بقية البرنامج */
+const clsClean=v=>{const s=toLatin(cleanCell(v)),m=s.match(/^.*?(?:فصل|شعب|class|section|أول|اول|ثان|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)\D*?(\d{1,2})$/i)||s.match(/^\d{1,2}\s*[\/\-–_.]\s*(\d{1,2})$/);return (m?m[1]:s).slice(0,30)}
+const biVal=v=>{if(typeof v==='number')return Number.isFinite(v)?v:NaN;const s=normName(cleanCell(v));if(!s||/^[-–—_.]+$/.test(s))return '';if(/^(غ\.?|غائبة?|غائبه|غياب|abs|absent)$/i.test(s))return 'abs';if(/غ/.test(s))return NaN;return parseMark(s)}
+const hasData=(e,s)=>isNum(s.score)||Object.values(s.marks||{}).some(isNum)
+const qKey=x=>{const s=normH(x).replace(/\s+/g,''),d=s.match(/\d+/g);return {s,d:d&&d.length===1?d[0]:null,q:/^(س|سؤال|السؤال|q|ف|فقره|الفقره|بند)?\d+$/i.test(s.replace(/[\-_.]/g,''))}}
+const itemMatch=(label,head)=>{const a=qKey(label),b=qKey(head);if(!b.s)return false;return a.s===b.s||!!(a.d&&b.d&&a.d===b.d&&a.q&&b.q)}
+
+/* ورقة واحدة: اكتشاف سطر العناوين (قد تسبقه أسطر بيانات المدرسة كما في تصدير نور) */
+function biSheet(name,rows,rn,idx,fromFile){
+ let h=-1,best=0
+ for(let i=0;i<Math.min(rows.length,25);i++){const r=rows[i].map(normH);if(r.filter(Boolean).length<2||!r.some(t=>H_NAME.test(t)&&!H_NOTSTU.test(t)))continue
+  const sc=1+r.filter(t=>H_ID.test(t)||H_SER.test(t)||isClsH(t)||H_GRD.test(t)||H_SCORE.test(t)).length;if(sc>best){best=sc;h=i}}
+ const nc=Math.max(0,...rows.map(r=>r.length)),keys=[],seen={}
+ for(let i=0;i<nc;i++){const t=h>=0?cleanCell(rows[h][i]).slice(0,60):'';let k=t&&normH(t)?'h:'+normH(t):'c:'+i;if(seen[k]){seen[k]++;k+='#'+seen[k]}else seen[k]=1;keys.push({k,label:t})}
+ let meta='';for(let i=0;i<h;i++){const m=normName(rows[i].map(cleanCell).filter(Boolean).join(' ')).match(/(?:الفصل|الشعبه|الشعبة)\s*[:：\-]?\s*([^\s:،,]+)/);if(m&&!/دراس/.test(m[1])){meta=m[1];break}}
+ const data=[];for(let i=h+1;i<rows.length;i++)data.push({r:rows[i],n:rn[i]})
+ const nm=cleanCell(name).slice(0,40),generic=!nm||/^(sheet|ورقه|ورقة|الورقه|الورقة)\s*\d*$/i.test(normName(nm)),guess=clsClean(nm)
+ return {name:nm||(fromFile?'الجدول':'ورقة '+(idx+1)),h,keys,data,cls:meta?clsClean(meta):fromFile?(/^\d{1,2}$/.test(guess)?guess:'1'):generic?String(idx+1):guess}}
+const biTextSheet=(t,name)=>{const {rows,rn}=parseDelim(t);return biSheet(name,rows,rn,0,true)}
+
+/* اكتشاف الأعمدة تلقائيًا عبر كل الأوراق، مع إمكانية الربط اليدوي */
+function biDetect(){const e=BI.e,Q=e.mode==='quick',tot=totalOf(e),U=new Map()
+ BI.sheets.forEach(sh=>sh.keys.forEach((o,i)=>{let u=U.get(o.k);if(!u){u={k:o.k,label:o.label||('العمود '+colN(i)),vals:[]};U.set(o.k,u)}sh.data.slice(0,80).forEach(d=>u.vals.push(d.r[i]))}))
+ BI.cols=[...U.values()]
+ const t=u=>normH(u.label),filled=u=>u.vals.filter(v=>cleanCell(v)!==''),
+  idLike=u=>{const f=filled(u);return f.length>=3&&f.filter(v=>/^\d{9,12}$/.test(toLatin(cleanCell(v)))).length>=f.length*.6},
+  seq=u=>{const f=filled(u).map(v=>+toLatin(cleanCell(v)));return f.length>=3&&f.every((x,k)=>Number.isInteger(x)&&(k===0||x===f[k-1]+1))},
+  arab=u=>filled(u).filter(v=>/[\u0600-\u06FF]{2,}\s+[\u0600-\u06FF]{2,}/.test(cleanCell(v))).length
+ BI.cols.forEach(u=>{u.id=H_ID.test(t(u))||idLike(u);u.ser=!u.id&&(H_SER.test(t(u))||seq(u))})
+ const free=u=>!u.id&&!u.ser,hd=u=>u.k.startsWith('h:')
+ let name=BI.cols.find(u=>free(u)&&hd(u)&&H_NAME.test(t(u))&&!H_NOTSTU.test(t(u)))
+ if(!name)name=BI.cols.filter(u=>free(u)&&arab(u)>0).sort((a,b)=>arab(b)-arab(a))[0]
+ const cls=BI.cols.find(u=>u!==name&&free(u)&&hd(u)&&isClsH(t(u)))
+ const grade=BI.cols.find(u=>u!==name&&u!==cls&&free(u)&&hd(u)&&H_GRD.test(t(u)))
+ const used=new Set([name,cls,grade].filter(Boolean)),m={name:name?.k||'',cls:cls?.k||'',grade:grade?.k||'',score:'',items:{}}
+ if(Q){const nums=u=>filled(u).map(biVal),fit=u=>nums(u).filter(v=>v==='abs'||isNum(v)&&v>=0&&v<=tot).length
+  let s=BI.cols.find(u=>!used.has(u)&&free(u)&&hd(u)&&H_SCORE.test(t(u))&&!H_SKIP.test(t(u)))
+  if(!s)s=BI.cols.filter(u=>!used.has(u)&&free(u)&&fit(u)>0&&fit(u)>=filled(u).length*.8).sort((a,b)=>fit(b)-fit(a))[0]
+  m.score=s?.k||''}
+ else e.items.forEach(q=>{const u=BI.cols.find(u=>!used.has(u)&&free(u)&&hd(u)&&itemMatch(q.label,u.label));if(u){m.items[q.id]=u.k;used.add(u)}})
+ BI.map=m}
+function biGrades(){const k=BI.map.grade;if(!k)return [];const c={};BI.sheets.forEach(sh=>{const i=sh.keys.findIndex(o=>o.k===k);if(i<0)return;sh.data.forEach(d=>{const v=normH(d.r[i]);if(v)c[v]=(c[v]||0)+1})});return Object.entries(c)}
+function biGradeDefault(){const g=biGrades(),eg=normName(BI.e.grade);BI.gsel='';if(g.length>1){const hit=g.find(([v])=>{const w=v.replace(/^(ال)?صف\s*/,'').replace(/^ال/,'').split(' ')[0];return w.length>1&&eg.includes(w)});if(hit)BI.gsel=hit[0]}}
+
+/* المعاينة: تجميع الصفوف في فصول، ورصد الدرجات غير الصحيحة والصفوف المستبعدة مع السبب */
+function biCompute(){const e=BI.e,Q=e.mode==='quick',m=BI.map,tot=totalOf(e),items=Q?[]:e.items.filter(q=>m.items[q.id])
+ const G=new Map(),excl=[],agg={},bad=[];let empty=0,other=0
+ const drop=(sh,n,why)=>{excl.push({s:sh.name,n,why});agg[why]=(agg[why]||0)+1}
+ BI.sheets.forEach((sh,si)=>{const ci=k=>k?sh.keys.findIndex(o=>o.k===k):-1,nI=ci(m.name),cI=ci(m.cls),gI=ci(m.grade),sI=Q?ci(m.score):-1,iI=items.map(q=>[q,ci(m.items[q.id])]).filter(x=>x[1]>=0)
+  const hdr=sh.h>=0?sh.keys.map(o=>normH(o.label)):null;let carry=''
+  sh.data.forEach(({r,n})=>{const cell=i=>i>=0?r[i]:''
+   if(!r.some(x=>cleanCell(x)!=='')){empty++;return}
+   if(hdr&&nI>=0&&hdr[nI]&&normH(cell(nI))===hdr[nI]){drop(sh,n,'سطر عناوين مكرر');return}
+   const nm=cleanCell(cell(nI)).replace(/^[\d٠-٩\s.\-–)(:]+/,'').slice(0,120)
+   if(nm&&/^(المجموع|المتوسط|الاجمالي|اجمالي|العدد|عدد|النسبه|النسبة|المعدل)/.test(normName(nm))){drop(sh,n,'سطر إحصائي (مجموع أو متوسط)');return}
+   if(gI>=0&&BI.gsel&&normH(cell(gI))!==BI.gsel){other++;return}
+   let cn=cI>=0?cleanCell(cell(cI)):'';if(cI>=0){if(cn)carry=cn;else cn=carry}else cn=sh.cls
+   const vals=Q?(sI>=0?[['score',cell(sI),tot,'الدرجة الكلية']]:[]):iI.map(([q,i])=>[q.id,cell(i),+q.max,q.label])
+   const P=vals.map(([k,raw,mx,lb])=>{const fk=si+':'+n+':'+k,f=BI.fix[fk],use=f!=null?f:raw;return {k,raw:use,mx,lb,fk,v:biVal(use),fixed:f!=null}})
+   if(!nm&&!P.some(p=>p.v!=='')){empty++;return}
+   if(!nm&&!Q){drop(sh,n,`بلا اسم ${T('one')}`);return}
+   if(nm&&!/[\u0600-\u06FFa-zA-Z]{2,}/.test(nm)){drop(sh,n,'الاسم ليس نصًا');return}
+   if(!cn){drop(sh,n,'لم يُحدَّد الفصل');return}
+   cn=clsClean(cn);const key=normName(cn)
+   let g=G.get(key);if(!g){g={key,name:cn,rows:[],sheets:new Set()};G.set(key,g)}g.sheets.add(sh.name)
+   const absent=P.some(p=>p.v==='abs')&&!P.some(p=>isNum(p.v)),row={nm,absent,score:'',marks:{},bad:0,s:sh.name,n}
+   P.forEach(p=>{if(p.v===''||p.v==='abs'&&absent)return
+    const ok=isNum(p.v)&&p.v>=0&&p.v<=p.mx+1e-9
+    if(!ok){row.bad++;bad.push({g:key,nm,lb:p.lb,raw:cleanCell(p.raw).slice(0,20),mx:p.mx,fk:p.fk,s:sh.name,n,why:p.v==='abs'?'«غ» مع درجات أخرى':isNum(p.v)?(p.v<0?'درجة سالبة':'أكبر من '+nf(p.mx)):'ليست رقمًا'});return}
+    const v=Math.round(p.v*1e4)/1e4;if(Q)row.score=v;else row.marks[p.k]=v})
+   g.rows.push(row)})})
+ const list=[...G.values()]
+ list.forEach(g=>{g.exist=e.classes.find(c=>normName(c.name)===g.key)||e.classes.find(c=>normName(clsClean(c.name))===g.key)||null
+  g.dups=dupsOf(g.rows.map(r=>r.nm).filter(Boolean));g.unnamed=g.rows.filter(r=>!r.nm).length;g.scored=g.rows.filter(r=>Q?isNum(r.score):Object.keys(r.marks).length).length;g.abs=g.rows.filter(r=>r.absent).length;g.bad=g.rows.filter(r=>r.bad).length
+  if(!BI.cls[g.key])BI.cls[g.key]={act:g.exist?'add':'new',name:g.name}
+  const st=BI.cls[g.key];if(g.exist&&st.act==='new')st.act='add';if(!g.exist&&!['new','skip'].includes(st.act))st.act='new'
+  g.match=0;g.conf=0
+  if(g.exist){const pool=[...g.exist.students]
+   g.rows.forEach(r=>{if(!r.nm)return;const i=pool.findIndex(s=>s.name&&normName(s.name)===normName(r.nm));if(i<0)return;const s=pool.splice(i,1)[0];g.match++
+    if(r.absent){if(!s.absent&&hasData(e,s))g.conf++;return}
+    const fs=Q?(isNum(r.score)?{score:r.score}:{}):r.marks;if(!Object.keys(fs).length)return
+    if(s.absent||Object.entries(fs).some(([k,v])=>{const o=k==='score'?s.score:s.marks[k];return isNum(o)&&o!==v}))g.conf++})}})
+ BI.R={G:list,excl,agg,bad,empty,other}}
+
+function bulkDialog(){const e=ex();if(!e)return
+ BI={e,sheets:null,map:null,fix:{},cls:{},gsel:'',over:false,src:''}
+ modal('استيراد كل الفصول',`<p>ملف Excel واحد لكل الفصول: ورقة لكل فصل، أو ورقة واحدة فيها عمود للفصل. ويُقبل ملف CSV أو لصق جدول منسوخ من Excel أو نور.</p>
+ <div class="row wrapr mt2"><label class="btn primary">${ico('upload',17)}اختيار ملف<input type="file" accept=".xlsx,.csv,.txt" hidden id="biF"></label><button class="btn" type="button" onclick="biTemplate()">${ico('download',17)}تنزيل قالب Excel</button><span class="hint" id="biSrc"></span></div>
+ <details class="bi-paste mt2"><summary>لصق جدول بدلًا من الملف</summary><textarea id="biT" rows="4" class="mt2" placeholder="يُنسخ الجدول مع سطر العناوين ويُلصق هنا"></textarea></details>
+ <div id="biCfg"></div>`)
+ dialog.classList.add('wide')
+ $('#biF').onchange=ev=>{const f=ev.target.files[0];ev.target.value='';if(f)biLoad(f)}
+ let tm;$('#biT').oninput=ev=>{clearTimeout(tm);tm=setTimeout(()=>{const t=ev.target.value;if(t.trim())biSet([biTextSheet(t,'')],'الجدول الملصوق')},350)}}
+async function biLoad(f){const box=$('#biCfg');if(f.size>15*1024*1024){box.innerHTML='<div class="mt">'+note('حجم الملف كبير، والحد 15 ميجابايت.','err')+'</div>';return}
+ box.innerHTML='<p class="muted mt">جارٍ قراءة الملف…</p>'
+ try{let sheets
+  if(/\.xlsx$/i.test(f.name)){const b=await readBook(await f.arrayBuffer());sheets=b.filter(x=>!/تعليمات|ارشادات|إرشادات|instructions|readme/i.test(x.name)).map((x,i)=>biSheet(x.name,x.rows,x.rn,i,false))}
+  else sheets=[biTextSheet(decodeText(await f.arrayBuffer()),f.name.replace(/\.[^.]+$/,''))]
+  biSet(sheets,f.name)}
+ catch(err){box.innerHTML='<div class="mt">'+note(err&&err.message==='nodecomp'?'هذا المتصفح لا يدعم قراءة ملفات xlsx. يُحفظ الملف بصيغة CSV أو يُنسخ الجدول ويُلصق.':'تعذّرت قراءة الملف. يُتأكد أنه ملف Excel صالح (xlsx) أو CSV.','err')+'</div>'}}
+function biSet(sheets,src){const box=$('#biCfg');if(!box||!BI)return
+ sheets=sheets.filter(x=>x.data.some(d=>d.r.some(v=>cleanCell(v)!=='')))
+ if(!sheets.length){box.innerHTML='<div class="mt">'+note('لم يُعثر على بيانات في الملف.','err')+'</div>';return}
+ if(sum(sheets.map(x=>x.data.length))>20000){box.innerHTML='<div class="mt">'+note('الملف كبير جدًا (أكثر من 20 ألف صف).','err')+'</div>';return}
+ Object.assign(BI,{sheets,fix:{},cls:{},over:false,src});biDetect();biGradeDefault()
+ $('#biSrc').innerHTML=`<bdi>${esc(cleanCell(src).slice(0,60))}</bdi>${sheets.length>1?` · ${sheets.length>10?sheets.length+' ورقة':sheets.length+' أوراق'}`:''}`;biRender()}
+function biRender(){const e=BI.e,Q=e.mode==='quick',m=BI.map,G=biGrades(),nQ=Object.keys(m.items).length
+ const opt=(sel,none)=>`<option value="">${none}</option>${BI.cols.map(u=>`<option value="${esc(u.k)}" ${u.k===sel?'selected':''}>${esc(u.label.slice(0,40))}${u.id?' (رقم هوية، لا يُستورد)':u.ser?' (ترقيم)':''}</option>`).join('')}`
+ $('#biCfg').innerHTML=`<h3 class="mt">ربط الأعمدة</h3><p class="hint">اكتُشفت الأعمدة تلقائيًا، ويمكن تغيير أي ربط. أعمدة الهوية والترقيم لا تُستورد.</p><div class="fields mt2">
+ <label>عمود الاسم<select data-m="name">${opt(m.name,'— لا يوجد —')}</select></label>
+ <label>عمود الفصل<select data-m="cls">${opt(m.cls,BI.sheets.length>1?'— اسم كل ورقة —':'— فصل واحد —')}</select></label>
+ <label>عمود الصف (اختياري)<select data-m="grade">${opt(m.grade,'— لا يوجد —')}</select></label>
+ ${Q?`<label>عمود الدرجة الكلية<select data-m="score">${opt(m.score,'— الأسماء فقط —')}</select></label>`:''}
+ ${G.length>1?`<label>الصف المستورد<select id="biG"><option value="">كل الصفوف (${sum(G.map(x=>x[1]))})</option>${G.map(([v,n])=>`<option value="${esc(v)}" ${BI.gsel===v?'selected':''}>${esc(v.slice(0,30))} (${n})</option>`).join('')}</select></label>`:''}</div>
+ ${!Q&&e.items.length?`<details class="bi-q mt2" ${nQ<e.items.length?'open':''}><summary>ربط أعمدة الأسئلة: <b id="biQn">${nQ} من ${e.items.length}</b></summary><div class="fields mt2">${e.items.map(q=>`<label>${esc(q.label)} <small class="hint">(من ${nf(+q.max)})</small><select data-q="${q.id}">${opt(m.items[q.id]||'','— غير موجود —')}</select></label>`).join('')}</div></details>`:''}
+ ${!Q&&!e.items.length?'<div class="mt2">'+note('لم تُضف أسئلة الاختبار بعد، فتُستورد الفصول والأسماء فقط. وبعد إضافة الأسئلة يمكن استيراد الدرجات بالطريقة نفسها مع اختيار «تحديث الدرجات».')+'</div>':''}
+ <div id="biPrev" class="mt"></div>`
+ $$('#biCfg [data-m]').forEach(s=>s.onchange=()=>{m[s.dataset.m]=s.value;if(s.dataset.m==='grade')biGradeDefault();biRender()})
+ $$('#biCfg [data-q]').forEach(s=>s.onchange=()=>{if(s.value)m.items[s.dataset.q]=s.value;else delete m.items[s.dataset.q];$('#biQn').textContent=`${Object.keys(m.items).length} من ${e.items.length}`;biPrev()})
+ const g=$('#biG');if(g)g.onchange=()=>{BI.gsel=g.value;biPrev()}
+ biPrev()}
+function biPrev(){const box=$('#biPrev');if(!box||!BI)return;biCompute();const e=BI.e,Q=e.mode==='quick',R=BI.R,act=R.G.filter(g=>BI.cls[g.key].act!=='skip')
+ const nRows=sum(R.G.map(g=>g.rows.length)),nAct=sum(act.map(g=>g.rows.length)),conf=sum(act.filter(g=>BI.cls[g.key].act==='update').map(g=>g.conf)),dupN=sum(R.G.map(g=>g.dups.length)),unn=sum(R.G.map(g=>g.unnamed))
+ const kp=(l,v,cls='')=>`<div class="kpi ${cls}"><span>${l}</span><b>${v}</b></div>`
+ const issues=g=>[g.dups.length?`<span class="err">مكرر: ${esc(g.dups.slice(0,3).join('، '))}${g.dups.length>3?'…':''}</span>`:'',g.bad?`<span class="err">${g.bad} بدرجة غير صحيحة</span>`:'',g.unnamed&&Q?`<span class="muted">${g.unnamed} دون اسم</span>`:''].filter(Boolean).join('<br>')||'<span class="ok">لا ملاحظات</span>'
+ const actSel=g=>{const a=BI.cls[g.key].act;return g.exist?`<select data-a="${esc(g.key)}" aria-label="طريقة الاستيراد"><option value="add" ${a==='add'?'selected':''}>إضافة الأسماء الجديدة فقط</option><option value="update" ${a==='update'?'selected':''}>تحديث الدرجات ومطابقة الأسماء</option><option value="replace" ${a==='replace'?'selected':''}>استبدال قائمة الفصل</option><option value="skip" ${a==='skip'?'selected':''}>تخطي</option></select>`:`<select data-a="${esc(g.key)}" aria-label="طريقة الاستيراد"><option value="new" ${a==='new'?'selected':''}>إنشاء فصل جديد</option><option value="skip" ${a==='skip'?'selected':''}>تخطي</option></select>`}
+ const exInfo=g=>{if(!g.exist)return '';const a=BI.cls[g.key].act,k=g.exist.students.length;return `<br><small class="muted">موجود في التحليل (${k})${a==='add'?` · يُضاف ${g.rows.length-g.match} ويبقى الباقي كما هو`:a==='update'?` · مطابقة ${g.match} اسم`:''}</small>`}
+ const reasons=Object.entries(R.agg)
+ box.innerHTML=`<h3>معاينة قبل الاستيراد</h3>
+ <div class="kpis bi-k mt2">${kp('الفصول',R.G.length)}${kp('السجلات',nRows)}${kp(Q?'بدرجة مرصودة':'بدرجات مرصودة',sum(R.G.map(g=>g.scored)))}${kp(T('absentP'),sum(R.G.map(g=>g.abs)))}${R.bad.length?kp('درجات غير صحيحة',R.bad.length,'bad'):''}${R.excl.length?kp('صفوف مستبعدة',R.excl.length,'warn'):''}</div>
+ ${R.G.length?`<div class="tw mt2"><table class="tbl bi-tb"><thead><tr><th class="r">الفصل</th><th>${T('enrolledP')}</th><th>بدرجات</th><th>${T('absentP')}</th><th class="r">ملاحظات</th><th>طريقة الاستيراد</th></tr></thead><tbody>${R.G.map(g=>`<tr class="${BI.cls[g.key].act==='skip'?'skip':''}"><td class="r">${g.exist?`<b>${esc(classLabel(e,g.exist))}</b>`:`<input data-n="${esc(g.key)}" value="${esc(BI.cls[g.key].name)}" maxlength="30" aria-label="اسم الفصل">`}${exInfo(g)}${BI.sheets.length>1?`<br><small class="muted">${esc([...g.sheets].slice(0,2).join('، '))}</small>`:''}</td><td class="num">${g.rows.length}</td><td class="num">${g.scored}</td><td class="num">${g.abs}</td><td class="r">${issues(g)}</td><td>${actSel(g)}</td></tr>`).join('')}</tbody></table></div>
+ <details class="mt2"><summary>عرض أول الأسماء في كل فصل</summary><div class="bi-names mt2">${R.G.map(g=>`<div><b>${esc(g.exist?classLabel(e,g.exist):BI.cls[g.key].name)}</b><span>${esc(g.rows.slice(0,5).map(r=>r.nm||'—').join('، '))}${g.rows.length>5?' …':''}</span></div>`).join('')}</div></details>`:'<div class="mt2">'+note(BI.map.name?'لم يُعثر على صفوف صالحة. يُراجع ربط الأعمدة.':'يُختار عمود الاسم أو عمود الدرجة.','warn')+'</div>'}
+ ${conf?`<div class="mt2">${note(`${rcnt(conf)} في الملف تختلف درجاتها عن الدرجات المرصودة في البرنامج. تبقى درجات البرنامج كما هي ما لم يُسمح بالاستبدال.`,'warn')}<label class="check mt2"><input type="checkbox" id="biOver" ${BI.over?'checked':''}> استبدال الدرجات المرصودة بدرجات الملف لهذه السجلات</label></div>`:''}
+ ${dupN?`<p class="hint mt2">الأسماء المكررة تُستورد كما هي، ويُراجع التكرار بعد الاستيراد إن لزم.</p>`:''}
+ ${R.bad.length?`<details class="bi-bad mt2" open><summary>تصحيح الدرجات غير الصحيحة (${R.bad.length})</summary><p class="hint mt2">تُصحَّح القيمة هنا، أو تُترك فتُستورد الخانة غير مرصودة. الفراغ يعني «غير مرصودة»، والحرف «غ» يعني الغياب.</p><div class="tw mt2"><table class="tbl"><thead><tr><th class="r">${T('nameOf')}</th><th>الفصل</th><th>الخانة</th><th>القيمة في الملف</th><th>السبب</th><th>التصحيح</th></tr></thead><tbody>${R.bad.slice(0,80).map(b=>`<tr><td class="r">${esc(b.nm||'—')}<br><small class="muted">${esc(b.s)} · سطر ${b.n}</small></td><td>${esc(BI.cls[b.g]?.name||'')}</td><td>${esc(b.lb)}</td><td class="ltr">${esc(b.raw)}</td><td class="err">${esc(b.why)}</td><td style="width:110px"><input class="ltr" data-f="${esc(b.fk)}" inputmode="decimal" aria-label="تصحيح الدرجة من 0 إلى ${nf(b.mx)}" placeholder="0 – ${nf(b.mx)}"></td></tr>`).join('')}</tbody></table></div>${R.bad.length>80?`<p class="hint mt2">يظهر أول 80 فقط.</p>`:''}</details>`:''}
+ ${R.excl.length||R.other||R.empty?`<details class="mt2"><summary>صفوف لم تُستورد (${R.excl.length+R.other+R.empty})</summary><ul class="bi-why mt2">${reasons.map(([w,n])=>`<li>${esc(w)}: <b>${n}</b></li>`).join('')}${R.other?`<li>صف دراسي آخر غير المختار: <b>${R.other}</b></li>`:''}${R.empty?`<li>صفوف فارغة: <b>${R.empty}</b></li>`:''}</ul>${R.excl.length?`<div class="tw mt2"><table class="tbl"><thead><tr><th class="r">الورقة</th><th>السطر</th><th class="r">السبب</th></tr></thead><tbody>${R.excl.slice(0,60).map(x=>`<tr><td class="r">${esc(x.s)}</td><td class="num">${x.n}</td><td class="r">${esc(x.why)}</td></tr>`).join('')}</tbody></table></div>`:''}</details>`:''}
+ ${!Q&&!Object.keys(BI.map.items).length&&e.items.length?`<p class="hint mt2">لم يُربط أي عمود بأسئلة الاختبار، فتُستورد الأسماء دون درجات.</p>`:''}
+ ${Q&&!BI.map.score?`<p class="hint mt2">لم يُحدَّد عمود الدرجة، فتُستورد الأسماء دون درجات.</p>`:''}
+ <p class="err" id="biErr" role="alert"></p>
+ <div class="row wrapr mt"><button class="btn primary" id="biGo" ${act.length&&nAct?'':'disabled'}>${ico('upload',17)}استيراد ${fcnt(act.length)} (${rcnt(nAct)})</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div>`
+ $$('#biPrev [data-a]').forEach(s=>s.onchange=()=>{BI.cls[s.dataset.a].act=s.value;biPrev()})
+ $$('#biPrev [data-n]').forEach(i=>i.onchange=()=>{BI.cls[i.dataset.n].name=cleanCell(i.value).slice(0,30)})
+ $$('#biPrev [data-f]').forEach(i=>i.onchange=()=>{BI.fix[i.dataset.f]=i.value;biPrev()})
+ const o=$('#biOver');if(o)o.onchange=()=>{BI.over=o.checked}
+ $('#biGo').onclick=biGo}
+function biGo(){const e=BI.e,R=BI.R,err=t=>{$('#biErr').textContent=t}
+ $$('#biPrev [data-n]').forEach(i=>{BI.cls[i.dataset.n].name=cleanCell(i.value).slice(0,30)})
+ const act=R.G.filter(g=>BI.cls[g.key].act!=='skip'&&g.rows.length);if(!act.length)return err('لا توجد فصول محددة للاستيراد.')
+ const names=new Set(e.classes.map(c=>normName(c.name)))
+ for(const g of act){const st=BI.cls[g.key];if(st.act!=='new')continue;if(!st.name)return err('اسم أحد الفصول فارغ.');if(names.has(normName(st.name)))return err(`الاسم «${st.name}» مستخدم لفصل آخر. يُغيَّر الاسم أو يُختار التخطي.`);names.add(normName(st.name))}
+ const rep=act.filter(g=>BI.cls[g.key].act==='replace'&&g.exist.students.some(s=>s.absent||hasData(e,s)))
+ if(rep.length&&!confirm(`استبدال قائمة ${rep.map(g=>'«'+classLabel(e,g.exist)+'»').join('، ')} يحذف ما فيها من درجات مرصودة. ويمكن التراجع عن الاستيراد بعده. متابعة؟`))return
+ biApply(act)}
+function biApply(act){const e=BI.e,Q=e.mode==='quick',over=BI.over,before=clone(e.classes);let ns=0,first=''
+ const full=s=>s.absent||(Q?isNum(s.score):e.items.length>0&&e.items.every(q=>isNum(s.marks[q.id])))
+ const mk=r=>{const s={id:uid(),name:r.nm,absent:r.absent,done:false,marks:Q?{}:{...r.marks},score:Q?r.score:''};s.done=full(s);return s}
+ const merge=(s,r)=>{if(r.absent){if(!hasData(e,s)||over){s.absent=true;s.done=true}return}
+  const fs=Q?(isNum(r.score)?{score:r.score}:{}):r.marks,keys=Object.keys(fs);if(!keys.length)return
+  if(s.absent){if(!over)return;s.absent=false}
+  keys.forEach(k=>{const o=k==='score'?s.score:s.marks[k];if(isNum(o)&&o!==fs[k]&&!over)return;if(k==='score')s.score=fs[k];else s.marks[k]=fs[k]});s.done=full(s)}
+ act.forEach(g=>{const st=BI.cls[g.key]
+  if(st.act==='new'){const c={id:uid(),name:st.name,students:g.rows.map(mk)};e.classes.push(c);ns+=g.rows.length;first=first||c.id;return}
+  const c=g.exist;first=first||c.id
+  if(st.act==='replace'){c.students=g.rows.map(mk);ns+=g.rows.length;return}
+  const pool=[...c.students],anon=c.students.filter(s=>!s.name&&!s.absent&&!hasData(e,s))
+  g.rows.forEach(r=>{let s=null
+   if(r.nm){const i=pool.findIndex(x=>x.name&&normName(x.name)===normName(r.nm));if(i>=0)s=pool.splice(i,1)[0]}
+   if(s){if(st.act==='update'){merge(s,r);ns++}return}
+   if(anon.length){s=anon.shift();pool.splice(pool.indexOf(s),1);s.name=r.nm;merge(s,r);ns++;return}
+   c.students.push(mk(r));ns++})})
+ UNDO={exam:e.id,at:Date.now(),classes:before,nc:act.length,ns};saveUndo()
+ BI=null;UI.ecls=first||UI.ecls;save();dialog.close();if(page()==='setup')rerender();else go('setup');toast(`استُورد ${fcnt(act.length)} · ${rcnt(ns)}`)}
+async function saveUndo(){try{if(storeMode==='idb')await kvPut(UNDOK,UNDO?clone(UNDO):null);else if(storeMode==='ls'){if(UNDO)localStorage.setItem('miyar-'+UNDOK,JSON.stringify(UNDO));else localStorage.removeItem('miyar-'+UNDOK)}}catch{}}
+async function loadUndo(){try{const u=storeMode==='idb'?await kvGet(UNDOK):storeMode==='ls'?JSON.parse(localStorage.getItem('miyar-'+UNDOK)||'null'):null;if(u&&u.exam&&Date.now()-u.at<7*864e5&&S.exams.some(x=>x.id===u.exam))UNDO=u}catch{}}
+const undoHTML=e=>UNDO&&UNDO.exam===e.id?'<div class="mt2">'+note(`آخر استيراد: ${fcnt(UNDO.nc)} (${rcnt(UNDO.ns)}) · ${fmtDate(UNDO.at)}. <button class="link" onclick="undoImport()">تراجع عن الاستيراد</button> · <button class="link" onclick="dropUndo()">إخفاء</button>`)+'</div>':''
+function undoImport(){const e=ex();if(!UNDO||!e||UNDO.exam!==e.id)return;if(!confirm('إعادة الفصول إلى ما كانت عليه قبل آخر استيراد؟ تُلغى معها أي درجات رُصدت في الفصول بعد الاستيراد.'))return;e.classes=UNDO.classes;UNDO=null;saveUndo();UI.ecls='';save();rerender();toast('أُلغي الاستيراد، وعادت الفصول كما كانت')}
+function dropUndo(){UNDO=null;saveUndo();rerender()}
+/* قالب Excel فارغ بأعمدة هذا التحليل، وفيه الفصول والأسماء الحالية إن وجدت (دون درجات) */
+function biTemplate(){const e=ex();if(!e)return;const Q=e.mode==='quick',tot=totalOf(e)
+ const head=['الفصل','م',T('nameOf'),...(Q?[`الدرجة الكلية (من ${nf(tot)})`]:e.items.map(q=>`${q.label} (من ${nf(+q.max)})`))],rows=[H(head)]
+ e.classes.forEach(c=>c.students.forEach((s,i)=>rows.push([clsClean(c.name),i+1,s.name||''])))
+ if(rows.length===1)for(let i=1;i<=3;i++)rows.push(['',i,''])
+ const help=[H(['طريقة التعبئة']),[`سطر لكل ${T('one')}، ويبقى سطر العناوين كما هو.`],['عمود «الفصل»: رقم الفصل أو الشعبة فقط، مثل 1 أو 2.'],['الغياب: الحرف «غ». والخانة الفارغة تعني أن الدرجة غير مرصودة.'],[Q?`الدرجة الكلية لا تتجاوز ${nf(tot)}.`:'درجة كل سؤال لا تتجاوز الرقم المكتوب بين القوسين في عنوانه.'],['لا تُضاف أرقام الهوية أو أي بيانات أخرى.'],['يمكن بدلًا من عمود «الفصل» تخصيص ورقة لكل فصل باسم الفصل.'],['الاستيراد من: إعداد التحليل ← الفصول ← استيراد كل الفصول.']]
+ download(safeFile(`مِعيار - قالب استيراد - ${examLabel(e)}`)+'.xlsx',buildXlsx([{name:'الرصد',rows,widths:[9,6,32,...(Q?[20]:e.items.map(()=>12))]},{name:'التعليمات',rows:help,widths:[90]}]));toast('نُزّل القالب')}
+
+/* ============ مراجعة البيانات ============ */
+/* فحص غير مانع: أخطاء تؤثر في الحساب، وتنبيهات تؤثر في اكتمال التقارير، واقتراحات للتأكد */
+const dcnt=n=>n===1?'درجة واحدة':n===2?'درجتان':n<=10?n+' درجات':n+' درجة'
+const wcnt=n=>n===1?'ورقة واحدة':n===2?'ورقتان':n<=10?n+' أوراق':n+' ورقة'
+const qlist=a=>a.slice(0,6).map(x=>'«'+esc(x)+'»').join('، ')+(a.length>6?' …':'')
+function reviewData(e){const Q=e.mode==='quick',tot=totalOf(e),st=S.settings,L={err:[],warn:[],sug:[]},add=(lv,t,go)=>L[lv].push({t,go:go||null})
+ const qs=Q?[]:orderedItems(e).flatMap(g=>g.qs),K=(s,q)=>Q?'s-'+s.id:`g-${s.id}-${q.id}`
+ if(Q&&!(tot>0))add('err','الدرجة الكلية للاختبار غير محددة، فلا تُحسب النسب والتقديرات.',{p:'setup'})
+ if(!Q&&!e.items.length)add('err','لم تُسجَّل أسئلة الاختبار بعد، فلا تُحسب الدرجات.',{p:'setup'})
+ if(!e.classes.length)add('warn','لم يُضف أي فصل بعد.',{p:'setup'})
+ if(!Q){const un=e.items.filter(q=>!e.skills.some(k=>k.id===q.skill)),free=e.skills.filter(k=>!itemsOf(e,k).length),one=e.skills.filter(k=>itemsOf(e,k).length===1)
+  if(un.length)add('warn',`أسئلة غير مربوطة بمهارة: ${qlist(un.map(q=>q.label))}. تدخل في الدرجة الكلية ولا تدخل في تحليل المهارات.`,{p:'setup'})
+  if(free.length)add('warn',`مهارات لم تُربط بأي سؤال: ${qlist(free.map(k=>k.name))}.`,{p:'setup'})
+  if(one.length)add('sug',`مهارات تقاس بسؤال واحد، فنتيجتها مؤشر أولي: ${qlist(one.map(k=>k.name))}.`,{p:'setup'})}
+ const seen={}
+ e.classes.forEach(c=>{const cl=classLabel(e,c),over=[],neg=[],nan=[],none=[],conf=[],todo=[],fullQ={};let part=0,full=0,rec=0
+  if(!c.students.length){add('warn',`فصل ${esc(cl)} لا يضم أي ${T('one')}.`,{p:'setup'});return}
+  c.students.forEach(s=>{const vals=Q?[[null,s.score,tot]]:e.items.map(q=>[q,s.marks[q.id],+q.max])
+   vals.forEach(([q,v,mx])=>{if(v===''||v==null)return;const k=K(s,q);if(typeof v!=='number'||!Number.isFinite(v))nan.push(k);else if(v<0)neg.push(k);else if(mx>0&&v>mx+1e-9)over.push(k)})
+   const has=hasData(e,s);if(s.absent){if(has)conf.push(s);return}
+   const R=res(e,s)
+   if(R.state==='rec'){rec++;if(R.s>=R.tot)full++;if(!Q&&!s.done)todo.push(s);if(!Q)e.items.forEach(q=>{fullQ[q.id]=fullQ[q.id]||[0,0];fullQ[q.id][1]++;if(s.marks[q.id]>=+q.max)fullQ[q.id][0]++})}
+   else{none.push(s);if(has)part++}
+   if(s.name){const k=normName(s.name);(seen[k]=seen[k]||{n:s.name,c:new Set()}).c.add(cl)}})
+  if(over.length)add('err',`${dcnt(over.length)} أكبر من الحد الأعلى في فصل ${esc(cl)}، ولا تدخل في الحساب.`,{p:'entry',cls:c.id,k:over[0]})
+  if(neg.length)add('err',`${dcnt(neg.length)} سالبة في فصل ${esc(cl)}.`,{p:'entry',cls:c.id,k:neg[0]})
+  if(nan.length)add('err',`${dcnt(nan.length)} ليست رقمًا في فصل ${esc(cl)}.`,{p:'entry',cls:c.id,k:nan[0]})
+  if(none.length){const s0=none[0],q0=Q?null:qs.find(q=>!isNum(s0.marks[q.id]))||qs[0];add('warn',`${cnt(none.length)} دون درجة مرصودة في فصل ${esc(cl)}${part?` (منها ${part} برصد جزئي)`:''}.`,{p:'entry',cls:c.id,k:Q||q0?K(s0,q0):'',row:s0.id})}
+  if(conf.length)add('warn',`غياب مسجّل مع وجود درجات: ${cnt(conf.length)} في فصل ${esc(cl)}. يُحتسب الغياب ولا تدخل هذه الدرجات في الحساب.`,{p:'entry',cls:c.id,row:conf[0].id})
+  const d=dupsOf(c.students.map(s=>s.name).filter(Boolean));if(d.length){const k=normName(d[0]),i=c.students.map(s=>normName(s.name)).lastIndexOf(k);add('warn',`أسماء مكررة في فصل ${esc(cl)}: ${qlist(d)}.`,{p:'entry',cls:c.id,row:c.students[i].id})}
+  if(todo.length)add('sug',`${wcnt(todo.length)} مرصودة لم تُعلَّم بأنها روجعت في فصل ${esc(cl)}، وقد تكون عُبّئت بالدرجة الكاملة تلقائيًا.`,{p:'entry',cls:c.id,row:todo[0].id})
+  if(rec>=5&&full/rec>=.8)add('sug',`نسبة الدرجة الكاملة مرتفعة في فصل ${esc(cl)} (${Math.round(full*100/rec)}% من الدرجات المرصودة). ليس خطأ، ويُستحسن التأكد من صحة الرصد.`,{p:'entry',cls:c.id})
+  else if(!Q){const fq=e.items.filter(q=>fullQ[q.id]&&fullQ[q.id][1]>=5&&fullQ[q.id][0]===fullQ[q.id][1]);if(fq.length&&fq.length<e.items.length)add('sug',`أسئلة كل درجاتها كاملة في فصل ${esc(cl)}: ${qlist(fq.map(q=>q.label))}. ليس خطأ، ويُستحسن التأكد أنها لم تُعبّأ دون مراجعة.`,{p:'entry',cls:c.id})}})
+ const cross=Object.values(seen).filter(x=>x.c.size>1);if(cross.length)add('sug',`أسماء تتكرر في أكثر من فصل: ${qlist(cross.map(x=>x.n))}. يُتأكد أنها ليست مكررة بالخطأ.`)
+ if(!Q){const AC={};Object.entries(e.plans||{}).forEach(([key,P])=>{const [cid,skid]=key.split('|'),c=clsOf(e,cid),sk=e.skills.find(k=>k.id===skid);if(!c||!sk||!P)return
+  const posts=Object.entries(P.post||{}).filter(([,v])=>v!==''&&v!=null);if(!posts.length)return
+  const pm=postMaxOf(e,sk,P),bad=posts.filter(([,v])=>!(isNum(v)&&v>=0&&v<=pm)),go={p:'plan',cls:cid,sk:skid,view:'grid'},cl=classLabel(e,c)
+  if(bad.length)add('err',`${dcnt(bad.length)} في إعادة قياس «${esc(sk.name)}» بفصل ${esc(cl)} خارج الحد (من 0 إلى ${nf(pm)}).`,go)
+  const A=AC[cid]||(AC[cid]=analyze(e,cid)),S0=A.skills.find(x=>x.sk.id===skid),tg=S0?S0.lv[2].filter(r=>r.c.id===cid).map(r=>r.st.id):[],miss=tg.filter(id=>!isNum(P.post[id]))
+  if(miss.length&&miss.length<tg.length)add('warn',`إعادة القياس غير مكتملة لمهارة «${esc(sk.name)}» في فصل ${esc(cl)}: رُصدت ${tg.length-miss.length} من ${tg.length}.`,go)})}
+ const miss=[!st.school&&'اسم المدرسة',!st.edu&&'الإدارة العامة للتعليم',!st.teacher&&'اسم '+T('teacher'),!st.principal&&'اسم '+T('principal')].filter(Boolean)
+ if(miss.length)add('warn',`بيانات تظهر فارغة في التقارير: ${miss.join('، ')}.`,{p:'settings'})
+ return L}
+let REV=null
+function reviewDialog(){const e=ex();if(!e)return;const L=reviewData(e);REV=[...L.err,...L.warn,...L.sug]
+ const sec=(lv,title,ic)=>L[lv].length?`<section class="rvw rvw-${lv}"><h3>${ico(ic,18)}${title} <span class="tag">${L[lv].length}</span></h3><ul>${L[lv].map(x=>`<li><span>${x.t}</span>${x.go?`<button class="btn sm" onclick="reviewGo(${REV.indexOf(x)})">انتقال للتصحيح</button>`:''}</li>`).join('')}</ul></section>`:''
+ modal('مراجعة البيانات',`<p class="muted">${esc(examLabel(e))}${e.year?' · '+esc(e.year):''}</p>
+ <div class="rv-sum mt2"><span class="e"><b>${L.err.length}</b> أخطاء</span><span class="w"><b>${L.warn.length}</b> تنبيهات</span><span class="s"><b>${L.sug.length}</b> اقتراحات</span></div>
+ ${L.err.length?'':'<div class="mt2">'+note('تمت مراجعة البيانات بنجاح، ولا توجد أخطاء حسابية مكتشفة.'+(L.warn.length||L.sug.length?' وفيما يلي ملاحظات للتأكد قبل الطباعة.':''))+'</div>'}
+ ${sec('err','أخطاء تؤثر في الحساب','alert')}${sec('warn','تنبيهات','info')}${sec('sug','اقتراحات للتأكد','check')}
+ <div class="row mt"><button class="btn" onclick="dialog.close()">إغلاق</button></div>`)
+ dialog.classList.add('wide')}
+function reviewGo(i){const x=REV&&REV[i];if(!x||!x.go)return;const g=x.go;dialog.close()
+ if(g.p==='entry'&&g.cls)UI.ecls=g.cls
+ if(g.p==='plan'){UI.pcls=g.cls;UI.psk=g.sk;UI.pview=g.view||'plan';UI.pst=''}
+ UI.after=()=>{if(g.k&&focusCell(g.k))return;if(g.row){const tr=document.querySelector(`tr[data-s="${CSS.escape(g.row)}"]`);if(tr){tr.scrollIntoView({block:'center'});tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2600)}}}
+ go(g.p)}
+/* تنبيه غير مانع في صفحة التقارير */
+function reviewNote(e){const L=reviewData(e),n=L.err.length,w=L.warn.filter(x=>!x.go||x.go.p!=='settings').length;if(!n&&!w)return ''
+ return '<div class="mt2">'+note(`${n?`في بيانات هذا التحليل ${n===1?'خطأ واحد':n===2?'خطآن':n<=10?n+' أخطاء':n+' خطأً'} يؤثر في الحساب`:'توجد ملاحظات على اكتمال البيانات'}${n&&w?' و':''}${n&&w?(w===1?'تنبيه واحد':w+' تنبيهات'):''}. يمكن الطباعة الآن، ويُستحسن المراجعة أولًا. <button class="link" onclick="reviewDialog()">مراجعة البيانات</button>`,n?'err':'warn')+'</div>'}
+/* علامة مطبوعة على التقرير غير المكتمل */
+const incMark=G=>G.none?`<div class="rinc">بيانات غير مكتملة وقت إصدار التقرير: ${cnt(G.none)} دون درجة مرصودة، وقد تتغير النتائج بعد اكتمال الرصد.</div>`:''
 /* ============ النسخ الاحتياطي والاستعادة ============ */
-function backup(silentName){const d=new Date().toISOString().slice(0,10);download(silentName||`مِعيار - نسخة احتياطية ${d}.json`,new Blob([JSON.stringify({app:'miyar',v:VER,exportedAt:new Date().toISOString(),data:S})],{type:'application/json'}));if(!silentName)toast('حُفظت النسخة الاحتياطية في التنزيلات')}
-function restore(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader()
- r.onload=()=>{let d;try{const j=JSON.parse(r.result);d=j&&j.app==='miyar'?j.data:j;if(j&&j.v>VER)throw new Error('newer');d=migrate(clone(d))}catch(err){toast(err.message==='newer'?'النسخة من إصدار أحدث من البرنامج، ولا يمكن استعادتها هنا.':'الملف ليس نسخة احتياطية صالحة من مِعيار. لم يتغير شيء.');return}
-  const nC=sum(d.exams.map(e=>e.classes.length)),nS=sum(d.exams.map(e=>sum(e.classes.map(c=>c.students.length))))
-  modal('استعادة نسخة احتياطية',`<p>محتوى النسخة:</p><ul style="line-height:2"><li>${d.exams.length} تحليل، ${nC} فصل، ${nS} سجل</li><li>المدرسة: ${esc(d.settings.school||'—')}</li></ul>${note('ستحل النسخة محل البيانات الحالية في هذا الجهاز. تُنزَّل قبل ذلك نسخة تلقائية من بياناتك الحالية.','warn')}<div class="row mt"><button class="btn primary" id="rsGo">استعادة</button><button class="btn" onclick="dialog.close()">إلغاء</button></div>`)
-  $('#rsGo').onclick=async()=>{if(S.exams.length){try{if(storeMode==='idb')await kvPut('pre-restore',clone(S))}catch{}backup(`مِعيار - نسخة تلقائية قبل الاستعادة ${new Date().toISOString().slice(0,10)}.json`)}S=d;await persist();dialog.close();go('home');toast('استُعيدت النسخة')}}
+/* الحفظ في مكان تختاره المعلمة (Chrome وEdge على الحاسب) ويتذكر المتصفح المجلد، وإلا يُنزَّل الملف. ليس مزامنة سحابية */
+async function backup(silentName){const d=new Date(),name=silentName||`مِعيار - نسخة احتياطية ${d.toISOString().slice(0,10)}.json`
+ const txt=JSON.stringify(S),blob=new Blob([`{"app":"miyar","v":${VER},"exportedAt":"${d.toISOString()}","sum":${crc32(new TextEncoder().encode(txt))},"data":${txt}}`],{type:'application/json'})
+ if(!silentName&&'showSaveFilePicker'in window&&!inFrame){try{const h=await window.showSaveFilePicker({id:'miyar-backup',suggestedName:name,types:[{description:'نسخة مِعيار الاحتياطية',accept:{'application/json':['.json']}}]});const w=await h.createWritable();await w.write(blob);await w.close();backedUp();toast('حُفظت النسخة الاحتياطية في المكان المختار');return}catch(err){if(err&&err.name==='AbortError'){toast('أُلغي حفظ النسخة');return}}}
+ download(name,blob);backedUp();if(!silentName)toast('حُفظت النسخة الاحتياطية في مجلد التنزيلات')}
+function backedUp(){META.lastBackup=Date.now();META.changes=0;META.snooze=0;putMeta();if(['settings','home','archive'].includes(page()))rerender()}
+const hasRealData=()=>S.exams.some(e=>!e.demo&&e.classes.some(c=>c.students.length))
+function backupDue(){if(!hasRealData()||META.snooze>Date.now())return null;const days=META.lastBackup?(Date.now()-META.lastBackup)/864e5:Infinity
+ return META.lastBackup?(META.changes>=100&&days>=3?{days}:null):(META.changes>=40?{days}:null)}
+function backupNudge(wrap){const d=backupDue();if(!d)return '';const dn=Math.floor(d.days)
+ return `<div class="${wrap}">${note(`${isFinite(d.days)?'مضى على آخر نسخة احتياطية '+agoN(dn,['يوم','يومان','أيام','يومًا']):'لم تُحفظ نسخة احتياطية من بياناتك بعد'}، وعُدّلت البيانات بعدها. البيانات محفوظة في متصفح هذا الجهاز فقط، وقد تُفقد عند مسح بيانات المتصفح. <button class="link" onclick="backup()">حفظ نسخة احتياطية الآن</button> · <button class="link" onclick="snoozeBackup()">لاحقًا</button>`,'warn')}</div>`}
+function snoozeBackup(){META.snooze=Date.now()+3*864e5;putMeta();rerender()}
+/* نقطة استعادة قبل أي استعادة أو دمج، ويمكن الرجوع إليها من الإعدادات */
+let PRE_AT=0
+async function loadPre(){try{if(storeMode==='idb')PRE_AT=+(await kvGet('pre-restore-at'))||0}catch{}}
+async function restorePoint(){try{if(storeMode==='idb'){await kvPut('pre-restore',clone(S));await kvPut('pre-restore-at',Date.now());PRE_AT=Date.now()}}catch{}}
+async function rollback(){if(!PRE_AT||!confirm('إعادة البيانات إلى ما كانت عليه قبل آخر استعادة؟ تُحفظ البيانات الحالية بدورها نقطةَ استعادة.'))return
+ let d=null;try{d=await kvGet('pre-restore')}catch{}if(!d){toast('نقطة الاستعادة غير متاحة في هذا الجهاز');return}
+ let n;try{n=migrate(clone(d))}catch{toast('تعذّرت قراءة نقطة الاستعادة');return}
+ await restorePoint();S=n;UNDO=null;saveUndo();await persist();go('home');toast('أُعيدت البيانات كما كانت قبل آخر استعادة')}
+function integrity(d){const out=[],ids=new Set();let dup=0,bad=0
+ d.exams.forEach(e=>{if(!e.id||ids.has(e.id)){dup++;e.id=uid()}ids.add(e.id);if(!['quick','detailed'].includes(e.mode))bad++;e.classes.forEach(c=>{if(!c.id){c.id=uid();bad++}})})
+ if(dup)out.push(`${dup} تحليل بمعرّف مكرر أو مفقود، وأُصلح تلقائيًا`);if(bad)out.push(`${bad} عنصر بصيغة غير متوقعة`);return out}
+/* مقارنة محتوى التحليل بغض النظر عن ترتيب الحقول ووقت آخر فتح */
+const examSig=e=>{let x;try{x=migrate({v:VER,settings:{},exams:[clone(e)]}).exams[0]}catch{x=e}return JSON.stringify(x,(k,v)=>k==='updatedAt'?undefined:v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(q=>[q,v[q]])):v)}
+const acnt=n=>n===1?'تحليل واحد':n===2?'تحليلان':n<=10?n+' تحليلات':n+' تحليلًا'
+function mergeData(cur,inc,pol){const out=clone(cur),R={add:0,same:0,upd:0,kept:0}
+ inc.exams.forEach(x=>{const i=out.exams.findIndex(e=>e.id===x.id);if(i<0){out.exams.push(clone(x));R.add++;return}
+  if(examSig(out.exams[i])===examSig(x)){R.same++;return}
+  if(pol==='newer'&&(x.updatedAt||0)>(out.exams[i].updatedAt||0)){out.exams[i]=clone(x);R.upd++}else R.kept++})
+ const aid=new Set(out.settings.actions.map(a=>a.id));(inc.settings.actions||[]).forEach(a=>{if(!aid.has(a.id)){out.settings.actions.push(clone(a));aid.add(a.id)}})
+ ;['edu','school','teacher','principal','year','term','moeLogo','schoolLogo'].forEach(k=>{if(!out.settings[k]&&inc.settings[k])out.settings[k]=inc.settings[k]})
+ out.settings.subjects=[...new Set([...(out.settings.subjects||[]),...(inc.settings.subjects||[])])];out.notes=Object.assign({},inc.notes||{},out.notes||{})
+ return {out,...R}}
+function restore(inp){const f=inp.files[0];inp.value='';if(!f)return;if(f.size>80*1024*1024){toast('الملف كبير جدًا، وليس نسخة من مِعيار.');return}const r=new FileReader()
+ r.onload=()=>{let j,d,chk='old';try{j=JSON.parse(r.result);const raw=j&&j.app==='miyar'?j.data:j;if(j&&j.v>VER)throw new Error('newer')
+   if(j&&j.app==='miyar'&&typeof j.sum==='number')chk=crc32(new TextEncoder().encode(JSON.stringify(raw)))===j.sum?'ok':'bad'
+   d=migrate(clone(raw))}catch(err){toast(err&&err.message==='newer'?'النسخة من إصدار أحدث من البرنامج، ولا يمكن استعادتها هنا.':'الملف ليس نسخة احتياطية صالحة من مِعيار. لم يتغير شيء.');return}
+  restoreDialog(f.name,j,d,chk,integrity(d))}
  r.readAsText(f)}
+function restoreDialog(fname,j,d,chk,probs){const C=x=>({a:x.exams.length,c:sum(x.exams.map(e=>e.classes.length)),s:sum(x.exams.map(e=>sum(e.classes.map(c=>c.students.length)))),g:sum(x.exams.map(e=>gstats(listOf(e)).n))})
+ const B=C(d),L=C(S),local=S.exams.length>0,ids=new Map(S.exams.map(e=>[e.id,e])),add=d.exams.filter(e=>!ids.has(e.id)).length,conf=d.exams.filter(e=>ids.has(e.id)&&examSig(ids.get(e.id))!==examSig(e)).length
+ const when=j&&j.exportedAt&&!isNaN(Date.parse(j.exportedAt))?fmtDate(Date.parse(j.exportedAt))+' · '+fmtTime(Date.parse(j.exportedAt)):'غير معروف'
+ const row=(l,a,b)=>`<tr><td class="r"><b>${l}</b></td><td class="num">${a}</td>${local?`<td class="num">${b}</td>`:''}</tr>`
+ modal('استعادة نسخة احتياطية',`<div class="cp-src">${ico('upload',20)}<div><span>ملف النسخة</span><b><bdi>${esc(fname.slice(0,80))}</bdi></b><small>تاريخ النسخة: ${when}</small>
+ ${chk==='ok'?'<small class="ok">الملف سليم، ورمز التحقق مطابق.</small>':chk==='bad'?'<small class="err">رمز التحقق غير مطابق: قد يكون الملف عُدّل أو تلف جزئيًا. تُراجع البيانات بعد الاستعادة.</small>':'<small>نسخة من إصدار سابق دون رمز تحقق، وقُرئت بنجاح.</small>'}${probs.length?`<small class="err">${probs.map(esc).join('، ')}</small>`:''}</div></div>
+ <div class="tw mt2"><table class="tbl"><thead><tr><th class="r"></th><th>في النسخة</th>${local?'<th>على هذا الجهاز الآن</th>':''}</tr></thead><tbody>${row('التحليلات',B.a,L.a)}${row('الفصول',B.c,L.c)}${row('السجلات',B.s,L.s)}${row('الدرجات المرصودة',B.g,L.g)}<tr><td class="r"><b>المدرسة</b></td><td>${esc(d.settings.school||'—')}</td>${local?`<td>${esc(S.settings.school||'—')}</td>`:''}</tr></tbody></table></div>
+ ${B.a?`<details class="mt2"><summary>التحليلات في النسخة (${B.a})</summary><ul class="bi-why mt2">${d.exams.slice(0,12).map(e=>`<li>${esc(examLabel(e))}${e.year?' · '+esc(e.year):''}${ids.has(e.id)?' <small class="muted">(موجود على هذا الجهاز)</small>':''}</li>`).join('')}${B.a>12?'<li>…</li>':''}</ul></details>`:''}
+ ${local?`<h3 class="mt">طريقة الاستعادة</h3><div class="radio-cards mt2"><label class="rc"><input type="radio" name="rm" value="merge" checked><b>دمج مع البيانات الحالية</b><span class="hint">${add?`يُضاف ما ليس موجودًا على هذا الجهاز (${acnt(add)})`:'لا توجد تحليلات جديدة لإضافتها'}، ولا يُحذف شيء من هذا الجهاز.</span></label><label class="rc"><input type="radio" name="rm" value="replace"><b>استبدال البيانات الحالية</b><span class="hint">تحل النسخة محل كل البيانات الحالية (${L.a} تحليل).</span></label></div>
+ ${conf?`<label class="mt2" id="rsConfL">${conf} تحليل موجود في الجهاز والنسخة بمحتوى مختلف<select id="rsPol"><option value="keep">الإبقاء على نسخة هذا الجهاز</option><option value="newer">اعتماد الأحدث تعديلًا</option></select></label>`:''}
+ <div class="mt2">${note('قبل التنفيذ تُحفظ نقطة استعادة في هذا الجهاز، وتُنزَّل نسخة تلقائية من بياناتك الحالية. ويمكن الرجوع من الإعدادات.','warn')}</div>`:''}
+ <div class="row mt"><button class="btn primary" id="rsGo">استعادة</button><button class="btn" onclick="dialog.close()">إلغاء</button></div>`)
+ dialog.classList.add('wide')
+ const sync=()=>{const m=$('input[name=rm]:checked');const l=$('#rsConfL');if(l)l.hidden=!m||m.value!=='merge'};$$('input[name=rm]').forEach(x=>x.onchange=sync);sync()
+ $('#rsGo').onclick=async()=>{const mode=local?$('input[name=rm]:checked').value:'replace'
+  if(mode==='replace'&&local&&!confirm(`استبدال البيانات الحالية (${L.a} تحليل) بالنسخة؟`))return
+  if(local){await restorePoint();backup(`مِعيار - نسخة تلقائية قبل الاستعادة ${new Date().toISOString().slice(0,10)}.json`)}
+  let msg='استُعيدت النسخة'
+  if(mode==='merge'){const R=mergeData(S,d,$('#rsPol')?.value||'keep');S=R.out;msg=R.add||R.upd?`دُمجت النسخة: ${R.add?'أُضيف '+acnt(R.add):''}${R.add&&R.upd?'، و':''}${R.upd?'حُدّث '+acnt(R.upd):''}`:'دُمجت النسخة، ولا توجد تحليلات جديدة'}else S=d
+  UNDO=null;saveUndo();await persist();dialog.close();go('home');toast(msg)}}
 
 /* ============ الأمثلة التجريبية ============ */
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -1260,14 +1739,25 @@ function inflateRaw(src){let pos=0,bit=0,bc=0,op=0,out=new Uint8Array(Math.max(6
  }while(!last)
  return out.subarray(0,op)}
 /* ============ عام ============ */
-function modal(title,html){dialog.classList.remove('wide');dialog.innerHTML=`<div class="hd"><h2 id="dlgT">${title}</h2><button class="iconbtn" aria-label="إغلاق" onclick="dialog.close()">${ico('x',22)}</button></div>${html}`;if(!dialog.open)dialog.showModal()}
+function modal(title,html){dialog.classList.remove('wide','vdlg');dialog.innerHTML=`<div class="hd"><h2 id="dlgT">${title}</h2><button class="iconbtn" aria-label="إغلاق" onclick="dialog.close()">${ico('x',22)}</button></div>${html}`;if(!dialog.open)dialog.showModal()}
 function toast(s){const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)}
-function guide(){modal('دليل الاستخدام',`<ol class="mt2"><li><b>الإعدادات أولًا:</b> بيانات المدرسة والإدارة وأسماء ${T('teacher')} و${T('principal')}، ونوع المدرسة.</li><li><b>تحليل جديد:</b> «سريع» للدرجة الكلية دون أسماء إلزامية، أو «تفصيلي» للأسئلة والمهارات.</li><li><b>الرصد:</b> الخانة الفارغة = غير مرصود، و«غ» = غياب، والصفر درجة فعلية. في التفصيلي: تعبئة الدرجة الكاملة ثم تعديل الأخطاء.</li><li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li><li><b>المعالجة (التحليل التفصيلي):</b> بطاقة خطة علاجية لكل مهارة في كل فصل لمن يحتاج علاجًا، بمربعات للإجراءات المنفذة، ثم إدخال درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li><li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. احفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات.','warn')}<div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.21-0232'
+function guide(){modal('دليل الاستخدام',`<ol class="mt2"><li><b>الإعدادات أولًا:</b> بيانات المدرسة والإدارة وأسماء ${T('teacher')} و${T('principal')}، ونوع المدرسة.</li><li><b>تحليل جديد:</b> «سريع» للدرجة الكلية دون أسماء إلزامية، أو «تفصيلي» للأسئلة والمهارات. ويمكن إنشاؤه من تحليل سابق بنسخ الفصول والأسماء والأسئلة دون الدرجات.</li><li><b>الفصول:</b> تُضاف فصلًا فصلًا، أو تُستورد كلها من ملف Excel واحد («استيراد كل الفصول») مع معاينة قبل الاستيراد وإمكانية التراجع.</li><li><b>الرصد:</b> الخانة الفارغة = غير مرصود، و«غ» = غياب، والصفر درجة فعلية. في التفصيلي: تعبئة الدرجة الكاملة ثم تعديل الأخطاء. و«مراجعة البيانات» تكشف الأخطاء قبل التقارير.</li><li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li><li><b>المعالجة (التحليل التفصيلي):</b> بطاقة خطة علاجية لكل مهارة في كل فصل لمن يحتاج علاجًا، بمربعات للإجراءات المنفذة، ثم إدخال درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li><li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
+const MIYAR_VERSION='2026.12.22-0203'
+/* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
+const VID={src:'video/miyar-intro.mp4',poster:'video/miyar-intro-poster.jpg',ok:false}
+const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
+function checkVideo(){if(VID.ok||!/^https?:$/.test(location.protocol)||navigator.onLine===false)return
+ fetch(VID.src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok&&/video\//.test(r.headers.get('content-type')||'')){VID.ok=true;if(page()==='home')render()}}).catch(()=>{})}
+function playIntro(){if(!VID.ok)return;dialog.classList.remove('wide');dialog.classList.add('vdlg')
+ dialog.innerHTML=`<div class="hd"><h2 id="dlgT">تعرّفي على مِعيار</h2><button class="iconbtn" aria-label="إغلاق الفيديو" onclick="dialog.close()">${ico('x',22)}</button></div><video controls playsinline preload="none" poster="${VID.poster}" aria-labelledby="dlgT"><source src="${VID.src}" type="video/mp4"></video>`
+ const v=dialog.querySelector('video');v.querySelector('source').addEventListener('error',()=>{const d=document.createElement('div');d.className='verr';d.textContent='تعذّر تشغيل الفيديو الآن. تأكّدي من الاتصال بالإنترنت ثم حاولي مرة أخرى.';v.replaceWith(d)})
+ if(!dialog.open)dialog.showModal();v.play().catch(()=>{})}
+dialog.addEventListener('close',()=>{const v=dialog.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());v.load()}dialog.classList.remove('vdlg')})
+addEventListener('online',checkVideo)
 function webInstall(){if(!/^https?:$/.test(location.protocol))return
  const add=(rel,href,extra)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(extra)Object.assign(l,extra);document.head.appendChild(l)}
  add('manifest','manifest.webmanifest');add('apple-touch-icon','icons/apple-touch-icon.png');add('icon','icons/icon-192.png',{type:'image/png'})
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
-;(async()=>{webInstall();$('#brand').innerHTML=mark()+'<div><b>مِعيار</b><span>نظام تحليل نواتج التعلّم وتشخيص الفاقد المهاري</span></div>';$('#helpBtn').innerHTML=ico('book',20)+'<span>دليل الاستخدام</span>';$('#menuBtn').innerHTML=ico('menu',24)
- await load();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}saveOK=storeMode!=='mem';S.notes=S.notes||{};setSaved();render()})()
+;(async()=>{webInstall();checkVideo();$('#brand').innerHTML=mark()+'<div><b>مِعيار</b><span>نظام تحليل نواتج التعلّم وتشخيص الفاقد المهاري</span></div>';$('#helpBtn').innerHTML=ico('book',20)+'<span>دليل الاستخدام</span>';$('#menuBtn').innerHTML=ico('menu',24)
+ await load();await loadUndo();await loadPre();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}saveOK=storeMode!=='mem';S.notes=S.notes||{};setSaved();render()})()
 </script></body></html>
