@@ -150,6 +150,28 @@ details.pri>summary{display:block;padding:14px 16px;color:inherit;font-weight:40
 @media (prefers-reduced-motion:reduce){#tour .tr-spot,#tour .tr-card{transition:none}}
 .tr-inv{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #CDEBE6;border-radius:14px;padding:10px 16px;margin:0 0 14px;color:#0B5C57;box-shadow:0 6px 18px #3b4a7a0f}.tr-inv span{flex:1 1 220px;display:grid;font-size:.9rem;color:#4E6169}.tr-inv b{color:#0B5C57;font-size:.98rem}
 nav.main a.navg{display:none}
+.vbox{position:relative;display:block}.vbox textarea{padding-left:50px}
+.vmic{position:absolute;left:8px;top:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--petrol);border:1px solid #CDEBE6}.vmic:hover{background:#D4EEEA}
+.vmic.on{background:#B4233A;color:#fff;border-color:#B4233A;animation:vpulse 1.4s infinite}@keyframes vpulse{0%{box-shadow:0 0 0 0 #B4233A66}70%{box-shadow:0 0 0 10px #B4233A00}100%{box-shadow:0 0 0 0 #B4233A00}}
+@media (prefers-reduced-motion:reduce){.vmic.on{animation:none}}.vst{display:block;min-height:1.3em;color:var(--petrol);font-size:.82rem;font-weight:600;margin-top:4px}
+.mb2{margin-bottom:10px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pp-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pp-sel select{min-width:220px;max-width:100%}.pp-prog{flex:1 1 160px;display:grid;gap:2px;min-width:140px}.pp-prog .pbar{margin:0}
+.pp-card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.pp-card.abs{background:#F7F9FA}
+.pp-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.pp-who{display:flex;align-items:center;gap:10px;flex:1 1 220px;min-width:0}.pp-who b{font-size:1.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-ix{width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--petrol);display:grid;place-items:center;font-weight:800;flex:none}.pp-sum b{font-size:1.4rem}.pp-sum{display:flex;align-items:center;gap:6px}
+.pp-g{margin-top:12px}.pp-gn{font-size:.85rem;font-weight:700;color:#4E6169;margin-bottom:6px}.pp-qs{display:flex;flex-wrap:wrap;gap:8px}
+.pq{min-width:68px;min-height:58px;border-radius:12px;border:1.5px solid #CFE6E2;background:#fff;display:grid;place-items:center;gap:1px;padding:6px 8px;cursor:pointer;transition:transform .08s}.pq:active{transform:scale(.96)}
+.pq b{font-size:.95rem;color:var(--ink)}.pq span{font-size:.85rem;color:#4E6169;direction:ltr}.pq small{color:#8A9CAB}
+.pq.pend{border-style:dashed;background:#FBFDFD}.pq.full{background:#E9F6F3;border-color:#9FD9CF}.pq.zero{background:#FBEAEE;border-color:#E59AAA}.pq.zero b,.pq.zero span{color:#8A2F43}.pq.part{background:#FFF4E2;border-color:#EBC27A}.pq.part b{color:#7A4B05}.pq.pick{outline:3px solid #17A398;outline-offset:2px}
+.pq:disabled{opacity:.5;cursor:not-allowed}
+.pp-pick{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;background:var(--snow);border-radius:12px;padding:10px 12px}
+.pp-kb{margin-top:14px;display:grid;gap:4px}.pp-kb label{display:grid;gap:6px;font-weight:600}.pp-kb input{max-width:420px}
+.pp-act{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}.pp-act .btn.primary{min-height:48px;padding:0 22px;font-size:1rem}
+.pp-done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#E2F4F1;color:#0B5C57;border-radius:12px;padding:10px 14px;font-weight:600}.pp-done span{flex:1 1 200px}
+@media (max-width:760px){.pp-act{position:sticky;bottom:0;background:#fff;margin:12px -16px -16px;padding:10px 16px;border-radius:0 0 16px 16px;box-shadow:0 -6px 14px #3b4a7a14;z-index:2}.pq{min-width:60px;min-height:54px}.pp-sel select{min-width:0;width:100%}.pp-sel{flex:1 1 100%;order:-1}}
+.ql-sk{display:flex;flex-wrap:wrap;gap:8px}.ql-sk button{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:22px;padding:7px 12px;background:#fff;font-weight:600;font-size:.9rem}.ql-sk button i{width:11px;height:11px;border-radius:50%;background:var(--c)}.ql-sk button small{color:var(--muted);font-weight:500}.ql-sk button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.ql-qs{display:flex;flex-wrap:wrap;gap:8px}.ql-qs button{min-width:74px;min-height:56px;border-radius:12px;border:1.5px dashed #C9D6DD;background:#fff;display:grid;place-items:center;padding:5px 8px;gap:1px}.ql-qs button b{font-size:.95rem}.ql-qs button small{font-size:.72rem;color:var(--muted);max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ql-qs button.on{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}.ql-qs button.on small{color:var(--c);font-weight:700}.ql-qs button.cur{box-shadow:0 0 0 2px var(--c)}
 .cp-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 18px}
 .cp-from{display:grid;gap:6px;font-size:.92rem;font-weight:600;background:var(--snow);border:1px dashed var(--line);border-radius:11px;padding:10px 12px}
 /* tables */
@@ -614,6 +636,8 @@ const UI={cls:'all',ecls:'',rtype:'class',rcls:'',names:true,pcls:'',psk:'',pst:
 const page=()=>{const h=location.hash.slice(1);return PAGES.includes(h)?h:'home'}
 function go(p){if(page()===p)render();else location.hash=p;scrollTo(0,0)}
 function render(){
+ if(VREC){try{VREC.abort()}catch{}VREC=null}
+ if(UI.ptouch&&page()!=='entry')paperLeave()
  const p=page(),e=ex()
  toggleMenu(false)
  if(['setup','entry','results','plan'].includes(p)&&!e){location.hash='archive';return}
@@ -699,7 +723,7 @@ function progGo(eid,cid){const e=S.exams.find(x=>x.id===eid),c=e&&clsOf(e,cid);i
  if(P.st==='done'){UI.cls=cid;return go('results')}
  if(P.st==='impact'){UI.pcls=cid;UI.pview='grid';UI.psk='';UI.pst='';return go('plan')}
  if(P.st==='review'){UI.after=()=>reviewDialog();return go('entry')}
- const F=firstEmpty(e,[c]);UI.after=()=>{if(F)focusCell(F.k)};go('entry')}
+ const F=firstEmpty(e,[c]);UI.pi=F?c.students.indexOf(F.s):-1;UI.after=()=>{if(F&&!focusCell(F.k))scrollPaper()};go('entry')}
 
 /* ============ الواجهة الرئيسية ============ */
 const ILL_Q=`<svg viewBox="0 0 170 150" aria-hidden="true"><rect x="14" y="30" width="100" height="108" rx="14" fill="#CFEFE9" transform="rotate(-9 64 84)"/><rect x="30" y="20" width="104" height="112" rx="14" fill="#E4F6F2"/><rect x="48" y="30" width="108" height="114" rx="16" fill="#3b4a7a" opacity=".07"/><rect x="44" y="24" width="108" height="114" rx="16" fill="#fff" stroke="#E6ECF3"/><circle cx="82" cy="70" r="21" fill="none" stroke="#DDF3EF" stroke-width="13"/><circle cx="82" cy="70" r="21" fill="none" stroke="#6FD6C8" stroke-width="13" stroke-dasharray="78 132" transform="rotate(-90 82 70)"/><circle cx="82" cy="70" r="21" fill="none" stroke="#B9AEEA" stroke-width="13" stroke-dasharray="34 132" stroke-dashoffset="-80" transform="rotate(-90 82 70)"/><rect x="112" y="56" width="28" height="5" rx="2.5" fill="#CBD5E1"/><rect x="112" y="67" width="24" height="5" rx="2.5" fill="#CBD5E1"/><rect x="112" y="78" width="28" height="5" rx="2.5" fill="#CBD5E1"/><rect x="62" y="110" width="74" height="6" rx="3" fill="#E2E8F0"/></svg>`
@@ -752,12 +776,14 @@ function resumeWork(){const e=resumeExam();if(!e)return;const r=RPOS&&RPOS.exam=
  const p=WORK.includes(r.page)?r.page:'results',cell=p==='entry'?r.cell:'',y=r.y||0
  UI.after=()=>{if(cell&&focusCell(cell))return;scrollTo(0,y)};go(p)}
 function gotoFirstEmpty(){const e=resumeExam(),F=firstEmpty(e);if(!F){toast('كل الدرجات مرصودة');return}
- S.current=e.id;UI.cls='all';UI.ecls=F.c.id;UI.after=()=>focusCell(F.k);go('entry')}
+ S.current=e.id;UI.cls='all';UI.ecls=F.c.id;UI.pi=F.c.students.indexOf(F.s);UI.after=()=>{if(!focusCell(F.k))scrollPaper()};go('entry')}
 function toggleMenu(force){const o=typeof force==='boolean'?force:!document.body.classList.contains('menu-open');document.body.classList.toggle('menu-open',o);const b=$('#menuBtn');if(b)b.setAttribute('aria-expanded',o)}
 
 function openExam(id){S.current=id;UI.cls='all';UI.ecls='';save();const e=ex(),g=gstats(listOf(e));go(g.n?'results':e.classes.length&&(e.mode==='quick'||e.items.length)?'entry':'setup')}
 function delExam(id){const e=S.exams.find(x=>x.id===id);if(!confirm(`حذف تحليل «${examLabel(e)}» بكل درجاته؟ لا يمكن التراجع عن الحذف.`))return;S.exams=S.exams.filter(x=>x.id!==id);if(S.current===id)S.current='';save();rerender();toast('حُذف التحليل')}
 const STAGES={'الابتدائية':['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],'المتوسطة':['الأول','الثاني','الثالث'],'الثانوية':['الأول','الثاني','الثالث'],'أخرى':[]}
+/* العام الدراسي بفصلين؛ ويبقى «الثالث» ظاهرًا فقط في تحليل قديم حُفظ به حتى لا تتغير بياناته */
+const TERMS=['الأول','الثاني'],termOpts=cur=>[...TERMS,...(cur&&!TERMS.includes(cur)?[cur]:[])]
 const PERIODS=['الفترة الأولى','الفترة الثانية','الفترة الثالثة','الاختبار النهائي']
 const SUBJECTS=['الدراسات الإسلامية','القرآن الكريم','التجويد','لغتي','اللغة العربية','الرياضيات','العلوم','اللغة الإنجليزية','الدراسات الاجتماعية','المهارات الرقمية','المهارات الحياتية والأسرية','التربية الفنية','التربية البدنية']
 function newExam(copyId='',mode='quick'){
@@ -773,7 +799,7 @@ function newExam(copyId='',mode='quick'){
  <label id="gradeBox">الصف</label>
  <label>الفترة التقويمية<select name="period" id="period">${[...PERIODS,...(src&&src.period&&!PERIODS.includes(src.period)?[src.period]:[])].map(p=>`<option ${src?.period===p?'selected':''}>${esc(p)}</option>`).join('')}</select></label>
  <label>العام الدراسي<input name="year" maxlength="20" value="${esc(src?.year||st.year||'')}" placeholder="مثل: 1448هـ"></label>
- <label>الفصل الدراسي<select name="term"><option value="">—</option>${['الأول','الثاني','الثالث'].map(t=>`<option ${(src?.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>الفصل الدراسي<select name="term"><option value="">—</option>${termOpts(src?.term||st.term).map(t=>`<option ${(src?.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <label class="qOnly">الدرجة الكلية للاختبار<input name="total" inputmode="decimal" value="${esc(src&&src.mode==='quick'?src.total:20)}"></label>
  <label class="dOnly">معيار إتقان المهارة (%)<input name="limit" inputmode="numeric" value="${src?.limit||st.mastery||80}"></label>
  <label class="dOnly">حد التعزيز (%)<input name="reinforce" inputmode="numeric" value="${src?.reinforce||st.reinforce||60}"></label>
@@ -811,7 +837,7 @@ function copyDialog(id){const src=S.exams.find(x=>x.id===id);if(!src)return
  <label id="cpGrade">الصف</label>
  <label>الفترة التقويمية<select name="period">${pers.map(p=>`<option ${p===per?'selected':''}>${esc(p)}</option>`).join('')}</select></label>
  <label>العام الدراسي<input name="year" maxlength="20" value="${esc(src.year||st.year||'')}" placeholder="مثل: 1448هـ"></label>
- <label>الفصل الدراسي<select name="term"><option value="">—</option>${['الأول','الثاني','الثالث'].map(t=>`<option ${(src.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>الفصل الدراسي<select name="term"><option value="">—</option>${termOpts(src.term||st.term).map(t=>`<option ${(src.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <label class="qOnly">الدرجة الكلية للاختبار<input name="total" inputmode="decimal" value="${esc(nf(src.mode==='quick'?+src.total:itemsSum(src))||20)}"></label>
  <label class="dOnly">معيار إتقان المهارة (%)<input name="limit" inputmode="numeric" value="${D?src.limit:st.mastery||80}"></label>
  <label class="dOnly">حد التعزيز (%)<input name="reinforce" inputmode="numeric" value="${D?src.reinforce:st.reinforce||60}"></label></div>
@@ -853,14 +879,14 @@ function pSetup(){
  ${iss.length?note(iss.join('<br>'),'warn')+'<div class="mt2"></div>':''}
  <section class="card" data-tour="exam"><h2>١. بيانات الاختبار</h2><div class="fields">
  ${fld('subject','المادة',e.subject)}${fld('grade','الصف',e.grade)}${fld('period','الفترة التقويمية',e.period)}${fld('year','العام الدراسي',e.year)}
- <label>الفصل الدراسي<select data-k="e-term" onchange="setEx('term',this.value)"><option value="">—</option>${['الأول','الثاني','الثالث'].map(t=>`<option ${e.term===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>الفصل الدراسي<select data-k="e-term" onchange="setEx('term',this.value)"><option value="">—</option>${termOpts(e.term).map(t=>`<option ${e.term===t?'selected':''}>${t}</option>`).join('')}</select></label>
  ${Q?fld('total','الدرجة الكلية للاختبار',nf(+e.total),'inputmode="decimal"'):`${fld('limit','معيار إتقان المهارة (%)',e.limit,'inputmode="numeric"')}${fld('reinforce','حد التعزيز (%)',e.reinforce,'inputmode="numeric"')}`}
  </div>${Q?'':`<div class="legend mt2" id="lvLegend">${legendHTML(e)}</div>`}</section>
  ${Q?'':`<section class="card mt" data-tour="skills"><div class="hd"><div><h2>٢. المهارات التي يقيسها الاختبار</h2><p>كل مهارة في سطر. يمكن تعديل الاسم مباشرة.</p></div></div><div id="skBox">${skTableHTML(e)}</div>
- <div class="fields mt2"><label class="full">إضافة مهارات<textarea id="newSkills" rows="3" placeholder="كل مهارة في سطر"></textarea></label></div><div class="row mt2"><button class="btn soft" onclick="addSkills()">${ico('plus')}إضافة المهارات</button></div></section>
+ <div class="fields mt2"><label class="full">إضافة مهارات<span class="vbox"><textarea id="newSkills" rows="3" placeholder="كل مهارة في سطر${SR()?'، أو إملاء صوتي من زر المايك':''}"></textarea>${voiceBtn('newSkills')}</span><small class="vst" id="vst-newSkills" aria-live="polite"></small></label></div><div class="row mt2"><button class="btn soft" onclick="addSkills()">${ico('plus')}إضافة المهارات</button></div></section>
  <section class="card mt" data-tour="items"><div class="hd"><div><h2>٣. أسئلة الاختبار وربطها بالمهارات</h2><p>كل سؤال أو فقرة ودرجتها والمهارة التي تقيسها. السؤال الذي يقيس أكثر من مهارة يُقسَّم إلى فقرات.</p></div><span class="tag" id="qTotal">${totalTag(e)}</span></div>
  ${e.items.length?`<div class="tw"><table class="tbl"><thead><tr><th class="r">السؤال أو الفقرة</th><th>الدرجة</th><th class="r">المهارة</th><th></th></tr></thead><tbody>${e.items.map(q=>`<tr><td><input data-k="q-${q.id}-l" value="${esc(q.label)}" aria-label="رقم السؤال" onchange="setItem('${q.id}','label',this.value)"></td><td style="width:96px"><input data-k="q-${q.id}-m" class="ltr" inputmode="decimal" value="${nf(+q.max)}" aria-label="درجة السؤال" onchange="setItem('${q.id}','max',this.value)"></td><td><select data-k="q-${q.id}-s" aria-label="المهارة" onchange="setItem('${q.id}','skill',this.value)" style="${e.skills.some(s=>s.id===q.skill)?'':'border-color:#E59AAA;background:#FFF7F8'}"><option value="">— اختيار المهارة —</option>${e.skills.map(s=>`<option value="${s.id}" ${s.id===q.skill?'selected':''}>${esc(s.name)}</option>`).join('')}</select></td><td style="width:50px"><button class="iconbtn danger" aria-label="حذف السؤال" title="حذف" onclick="delItem('${q.id}')">${ico('trash',17)}</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="muted">لا توجد أسئلة بعد.</p>'}
- <div class="row wrapr mt2"><button class="btn soft" onclick="addItem()">${ico('plus')}سؤال</button><button class="btn" onclick="addItems()">إضافة عدة أسئلة</button><button class="btn" onclick="perSkill()" title="إذا كانت درجة كل مهارة مجموعة مسبقًا">عمود واحد لكل مهارة</button></div></section>`}
+ <div class="row wrapr mt2"><button class="btn soft" onclick="addItem()">${ico('plus')}سؤال</button><button class="btn" onclick="addItems()">إضافة عدة أسئلة</button>${e.items.length&&e.skills.length?`<button class="btn primary" data-tour="qlink" onclick="quickLink()">${ico('layers',17)}ربط سريع بالمهارات</button>`:''}<button class="btn" onclick="perSkill()" title="إذا كانت درجة كل مهارة مجموعة مسبقًا">عمود واحد لكل مهارة</button></div></section>`}
  <section class="card mt"><div class="hd"><div><h2>${Q?'٢':'٤'}. الفصول</h2><p>${Q?`يكفي عدد ${T('students')} لكل فصل، ويمكن إضافة الأسماء أو استيرادها من Excel.`:`الأسماء تُلصق من Excel أو نور، أو تُستورد من ملف.`}</p></div><div class="row wrapr" style="gap:6px"><button class="btn" data-tour="bulk" onclick="bulkDialog()">${ico('upload',17)}استيراد كل الفصول</button><button class="btn soft" onclick="classDialog()">${ico('plus')}إضافة فصل</button></div></div>
  ${undoHTML(e)}${e.classes.length?`<div class="tw"><table class="tbl"><thead><tr><th class="r">الفصل</th><th>${T('enrolledP')}</th><th>المرصودة</th><th>${T('absentP')}</th><th>${T('notRecP')}</th><th></th></tr></thead><tbody>${e.classes.map(c=>{const g=gstats(listOf(e,[c]));return `<tr><td class="r"><b>${esc(classLabel(e,c))}</b></td><td class="num">${g.enrolled}</td><td class="num">${g.n}</td><td class="num">${g.abs}</td><td class="num">${g.none}</td><td><div class="row" style="justify-content:flex-end;gap:4px"><button class="btn sm" onclick="UI.ecls='${c.id}';go('entry')">رصد</button><button class="btn sm" onclick="classDialog('${c.id}')">${ico('edit',15)}${Q?'العدد والأسماء':'الأسماء'}</button><button class="iconbtn danger" aria-label="حذف الفصل" title="حذف الفصل" onclick="delClass('${c.id}')">${ico('trash',17)}</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<p class="muted">لا توجد فصول بعد. تُضاف الفصول واحدًا تلو الآخر، أو تُستورد كلها من ملف Excel واحد.</p>'}</section>
  <div class="row mt" style="justify-content:flex-end"><button class="btn primary" onclick="go('entry')" ${e.classes.length&&(Q?totalOf(e)>0:e.items.length)?'':'disabled'}>التالي: رصد الدرجات ${ico('next',18)}</button></div>`
@@ -881,6 +907,29 @@ function setEx(k,v){const e=ex(),inp=$(`[data-k="e-${k}"]`),back=()=>{if(inp)inp
  else if(k==='term'){e.term=v}
  else{v=String(v).trim();if(!v)return back();e[k]=v;if(k==='period')e.title='اختبار '+v}
  save();refreshSetup();if(k==='total'&&e.mode==='detailed'){const t=$('#qTotal');if(t)t.innerHTML=totalTag(e)}}
+/* ============ الكتابة الصوتية: خانة إضافة المهارات فقط ============ */
+/* تُستخدم المعالجة على الجهاز إن توفرت العربية، وإلا فبموافقة مسبقة لأن المتصفح يرسل صوت الإملاء إلى خدمته لتحويله إلى نص */
+const SR=()=>window.SpeechRecognition||window.webkitSpeechRecognition,VK='miyar-voice'
+let VREC=null
+const MIC=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>`
+const voiceBtn=id=>SR()?`<button type="button" class="vmic" id="vmic-${id}" aria-label="الكتابة الصوتية" title="الكتابة الصوتية" aria-pressed="false" onclick="voiceToggle('${id}')">${MIC}</button>`:''
+async function voiceMode(){const C=SR();if(C&&typeof C.available==='function'){try{const a=await C.available({langs:['ar-SA'],processLocally:true});if(a==='available')return 'local';if(a==='downloadable'&&typeof C.install==='function')return 'downloadable'}catch{}}return 'cloud'}
+async function voiceToggle(id){if(VREC){try{VREC.stop()}catch{}return}
+ if(!document.getElementById(id))return
+ const m=await voiceMode();if(m==='local')return voiceStart(id,true)
+ let ok=false;try{ok=localStorage.getItem(VK)==='cloud'}catch{}
+ if(ok)return voiceStart(id,false)
+ modal('الكتابة الصوتية',`<p>تحويل الصوت إلى نص في هذا المتصفح يتم عبر خدمة الشركة المصنعة للمتصفح (Google في Chrome، وMicrosoft في Edge)، فيُرسل صوت الإملاء إليها، ويحتاج ذلك اتصالًا بالإنترنت.</p>${note(`الكتابة الصوتية في خانة إضافة المهارات فقط، ولا تُستخدم لأسماء ${T('students')} أو درجاتهم. ولا يُحفظ شيء قبل الضغط على «إضافة المهارات».`)}<div class="row wrapr mt"><button class="btn primary" id="vOk">${ico('check',16)}موافقة وبدء الإملاء</button>${m==='downloadable'?'<button class="btn" id="vDl">تنزيل العربية للعمل على الجهاز</button>':''}<button class="btn" onclick="dialog.close()">إلغاء</button></div>`)
+ $('#vOk').onclick=()=>{try{localStorage.setItem(VK,'cloud')}catch{}dialog.close();voiceStart(id,false)}
+ const dl=$('#vDl');if(dl)dl.onclick=async()=>{dl.disabled=true;dl.textContent='جارٍ التنزيل…';let r=false;try{r=await SR().install({langs:['ar-SA'],processLocally:true})}catch{}dialog.close();if(r)voiceStart(id,true);else toast('تعذّر تنزيل اللغة العربية للعمل على الجهاز في هذا المتصفح')}}
+function voiceStart(id,local){const ta=document.getElementById(id),btn=document.getElementById('vmic-'+id),st=document.getElementById('vst-'+id);if(!ta)return
+ let r;try{r=new (SR())()}catch{toast('الكتابة الصوتية غير متاحة في هذا المتصفح.');return}
+ r.lang='ar-SA';r.continuous=true;r.interimResults=true;if(local){try{r.processLocally=true}catch{}}
+ const ui=on=>{if(btn){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',String(on));const l=on?'إيقاف الكتابة الصوتية':'الكتابة الصوتية';btn.setAttribute('aria-label',l);btn.title=l}if(st)st.textContent=on?gw('جارٍ الاستماع… قولي اسم المهارة، ثم توقفي قليلًا ليبدأ سطر جديد.','جارٍ الاستماع… قل اسم المهارة، ثم توقف قليلًا ليبدأ سطر جديد.'):''}
+ r.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){const t=String(ev.results[i][0].transcript||'').replace(/[.،,!؟?]+\s*$/,'').trim();if(ev.results[i].isFinal){if(t){const v=ta.value.replace(/\s+$/,'');ta.value=(v?v+'\n':'')+t}}else interim+=t+' '}if(st)st.textContent=interim.trim()?'«'+interim.trim()+'»':'جارٍ الاستماع…'}
+ r.onerror=ev=>{const M={'not-allowed':'لم يُسمح باستخدام المايكروفون. يُسمح به من إعدادات الموقع في المتصفح.','service-not-allowed':'الكتابة الصوتية غير متاحة في هذا المتصفح.','no-speech':'لم يُلتقط صوت. يمكن المحاولة مرة أخرى.','network':'الكتابة الصوتية تحتاج اتصالًا بالإنترنت في هذا المتصفح.','audio-capture':'لم يُعثر على مايكروفون.','language-not-supported':'العربية غير مدعومة للكتابة الصوتية في هذا المتصفح.'};if(ev.error!=='aborted')toast(M[ev.error]||'تعذّرت الكتابة الصوتية.')}
+ r.onend=()=>{if(VREC===r)VREC=null;ui(false)}
+ try{r.start();VREC=r;ui(true);ta.focus()}catch{VREC=null;toast('تعذّر بدء الكتابة الصوتية.')}}
 function addSkills(){const e=ex(),add=$('#newSkills').value.split(/\n+/).map(s=>s.trim()).filter(Boolean),have=new Set(e.skills.map(s=>normName(s.name)));let n=0,dup=0
  add.forEach(name=>{if(have.has(normName(name))){dup++;return}have.add(normName(name));e.skills.push({id:uid(),name});n++})
  if(!n){toast(add.length?'هذه المهارات موجودة مسبقًا':'اكتب اسم مهارة واحدة على الأقل');return}save();rerender();toast(`أُضيفت ${n} مهارة`+(dup?` · تُركت ${dup} مكررة`:''))}
@@ -888,8 +937,36 @@ function renameSkill(id,v){const e=ex(),s=e.skills.find(x=>x.id===id);v=v.trim()
 function delSkill(id){const e=ex(),s=e.skills.find(x=>x.id===id),n=itemsOf(e,s).length;if(!confirm(`حذف مهارة «${s.name}»؟`+(n?` الأسئلة المرتبطة بها (${n}) ستبقى دون مهارة.`:'')))return;e.skills=e.skills.filter(x=>x.id!==id);e.items.forEach(q=>{if(q.skill===id)q.skill=''});save();rerender()}
 function nextLabel(e){const n=e.items.map(q=>parseInt(toLatin(q.label).replace(/^\D+/,''))||0);return (n.length?Math.max(...n):0)+1}
 function addItem(){const e=ex(),last=e.items[e.items.length-1],q={id:uid(),label:'س'+nextLabel(e),max:last?+last.max:1,skill:''};e.items.push(q);save();rerender();$(`[data-k="q-${q.id}-l"]`)?.focus()}
-function addItems(){modal('إضافة عدة أسئلة',`<form id="af"><div class="fields"><label>عدد الأسئلة<input name="n" inputmode="numeric" value="5" required></label><label>درجة كل سؤال<input name="m" inputmode="decimal" value="2" required></label></div><p class="err" id="afErr"></p><div class="row mt"><button class="btn primary" type="submit">إضافة</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div></form>`)
- $('#af').onsubmit=ev=>{ev.preventDefault();const e=ex(),n=Math.round(numv(ev.target.n.value)),m=parseMark(ev.target.m.value);if(!(n>=1&&n<=80)||!(isNum(m)&&m>0)){$('#afErr').textContent='تحقق من العدد والدرجة.';return}const k=nextLabel(e);for(let i=0;i<n;i++)e.items.push({id:uid(),label:'س'+(k+i),max:m,skill:''});save();dialog.close();rerender();toast(`أُضيف ${n} سؤال`)}}
+function addItems(){modal('إضافة عدة أسئلة',`<form id="af"><div class="fields"><label>عدد الأسئلة<input name="n" inputmode="numeric" value="5" required></label><label>درجة كل سؤال<input name="m" inputmode="decimal" value="2" required></label>
+ <label class="full">أو درجات الأسئلة بالترتيب (اختياري)<input name="list" inputmode="decimal" placeholder="مثل: 1 1 2 1 3 — سؤال لكل رقم" autocomplete="off"></label></div><p class="hint" id="afInfo"></p><p class="err" id="afErr"></p><div class="row mt"><button class="btn primary" type="submit">إضافة</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div></form>`)
+ const f=$('#af'),L=()=>toLatin(f.list.value).replace(/[٫]/g,'.').split(/[\s,،;؛]+/).filter(Boolean).map(parseMark)
+ f.list.oninput=()=>{const l=L();$('#afInfo').textContent=l.length?`سيُضاف ${l.length} سؤال، ومجموع درجاتها ${nf(sum(l.filter(isNum)))}.`:''}
+ f.onsubmit=ev=>{ev.preventDefault();const e=ex(),l=L(),err=t=>$('#afErr').textContent=t;let marks
+  if(l.length){if(l.length>80||l.some(v=>!(isNum(v)&&v>0)))return err('تحقق من الدرجات: أرقام أكبر من صفر، يفصل بينها مسافة.');marks=l}
+  else{const n=Math.round(numv(f.n.value)),m=parseMark(f.m.value);if(!(n>=1&&n<=80)||!(isNum(m)&&m>0))return err('تحقق من العدد والدرجة.');marks=Array(n).fill(m)}
+  const k=nextLabel(e);marks.forEach((m,i)=>e.items.push({id:uid(),label:'س'+(k+i),max:m,skill:''}));save();dialog.close();rerender();toast(`أُضيف ${marks.length} سؤال`)}}
+/* ============ الربط السريع للأسئلة بالمهارات ============ */
+/* تُختار المهارة ثم تُضغط أسئلتها، أو يُكتب سطر لكل مهارة مثل «الطهارة: 1-4، 9». يُحفظ كل ربط فورًا */
+const QC=['#0B7A75','#7A63C9','#C27A12','#2C7FB8','#B4436C','#4F8A2E','#8A5A44','#5B6B7A']
+function quickLink(){const e=ex();if(!e.skills.length||!e.items.length)return;UI.qlk=UI.qlk&&e.skills.some(k=>k.id===UI.qlk)?UI.qlk:e.skills[0].id
+ modal('ربط سريع بالمهارات',`<p class="hint">${gw('اختاري','اختر')} المهارة، ثم ${gw('اضغطي','اضغط')} أرقام أسئلتها. الضغط مرة أخرى يلغي الربط.</p><div id="qlBox"></div>
+ <details class="mt"><summary>أو الربط بالكتابة: سطر لكل مهارة</summary><textarea id="qlTxt" rows="4" class="mt2" placeholder="${esc(e.skills.slice(0,2).map((k,i)=>k.name+': '+(i?'5-8':'1، 2، 3')).join('\n'))}"></textarea><div class="row mt2"><button class="btn sm" id="qlApply">تطبيق</button><small class="hint" id="qlMsg"></small></div></details>
+ <div class="row mt"><button class="btn primary" onclick="dialog.close();rerender()">تم</button></div>`)
+ dialog.classList.add('wide');qlDraw()
+ $('#qlApply').onclick=()=>{const r=qlParse($('#qlTxt').value);$('#qlMsg').innerHTML=r;qlDraw()}
+ dialog.addEventListener('close',()=>{if(page()==='setup')rerender()},{once:true})}
+function qlDraw(){const e=ex(),box=$('#qlBox');if(!box)return;const col=id=>{const i=e.skills.findIndex(k=>k.id===id);return i<0?'':QC[i%QC.length]}
+ const free=e.items.filter(q=>!e.skills.some(k=>k.id===q.skill)).length
+ box.innerHTML=`<div class="ql-sk" role="radiogroup" aria-label="المهارة">${e.skills.map(k=>`<button type="button" role="radio" aria-checked="${UI.qlk===k.id}" class="${UI.qlk===k.id?'on':''}" style="--c:${col(k.id)}" onclick="UI.qlk='${k.id}';qlDraw()"><i></i>${esc(k.name)}<small>${itemsOf(e,k).length}</small></button>`).join('')}</div>
+ <div class="ql-qs mt2">${e.items.map(q=>{const k=e.skills.find(x=>x.id===q.skill);return `<button type="button" class="${k?'on':''}${q.skill===UI.qlk?' cur':''}" style="--c:${k?col(k.id):'#C9D6DD'}" onclick="qlTap('${q.id}')" aria-label="${esc(q.label)}: ${k?esc(k.name):'غير مربوط'}"><b>${esc(q.label)}</b><small>${k?esc(k.name):'—'}</small></button>`}).join('')}</div>
+ <p class="hint mt2">${free?`<span class="err">${free} من الأسئلة غير مربوطة بمهارة.</span>`:'<span class="ok">كل الأسئلة مربوطة بمهارات.</span>'}</p>`}
+function qlTap(qid){const e=ex(),q=e.items.find(x=>x.id===qid);if(!q||!UI.qlk)return;q.skill=q.skill===UI.qlk?'':UI.qlk;save();qlDraw()}
+function qlParse(txt){const e=ex(),msgs=[];let n=0
+ String(txt).split(/\n+/).map(l=>l.trim()).filter(Boolean).forEach(line=>{const m=line.match(/^(.+?)\s*[:：]\s*(.+)$/);if(!m){msgs.push('سطر دون «:» — '+line);return}
+  const k=e.skills.find(x=>normName(x.name)===normName(m[1]))||e.skills.find(x=>normName(x.name).includes(normName(m[1]))||normName(m[1]).includes(normName(x.name)));if(!k){msgs.push('مهارة غير موجودة: '+m[1]);return}
+  toLatin(m[2]).split(/[\s,،;؛]+/).filter(Boolean).forEach(tok=>{const r=tok.match(/^(\d+)-(\d+)$/),toks=r?Array.from({length:Math.max(0,+r[2]-+r[1]+1)},(_,i)=>String(+r[1]+i)):[tok]
+   toks.forEach(t=>{const key=qNorm(t);let c=e.items.filter(q=>qNorm(q.label)===key);if(!c.length)c=e.items.filter(q=>{const z=qNorm(q.label);return z.startsWith(key)&&!/^\d/.test(z.slice(key.length))});if(!c.length){msgs.push('سؤال غير موجود: '+t);return}c.forEach(q=>{q.skill=k.id;n++})})})})
+ if(n)save();return (n?`<span class="ok">رُبط ${n} سؤال.</span> `:'')+(msgs.length?`<span class="err">${esc(msgs.slice(0,4).join(' · '))}</span>`:'')}
 function perSkill(){const e=ex(),free=e.skills.filter(s=>!itemsOf(e,s).length);if(!free.length){toast(e.skills.length?'كل المهارات مرتبطة بأسئلة':'أضف المهارات أولًا');return}
  modal('عمود واحد لكل مهارة',`<p>مناسب إذا كانت درجة كل مهارة مجموعة مسبقًا. يُضاف عمود لكل مهارة غير مرتبطة (${free.length}).</p><form id="pf"><div class="fields"><label>درجة كل مهارة<input name="m" inputmode="decimal" value="4" required></label></div><div class="row mt"><button class="btn primary" type="submit">إضافة</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div></form>`)
  $('#pf').onsubmit=ev=>{ev.preventDefault();const m=parseMark(ev.target.m.value);if(!(isNum(m)&&m>0)){toast('درجة غير صحيحة');return}free.forEach(s=>e.items.push({id:uid(),label:'م'+(e.skills.indexOf(s)+1),max:m,skill:s.id}));save();dialog.close();rerender()}}
@@ -934,12 +1011,76 @@ function pEntry(){
  const e=ex();fixCls(e);const Q=e.mode==='quick'
  if(!e.classes.length||(Q?!(totalOf(e)>0):!e.items.length)){main.innerHTML=`<div class="card empty">${ico('settings',40)}<h2>أكمل الإعداد أولًا</h2><p class="muted">${!e.classes.length?'أضف فصلًا واحدًا على الأقل.':Q?'حدد الدرجة الكلية للاختبار.':'سجّل أسئلة الاختبار ودرجاتها.'}</p><button class="btn primary" onclick="go('setup')">فتح الإعداد</button></div>`;return}
  const c=clsOf(e,UI.ecls)
- main.innerHTML=`<div class="ph"><div><h1>رصد الدرجات</h1><p>${Q?`درجة كل ${T('one')} من ${nf(totalOf(e))}. الخانة الفارغة تعني «${T('notRec1')}»، وحرف «غ» يعني الغياب، والصفر درجة مرصودة.`:`تعبئة الدرجة الكاملة للجميع، ثم تعديل درجات الأسئلة الخاطئة فقط. البرنامج يجمع ويحلل تلقائيًا.`}</p></div><div class="row wrapr"><button class="btn" data-tour="import" onclick="importDialog('${c.id}')">${ico('upload',17)}استيراد من Excel</button><button class="btn" data-tour="review" onclick="reviewDialog()">${ico('check',17)}مراجعة البيانات</button><button class="btn primary" onclick="go('results')">النتائج ${ico('next',17)}</button></div></div>
+ main.innerHTML=`<div class="ph"><div><h1>رصد الدرجات</h1><p>${Q?`درجة كل ${T('one')} من ${nf(totalOf(e))}. الخانة الفارغة تعني «${T('notRec1')}»، وحرف «غ» يعني الغياب، والصفر درجة مرصودة.`:UI.emode==='paper'?'كل ورقة تبدأ بالدرجة الكاملة، ويُسجَّل الخطأ فقط. البرنامج يجمع ويحلل تلقائيًا.':`تعبئة الدرجة الكاملة للجميع، ثم تعديل درجات الأسئلة الخاطئة فقط. البرنامج يجمع ويحلل تلقائيًا.`}</p></div><div class="row wrapr"><button class="btn" data-tour="import" onclick="importDialog('${c.id}')">${ico('upload',17)}استيراد من Excel</button><button class="btn" data-tour="review" onclick="reviewDialog()">${ico('check',17)}مراجعة البيانات</button><button class="btn primary" onclick="go('results')">النتائج ${ico('next',17)}</button></div></div>
+ ${Q?'':`<div class="row wrapr between mb2" data-tour="emode" style="gap:10px">${chips([['paper','ورقة ورقة: الأخطاء فقط'],['grid','الجدول']],UI.emode,'setEMode')}<small class="hint">${UI.emode==='paper'?'الأسرع: الأسئلة كلها بالدرجة الكاملة، ويُسجَّل الخطأ فقط.':'كل الدرجات في جدول واحد.'}</small></div>`}
  <section class="card">${chips(e.classes.map(k=>[k.id,classLabel(e,k)]),UI.ecls,'setECls')}
- ${Q?quickGrid(e,c):detailedGrid(e,c)}</section>`
- updProgress();bindGrid()
+ ${Q?quickGrid(e,c):UI.emode==='paper'?paperView(e,c):detailedGrid(e,c)}</section>`
+ if(!Q&&UI.emode==='paper')bindPaper();else{updProgress();bindGrid()}
 }
-function setECls(id){UI.ecls=id;rerender()}
+function setECls(id){paperLeave();UI.ecls=id;UI.pi=-1;rerender()}
+/* ============ رصد الأخطاء فقط: ورقة ورقة ============ */
+/* الأسئلة كلها تُعد بالدرجة الكاملة، وتُسجَّل الأخطاء فقط. عند أول تعديل في ورقة تُكمَّل خاناتها الفارغة بالدرجة الكاملة،
+   وعند «حفظ والتالي» تُعلَّم «روجعت». الورقة التي لم تُلمس لا يُسجَّل لها شيء */
+const EMK='miyar-emode'
+UI.emode=(()=>{try{return localStorage.getItem(EMK)||'paper'}catch{return 'paper'}})();UI.pi=-1;UI.ptouch='';UI.pkb=false;UI.ppick=''
+function setEMode(m){paperLeave();UI.emode=m;try{localStorage.setItem(EMK,m)}catch{}rerender()}
+const pName=(st,k)=>st.name||T('one')+' '+(k+1)
+const pNext=(c,from)=>{for(let k=from+1;k<c.students.length;k++){const s=c.students[k];if(!s.done&&!s.absent)return k}for(let k=0;k<=from&&k<c.students.length;k++){const s=c.students[k];if(!s.done&&!s.absent)return k}return -1}
+function paperCur(){const e=ex(),c=e&&clsOf(e,UI.ecls);return c&&c.students[UI.pi]?{e,c,st:c.students[UI.pi]}:null}
+function paperFill(e,st){e.items.forEach(q=>{if(!isNum(st.marks[q.id]))st.marks[q.id]=+q.max})}
+function paperLeave(){const P=paperCur();if(P&&UI.ptouch===P.st.id&&!P.st.absent){paperFill(P.e,P.st);P.st.done=true;save()}UI.ptouch=''}
+function paperView(e,c){const n=c.students.length;if(!n)return `<p class="muted mt2">لا يوجد ${T('students')} في هذا الفصل.</p>`
+ if(!(UI.pi>=0&&UI.pi<n)){const k=pNext(c,-1);UI.pi=k<0?0:k}
+ const i=UI.pi,st=c.students[i],groups=orderedItems(e),flat=groups.flatMap(g=>g.qs),tot=totalOf(e),done=c.students.filter(s=>s.done||s.absent).length
+ const fresh=!st.absent&&!Object.values(st.marks).some(isNum),val=q=>isNum(st.marks[q.id])?st.marks[q.id]:null,shown=q=>{const v=val(q);return v===null?+q.max:v}
+ const total=sum(flat.map(q=>Math.min(shown(q),+q.max))),pct=tot?total*100/tot:0,wrong=flat.filter(q=>shown(q)<+q.max)
+ const tile=q=>{const v=val(q),mx=+q.max,k=v===null?'pend':v>=mx?'full':v<=0?'zero':'part';return `<button type="button" class="pq ${k}${UI.ppick===q.id?' pick':''}" data-q="${q.id}" aria-label="${esc(q.label)}: ${v===null?'كاملة':nf(v)+' من '+nf(mx)}" ${st.absent?'disabled':''}><b>${esc(q.label)}</b><span>${nf(shown(q))}<small>/${nf(mx)}</small></span></button>`}
+ const pq=UI.ppick&&flat.find(q=>q.id===UI.ppick)
+ const allDone=done===n
+ return `${allDone?`<div class="pp-done mt2">${ico('check',20)}<span>اكتمل رصد فصل ${esc(classLabel(e,c))}: ${n} ${n>10?'ورقة':'أوراق'} روجعت.</span>${(()=>{const nx=e.classes.find(k=>k.students.some(s=>!s.done&&!s.absent));return nx?`<button class="btn sm primary" onclick="setECls('${nx.id}')">الفصل التالي: ${esc(classLabel(e,nx))}</button>`:`<button class="btn sm primary" onclick="go('results')">النتائج ${ico('next',16)}</button>`})()}</div>`:''}
+ <div class="pp-nav mt2"><button class="btn sm" onclick="paperGo(-1)" ${i?'':'disabled'}>السابقة</button>
+ <label class="pp-sel"><span class="sr">${T('student')}</span><select onchange="paperJump(+this.value)" aria-label="اختيار ${T('student')}">${c.students.map((s,k)=>`<option value="${k}" ${k===i?'selected':''}>${k+1}. ${esc(pName(s,k))}${s.absent?' (غ)':s.done?' ✓':''}</option>`).join('')}</select></label>
+ <button class="btn sm" onclick="paperGo(1)" ${i<n-1?'':'disabled'}>التالية</button>
+ <span class="pp-prog"><span class="pbar"><i style="width:${n?done*100/n:0}%"></i></span><small>روجعت ${done} من ${n}</small></span></div>
+ <div class="pp-card mt2 ${st.absent?'abs':''}" data-s="${st.id}">
+ <div class="pp-h"><div class="pp-who"><span class="pp-ix">${i+1}</span><b>${esc(pName(st,i))}</b>${st.absent?`<span class="pst none">${T('absent1')}</span>`:st.done?'<span class="pst ok">روجعت</span>':fresh?'<span class="pst none">لم تُرصد</span>':'<span class="pst rev">قيد التصحيح</span>'}</div>
+ <div class="pp-sum">${st.absent?'':`<b>${nf(total)}</b><small> من ${nf(tot)}</small> ${gBadge(gradeIdx(pct))}`}</div>
+ <button type="button" class="btn sm ${st.absent?'primary':''}" onclick="paperAbs()" aria-pressed="${st.absent}">غ ${T('absent1')}</button></div>
+ ${st.absent?`<p class="muted mt2">مسجّل ${T('absent1')}. الضغط على «غ» مرة أخرى يلغي الغياب.</p>`:`<p class="hint mt2">${gw('اضغطي','اضغط')} السؤال الذي أخطأ${gw('ت','')} فيه ${T('student')}، أو ${gw('اكتبي','اكتب')} أرقامه بالأسفل. الأسئلة غير المضغوطة تبقى بالدرجة الكاملة.</p>
+ ${groups.map(g=>`<div class="pp-g"><div class="pp-gn">${g.s?esc(g.s.name):'أسئلة غير مربوطة بمهارة'}</div><div class="pp-qs">${g.qs.map(tile).join('')}</div></div>`).join('')}
+ ${pq?`<div class="pp-pick" role="group" aria-label="درجة ${esc(pq.label)}"><b>${esc(pq.label)}</b><small>من ${nf(+pq.max)}</small>${[...new Set([...Array(Math.floor(+pq.max)+1).keys(),+pq.max])].map(v=>`<button type="button" class="btn sm ${shown(pq)===v?'primary':''}" onclick="paperSet('${pq.id}',${v})">${nf(v)}</button>`).join('')}<button type="button" class="link" onclick="UI.ppick='';rerender()">إغلاق</button></div>`:''}
+ <div class="pp-kb"><label>أرقام الأسئلة الخاطئة<input id="ppIn" data-k="ppIn" autocomplete="off" inputmode="text" placeholder="مثل: 3 7 12، أو 5=1 لدرجة جزئية، ثم Enter"></label><small id="ppMsg" class="hint">${wrong.length?'الأخطاء: '+wrong.map(q=>esc(q.label)+(+shown(q)>0?' ('+nf(shown(q))+')':'')).join('، '):''}</small></div>`}
+ <div class="pp-act"><button type="button" class="btn primary" id="ppSave" onclick="paperSave()">${ico('check',18)}${st.absent?'التالي':fresh?'كلها صحيحة · التالي':'حفظ والتالي'}</button>${!st.absent&&!fresh?`<button type="button" class="btn sm" onclick="paperReset()">إعادتها كاملة الدرجة</button>`:''}<small class="hint">${gw('اضغطي','اضغط')} Enter في خانة الأرقام وهي فارغة للحفظ والانتقال.</small></div></div>`}
+function bindPaper(){const card=$('.pp-card');if(!card)return
+ card.querySelectorAll('.pq[data-q]').forEach(b=>b.onclick=()=>paperTap(b.dataset.q))
+ const inp=$('#ppIn');if(inp){inp.onkeydown=ev=>{if(ev.key!=='Enter')return;ev.preventDefault();UI.pkb=true;const v=inp.value.trim();if(!v)return paperSave();paperType(v)}
+  if(UI.pkb)inp.focus({preventScroll:true})}}
+function paperTouch(){const P=paperCur();if(!P||P.st.absent)return null;if(!Object.values(P.st.marks).some(isNum)||UI.ptouch!==P.st.id){paperFill(P.e,P.st)}UI.ptouch=P.st.id;return P}
+function paperTap(qid){const P=paperCur();if(!P)return;const q=P.e.items.find(x=>x.id===qid);UI.pkb=false
+ if(+q.max>1){UI.ppick=UI.ppick===qid?'':qid;return rerender()}
+ const T0=paperTouch();if(!T0)return;const v=T0.st.marks[qid];T0.st.marks[qid]=isNum(v)&&v<+q.max?+q.max:0;UI.ppick='';save();rerender()}
+function paperSet(qid,v){const P=paperTouch();if(!P)return;P.st.marks[qid]=v;UI.ppick='';save();rerender()}
+const qNorm=x=>toLatin(String(x)).replace(/^(س|سؤال|السؤال|q)/i,'').replace(/[\s\-_.()]/g,'').toLowerCase()
+function paperType(txt){const P=paperCur();if(!P)return;const e=P.e,items=e.items,bad=[],amb=[],hits=[]
+ toLatin(txt).split(/[\s,،;؛]+/).filter(Boolean).forEach(tok=>{const m=tok.match(/^(.+?)[=:](\d+(?:\.\d+)?)$/),key=qNorm(m?m[1]:tok),v=m?+m[2]:0
+  let c=items.filter(q=>qNorm(q.label)===key);if(!c.length)c=items.filter(q=>{const n=qNorm(q.label);return n.startsWith(key)&&!/^\d/.test(n.slice(key.length))})
+  if(!c.length)bad.push(tok);else if(c.length>1)amb.push(tok+' ('+c.map(q=>q.label).join(' أو ')+')');else if(v>+c[0].max)bad.push(tok+' (أكبر من '+nf(+c[0].max)+')');else hits.push([c[0],v])})
+ if(hits.length){const T0=paperTouch();hits.forEach(([q,v])=>T0.st.marks[q.id]=v);save()}
+ rerender()
+ const msg=$('#ppMsg');if(msg&&(bad.length||amb.length))msg.innerHTML=`<span class="err">${bad.length?'غير معروف: '+esc(bad.join('، ')):''}${bad.length&&amb.length?' · ':''}${amb.length?'حدّد'+gw('ي','')+': '+esc(amb.join('، ')):''}</span>`}
+function paperSave(){const P=paperCur();if(!P)return;const {e,c,st}=P
+ if(!st.absent){paperFill(e,st);st.done=true;save()}
+ UI.ptouch='';UI.ppick='';const k=pNext(c,UI.pi)
+ if(k<0){toast(`اكتمل رصد فصل ${classLabel(e,c)}`);rerender();return}
+ UI.pi=k;rerender();scrollPaper()}
+function paperGo(d){paperLeave();const P=paperCur();if(!P)return;UI.pi=Math.max(0,Math.min(P.c.students.length-1,UI.pi+d));UI.ppick='';rerender();scrollPaper()}
+function paperJump(k){paperLeave();UI.pi=k;UI.ppick='';rerender();scrollPaper()}
+function paperAbs(){const P=paperCur();if(!P)return;const st=P.st
+ if(!st.absent&&Object.values(st.marks).some(isNum)&&!confirm(`تسجيل ${T('absent1')}؟ لن تدخل درجات هذه الورقة في الحساب.`))return
+ st.absent=!st.absent;st.done=st.absent;UI.ptouch='';UI.ppick='';save()
+ if(st.absent){const k=pNext(P.c,UI.pi);if(k>=0)UI.pi=k}rerender()}
+function paperReset(){const P=paperCur();if(!P||P.st.absent)return;P.e.items.forEach(q=>P.st.marks[q.id]=+q.max);UI.ptouch=P.st.id;UI.ppick='';save();rerender()}
+function scrollPaper(){const c=$('.pp-card');if(c){const r=c.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.5)c.scrollIntoView({block:'start'});scrollBy(0,-80)}}
 function quickGrid(e,c){const tot=totalOf(e)
  const rows=c.students.map((st,r)=>{const R=res(e,st);return `<tr data-s="${st.id}" class="${st.absent?'abs':''}"><td class="num" style="color:#8A9CAB;width:40px">${r+1}</td>
  <td class="r"><input class="nmi" data-k="n-${st.id}" data-r="${r}" data-c="0" value="${esc(st.name)}" placeholder="الاسم (اختياري)" aria-label="اسم ${T('one')} ${r+1}"></td>
@@ -1282,7 +1423,7 @@ function pSettings(){const st=S.settings,f=(k,l,ph='')=>`<label>${l}<input data-
  ${f('edu','الإدارة العامة للتعليم','مثل: الإدارة العامة للتعليم بمحافظة جدة')}${f('school','اسم المدرسة')}${f('teacher','اسم المعلم أو المعلمة')}${f('principal','اسم مدير أو مديرة المدرسة')}
  <label>نوع المدرسة<select data-k="st-gender" onchange="setSt('gender',this.value)"><option value="f" ${st.gender!=='m'?'selected':''}>بنات</option><option value="m" ${st.gender==='m'?'selected':''}>بنين</option></select></label>
  ${f('year','العام الدراسي الافتراضي','مثل: 1448هـ')}
- <label>الفصل الدراسي الافتراضي<select onchange="setSt('term',this.value)"><option value="">—</option>${['الأول','الثاني','الثالث'].map(t=>`<option ${st.term===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
+ <label>الفصل الدراسي الافتراضي<select onchange="setSt('term',this.value)"><option value="">—</option>${termOpts(st.term).map(t=>`<option ${st.term===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
  <p class="hint mt2">نوع المدرسة يغيّر المسميات تلقائيًا: ${S.settings.gender==='m'?'الطلاب، المعلم، مدير المدرسة':'الطالبات، المعلمة، مديرة المدرسة'}.</p></section>
  <section class="card mt"><h2>معايير المهارات الافتراضية</h2><div class="fields"><label>معيار إتقان المهارة (%)<input inputmode="numeric" value="${st.mastery}" onchange="setSt('mastery',this.value)"></label><label>حد التعزيز (%)<input inputmode="numeric" value="${st.reinforce}" onchange="setSt('reinforce',this.value)"></label></div><p class="hint mt2">تُطبق على التحليلات الجديدة. لكل تحليل معياره الخاص في صفحة الإعداد. ولا علاقة لهذه المعايير بسلّم التقديرات (ممتاز إلى ضعيف).</p></section>
  ${actionsHTML()}
@@ -1676,9 +1817,11 @@ function reviewDialog(){const e=ex();if(!e)return;const L=reviewData(e);REV=[...
  <div class="row mt"><button class="btn" onclick="dialog.close()">إغلاق</button></div>`)
  dialog.classList.add('wide')}
 function reviewGo(i){const x=REV&&REV[i];if(!x||!x.go)return;const g=x.go;dialog.close()
- if(g.p==='entry'&&g.cls)UI.ecls=g.cls
+ if(g.p==='entry'&&g.cls){UI.ecls=g.cls;const sid=g.row||(g.k&&g.k.startsWith('g-')?g.k.split('-')[1]:''),c=clsOf(ex(),g.cls);if(sid&&c){const k=c.students.findIndex(s=>s.id===sid);if(k>=0)UI.pi=k}}
  if(g.p==='plan'){UI.pcls=g.cls;UI.psk=g.sk;UI.pview=g.view||'plan';UI.pst=''}
- UI.after=()=>{if(g.k&&focusCell(g.k))return;if(g.row){const tr=document.querySelector(`tr[data-s="${CSS.escape(g.row)}"]`);if(tr){tr.scrollIntoView({block:'center'});tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2600)}}}
+ UI.after=()=>{if(g.k&&focusCell(g.k))return
+  const card=$('.pp-card');if(card){const qid=g.k&&g.k.startsWith('g-')?g.k.split('-').slice(2).join('-'):'',t=qid&&card.querySelector(`.pq[data-q="${CSS.escape(qid)}"]`);card.scrollIntoView({block:'start'});scrollBy(0,-80);flashEl(t||card);return}
+  if(g.row){const tr=document.querySelector(`tr[data-s="${CSS.escape(g.row)}"]`);if(tr){tr.scrollIntoView({block:'center'});tr.classList.remove('flash');void tr.offsetWidth;tr.classList.add('flash');setTimeout(()=>tr.classList.remove('flash'),2600)}}}
  go(g.p)}
 /* تنبيه غير مانع في صفحة التقارير */
 function reviewNote(e){const L=reviewData(e),n=L.err.length,w=L.warn.filter(x=>!x.go||x.go.p!=='settings').length;if(!n&&!w)return ''
@@ -1702,9 +1845,10 @@ function tourSteps(key){const e=ex(),Q=!!e&&e.mode==='quick',f=S.settings.gender
   {sel:'#helpBtn|#menuBtn',t:'دليل الاستخدام',x:'فيه خطوات العمل، ومنه تُعاد هذه الجولة أو إرشادات أي صفحة في أي وقت.'}]
  if(key==='setup')return [
   {sel:'[data-tour=exam]',t:'بيانات الاختبار',x:'تُكتب مرة واحدة لكل اختبار، وتظهر تلقائيًا في كل التقارير.'},
-  ...(Q?[]:[{sel:'[data-tour=skills]',t:'المهارات',x:'كل مهارة في سطر، ثم تُربط بها الأسئلة التي تقيسها.'},{sel:'[data-tour=items]',t:'الأسئلة وربطها بالمهارات',x:'لكل سؤال درجته والمهارة التي يقيسها. السؤال الذي يقيس أكثر من مهارة يُقسَّم إلى فقرات.'}]),
+  ...(Q?[]:[{sel:'[data-tour=skills]',t:'المهارات',x:'كل مهارة في سطر، ثم تُربط بها الأسئلة التي تقيسها.'},{sel:'[data-tour=items]',t:'الأسئلة وربطها بالمهارات',x:'لكل سؤال درجته والمهارة التي يقيسها. السؤال الذي يقيس أكثر من مهارة يُقسَّم إلى فقرات.'},{sel:'[data-tour=qlink]',t:'الربط السريع',x:'تُختار المهارة ثم تُضغط أرقام أسئلتها، أو يُكتب سطر لكل مهارة مثل «الطهارة: 1-4».'}]),
   {sel:'[data-tour=bulk]',t:'الفصول والأسماء',x:`يُضاف كل فصل وحده، أو تُستورد كل الفصول وأسماء ${st} من ملف Excel واحد، مع معاينة قبل الاستيراد وإمكانية التراجع.`}]
  if(key==='entry')return [
+  ...(Q?[]:[{sel:'[data-tour=emode]',t:'طريقتان للرصد',x:'«ورقة ورقة» الأسرع: الأسئلة كلها بالدرجة الكاملة، ويُسجَّل الخطأ فقط. و«الجدول» يعرض كل الدرجات معًا.'},{sel:'.pp-card',t:'رصد الأخطاء فقط',x:`يُضغط السؤال الذي أخطأت فيه ${T('student')}، أو تُكتب أرقام الأسئلة الخاطئة مثل «3 7»، ثم «حفظ والتالي» فتُعلَّم الورقة «روجعت» وتظهر الورقة التالية.`}]),
   {sel:'.gw',t:'رصد الدرجات',x:'الخانة الفارغة تعني «غير مرصود»، والحرف «غ» يعني الغياب، والصفر درجة فعلية. ويُنتقل بين الخانات بـ Enter والأسهم.'},
   Q?{sel:'button.colbtn[onclick="fillScore()"]',t:'التعبئة الجماعية',x:'الضغط على عنوان العمود يعبّئ درجة واحدة للجميع أو للخانات الفارغة فقط.'}:{sel:'button[onclick="fillAll()"]',t:'التعبئة الجماعية',x:'تُكتب الدرجة الكاملة للجميع، ثم تُعدَّل الأخطاء فقط، وتُعلَّم كل ورقة بعد مراجعتها.'},
   {sel:'[data-tour=review]',t:'الرصد الذكي للأخطاء',x:'«مراجعة البيانات» تكشف الدرجات خارج الحدود والأسماء المكررة والغياب مع الدرجات، وتنقل إلى الخانة لتصحيحها.'},
@@ -1956,7 +2100,7 @@ function inflateRaw(src){let pos=0,bit=0,bc=0,op=0,out=new Uint8Array(Math.max(6
 function modal(title,html){dialog.classList.remove('wide','vdlg');dialog.innerHTML=`<div class="hd"><h2 id="dlgT">${title}</h2><button class="iconbtn" aria-label="إغلاق" onclick="dialog.close()">${ico('x',22)}</button></div>${html}`;if(!dialog.open)dialog.showModal()}
 function toast(s){const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3000)}
 function guide(){modal('دليل الاستخدام',`<ol class="mt2"><li><b>الإعدادات أولًا:</b> بيانات المدرسة والإدارة وأسماء ${T('teacher')} و${T('principal')}، ونوع المدرسة.</li><li><b>تحليل جديد:</b> «سريع» للدرجة الكلية دون أسماء إلزامية، أو «تفصيلي» للأسئلة والمهارات. ويمكن إنشاؤه من تحليل سابق بنسخ الفصول والأسماء والأسئلة دون الدرجات.</li><li><b>الفصول:</b> تُضاف فصلًا فصلًا، أو تُستورد كلها من ملف Excel واحد («استيراد كل الفصول») مع معاينة قبل الاستيراد وإمكانية التراجع.</li><li><b>الرصد:</b> الخانة الفارغة = غير مرصود، و«غ» = غياب، والصفر درجة فعلية. في التفصيلي: تعبئة الدرجة الكاملة ثم تعديل الأخطاء. و«مراجعة البيانات» تكشف الأخطاء قبل التقارير.</li><li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li><li><b>المعالجة (التحليل التفصيلي):</b> بطاقة خطة علاجية لكل مهارة في كل فصل لمن يحتاج علاجًا، بمربعات للإجراءات المنفذة، ثم إدخال درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li><li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&ex()?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.22-0243'
+const MIYAR_VERSION='2026.12.22-0530'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4',poster:'video/miyar-intro-poster.jpg',ok:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
