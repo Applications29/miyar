@@ -179,7 +179,12 @@ td:has(>.skn){display:flex;align-items:center}
 @media screen and (max-width:700px){.pg-row{flex-direction:row!important;align-items:center!important;gap:8px!important}.pg-qh{min-width:72px;padding:6px 8px;font-size:.85rem}.pg-its{flex:1}.pg-sk{max-width:170px}}
 .cls-one .hd{align-items:center;margin-bottom:0}.cls-sum{font-size:.9rem;color:#4A6170;font-weight:600}.cls-more>summary{cursor:pointer;font-size:.86rem;color:#4A6170}
 @media (min-width:700px){.fields label.subjL{grid-column:span 2}}.subj{display:flex;gap:6px;flex-wrap:wrap}.subj select{flex:1 1 180px;min-width:0}.subj input{flex:1 1 160px;min-width:0}
-.btn:not(.primary):not(.ic) svg{display:none}.btn.ic svg{width:15px;height:15px}.sheet.pz>*{zoom:var(--pz)}
+.btn:not(.primary):not(.ic) svg{display:none}.btn.ic svg{width:15px;height:15px}.sheet>.sx{display:flex;flex-direction:column;flex:1;transform-origin:top right}@media screen{.sheet.pz>.sx{transform:scale(var(--pz));width:calc(100% / var(--pz));margin-bottom:var(--pzm)}}@media print{.sheet.pz>.sx{zoom:var(--pz)}}.sfit{position:relative;overflow:hidden;margin:0 auto 18px}.sfit>.sheet{position:absolute;top:0;right:0;margin:0;transform-origin:top right}
+.grid .gc{width:46px;height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:800;font-size:1rem;color:#13303A;cursor:pointer;padding:0}.grid .gc:hover{border-color:#9FB3BF}.grid .gc.pend{color:#A9B6C2;background:#FAFCFD;border-style:dashed}.grid .gc.low{background:#FDE8EC;border-color:#E59AAA;color:#B4233F}.grid .gc.emp{background:#FFFBEA;border:1px dashed #E2C06A}.grid .gc:focus-visible{outline:3px solid #0B94A066;outline-offset:1px}
+.grid td.rfc,.grid th.rfc{white-space:nowrap;min-width:84px;position:sticky;right:220px;z-index:1;background:#fff}.grid thead th.rfc{z-index:3;background:var(--snow)}.rfs{display:block;font-weight:800;font-size:.84rem}.rfs.ok{color:#0B7A55}.rfs.left{color:#B45309}.rfs.over{color:#B4233F}.rfe{font-size:.75rem}
+@media (pointer:coarse){.grid .gc{width:48px;height:46px}}@media (max-width:700px){.grid .nmc{min-width:118px!important;width:118px!important;max-width:118px!important}.grid td.rfc,.grid th.rfc{right:118px;min-width:70px}.grid .stc,.dgrid thead th:last-child{display:none}.nmrow .ix{display:none}.grid td.rfc,.grid th.rfc{display:none}.rfm{display:block!important;flex-basis:100%}.rfm .rfs{display:inline;font-size:.78rem;margin-inline-end:6px}}.rfm{display:none}
+.pall th{padding:.5mm .3mm}.pall th.it{background:#E6F2F3;color:#112F4A;font-weight:800}.pall td{padding:.3mm .2mm}.px{display:inline-grid;place-items:center;min-width:4.4mm;height:4.4mm;border-radius:.8mm;background:var(--k);color:#fff;font-weight:800;font-size:7pt;line-height:1}.psk{display:inline-grid;place-items:center;min-width:4.2mm;height:4.2mm;border-radius:.8mm;background:var(--k);color:#fff;font-size:7pt;font-weight:800;margin:0 .3mm;line-height:1}
+.plg{display:flex;flex-wrap:wrap;gap:1.4mm 4mm;margin-top:2mm;font-size:7.6pt}.plg>span{display:inline-flex;align-items:center;gap:1mm}.pacts{margin-top:2mm;border:.25mm solid var(--line);border-radius:1.2mm;padding:1.4mm 2mm;font-size:8pt;line-height:1.7}.pacts span{display:inline-block;margin:0 1.6mm}.pacts small{color:#5B6B75}.sktb tr.skall td{background:#F1F7F8;font-weight:700}
 .tm-chips{display:flex;flex-wrap:wrap;gap:6px}.tm-chips span{background:#F1F5F8;border-radius:999px;padding:3px 11px;font-size:.84rem;color:#3B5266;white-space:nowrap}.tm-opts .rc .tag{font-size:.72rem;margin-inline-start:6px}.tm-set{background:#EEF8F6;border-radius:10px;padding:9px 12px;font-size:.9rem;color:#0B5F59}.tm-set svg{vertical-align:-3px}.tm-other{display:inline-block;margin-inline-start:6px}.tm-other>summary{cursor:pointer;color:#0B6F7A;font-size:.84rem;display:inline}.tm-other select{margin-top:6px}main .card h2>svg{display:none}
 .ruC.need{border-color:#C2410C;background:#FFF4EC;box-shadow:0 0 0 2px #FDD9C2}
 .sktb th{white-space:normal;min-width:78px;line-height:1.35}.sktb th.r,.sktb td.r{min-width:170px;text-align:right}.sktb th.skc{min-width:64px;width:64px}.sktb td{text-align:center}.sktb td.r .skn{margin-inline-end:6px}
@@ -438,7 +443,7 @@ body{overflow-x:hidden}
 .res0{color:#05594F;font-weight:800}.res1{color:#74500F;font-weight:800}.res2{color:#8A2F43;font-weight:800}
 .acts{display:grid;gap:8px}.actrow{display:flex;gap:8px;align-items:center}.actrow input{flex:1}
 @page{size:A4;margin:10mm 10mm 12mm;@bottom-center{content:"مِعيار  ·  صفحة " counter(page) " من " counter(pages);font-family:Tajawal,Arial,sans-serif;font-size:7.5pt;color:#64748B}}
-@media screen{.pview .sheet{zoom:var(--fit,1)}.pview.livewrap .sheet{zoom:var(--fitL,1)}}
+
 @media screen and (pointer:coarse){input,select,textarea{font-size:16px!important}.grid input{width:50px;height:44px}.grid .colbtn{min-height:40px}.pg-it{min-width:46px}.ck{width:8.5mm;height:8.5mm;font-size:12pt}.pin{height:8mm;width:17mm;font-size:11pt}.grid input{min-height:36px}.chips button{min-height:36px}.iconbtn{width:42px;height:42px}}
 @media screen and (max-width:1100px){.brand span{display:none}.saved span{display:none}nav.main a{padding:0 10px}.helpl span{display:none}}
 @media screen and (min-width:1101px) and (max-width:1300px){.brand span{display:none}}
@@ -473,11 +478,12 @@ nav.main a{min-height:48px;padding:0 12px;border-radius:10px;border-bottom:0;gap
 }
 @media print{
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sfit{width:auto!important;height:auto!important;overflow:visible!important;margin:0!important;position:static!important}.sfit>.sheet{position:static!important;transform:none!important}
 body{background:#fff}
 .top,.abar,.noPrint,footer.foot,dialog,#toast,.ph{display:none!important}
 body{padding:0!important}
 main.wrap{width:auto;padding:0;margin:0}
-.pview{padding:0;overflow:visible}
+.pview{padding:0;margin:0!important;overflow:visible}
 .sheet{width:auto;min-height:240mm;margin:0;padding:0;box-shadow:none;break-after:page}
 .sheet:last-child{break-after:auto}
 .notes .ed:empty::before{content:""}
@@ -512,13 +518,22 @@ const toLatin=s=>String(s??'').replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[۰
 const numv=v=>{const t=toLatin(v).trim().replace(/[٫,،]/g,'.');return t===''?NaN:+t}
 /* تكييف حجم معاينة التقارير مع عرض الشاشة (جوال، آيباد، حاسب) دون التأثير على الطباعة */
 const SHEET_PX=210*96/25.4
-function fitSheets(){document.querySelectorAll('.pview').forEach(v=>{const cs=getComputedStyle(v),w=v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,f=Math.min(1,Math.max(.3,w/SHEET_PX));v.style.setProperty('--fit',f.toFixed(3));v.style.setProperty('--fitL',(f>=.72?f:1).toFixed(3))});fitText();fitPages()}
-/* في التقارير: الاسم والمادة وسطور الترويسة في سطر واحد كامل؛ يصغر الخط في الخانة نفسها بدل القطع */
-/* كل تقرير في صفحة A4 واحدة تنتهي بالتوقيعين: إذا زاد المحتوى يصغر التقرير كله بنسبة واحدة */
-function fitPages(){document.querySelectorAll('.sheet').forEach(sh=>{if(!sh.offsetParent)return;sh.classList.remove('pz');sh.style.removeProperty('--pz');const W=sh.clientWidth;if(!W)return
- const mm=W/210,A=272*mm,mh=sh.style.minHeight,meas=()=>{sh.style.minHeight='0';const h=sh.scrollHeight-23*mm;sh.style.minHeight=mh;return h}
- let H=meas();if(H<=A)return;let z=1;for(let g=0;g<4&&H>A;g++){z=Math.max(.5,z*A/H*.99);sh.style.setProperty('--pz',z.toFixed(3));sh.classList.add('pz');H=meas();if(z<=.5)break}})}
+/* المعاينة على الشاشات الصغيرة والصفحة الواحدة عند الطباعة: تصغير بالتحويل (transform) بدل zoom لأن Safari يعامل zoom بطريقة مختلفة */
+function fitSheets(){fitText();fitPages();fitPreview()}
 function fitText(){document.querySelectorAll('.sheet .rh .gov>div,.sheet .rt1,.sheet .info span,.sheet td.nm').forEach(el=>{if(!el.offsetParent)return;el.style.fontSize='';let fs=parseFloat(getComputedStyle(el).fontSize);const min=fs*.6;let g=0;while(el.scrollWidth>el.clientWidth+1&&fs>min&&g++<40){fs-=.4;el.style.fontSize=fs.toFixed(2)+'px'}})}
+function fitPages(){document.querySelectorAll('.sheet').forEach(sh=>{if(!sh.offsetParent)return
+ let sx=sh.querySelector(':scope>.sx');if(!sx){sx=document.createElement('div');sx.className='sx';while(sh.firstChild)sx.appendChild(sh.firstChild);sh.appendChild(sx)}
+ sh.classList.remove('pz');sh.style.removeProperty('--pz');sh.style.removeProperty('--pzm');sx.style.flex='none'
+ const mm=sh.offsetWidth/210,A=266*mm;let H=sx.offsetHeight
+ if(H>A){let z=1;for(let g=0;g<4&&H>A;g++){z=Math.max(.5,z*A/H*.995);sh.style.setProperty('--pz',z.toFixed(4));sh.classList.add('pz');H=sx.offsetHeight*z;if(z<=.5)break}
+  sh.style.setProperty('--pzm',`${-(sx.offsetHeight*(1-z)).toFixed(1)}px`)}
+ sx.style.flex=sh.classList.contains('pz')?'none':''})}
+function fitPreview(){document.querySelectorAll('.pview').forEach(v=>{const cs=getComputedStyle(v),w=v.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)-2,live=v.classList.contains('livewrap')
+ v.querySelectorAll(':scope .sheet').forEach(sh=>{let wr=sh.parentElement.classList.contains('sfit')?sh.parentElement:null
+  const W=sh.offsetWidth,H=sh.offsetHeight;let f=Math.min(1,Math.max(.25,w/W));if(live&&f<.72)f=1
+  if(f>=.999){if(wr){Object.assign(wr.style,{width:'',height:''});sh.style.transform=''}return}
+  if(!wr){wr=document.createElement('div');wr.className='sfit';sh.parentElement.insertBefore(wr,sh);wr.appendChild(sh)}
+  Object.assign(wr.style,{width:W*f+'px',height:H*f+'px'});sh.style.transform=`scale(${f})`})})}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitSheets,120)})
 function parseMark(s){s=toLatin(s).trim().replace(/[٫,،]/g,'.');if(s==='')return '';if(/غ/.test(s))return 'abs';if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
 const normName=x=>toLatin(String(x||'')).trim().replace(/[\u064b-\u065f\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ')
@@ -824,7 +839,7 @@ function pHome(){
 const WORK=['setup','entry','results','plan','reports'],RSK='miyar-resume'
 let RPOS=(()=>{try{return JSON.parse(localStorage.getItem(RSK)||'null')}catch{return null}})(),resT=null
 function markRes(o){const e=S&&ex();if(!e)return;RPOS=Object.assign({},RPOS&&RPOS.exam===e.id?RPOS:{},{exam:e.id,at:Date.now()},o);clearTimeout(resT);resT=setTimeout(()=>{try{localStorage.setItem(RSK,JSON.stringify(RPOS))}catch{}},300)}
-document.addEventListener('focusin',ev=>{const t=ev.target;if(page()!=='entry'||!t.matches||!t.matches('.grid input[data-k]'))return;const tr=t.closest('tr');markRes({page:'entry',cls:UI.ecls,cell:t.dataset.k,row:tr&&tr.parentNode?[...tr.parentNode.children].indexOf(tr)+1:0})})
+document.addEventListener('focusin',ev=>{const t=ev.target;if(page()!=='entry'||!t.matches||!t.matches('.grid input[data-k],.grid .gc[data-k]'))return;const tr=t.closest('tr');markRes({page:'entry',cls:UI.ecls,cell:t.dataset.k,row:tr&&tr.parentNode?[...tr.parentNode.children].indexOf(tr)+1:0})})
 window.addEventListener('scroll',()=>{const p=page();if(S&&RPOS&&RPOS.exam===S.current&&RPOS.page===p&&WORK.includes(p))markRes({y:Math.round(scrollY)})},{passive:true})
 const resumeExam=()=>(RPOS&&S.exams.find(x=>x.id===RPOS.exam))||lastExam()
 const agoN=(n,[a,b,c,d])=>n===1?a:n===2?b:n<=10?n+' '+c:n+' '+d
@@ -1102,11 +1117,11 @@ const isPhone=()=>matchMedia('(max-width:700px)').matches
 const revN=e=>{try{const L=reviewData(e);return L.err.length+L.warn.filter(x=>!x.go||x.go.p!=='settings').length}catch{return 0}}
 function entryMore(cid){const e=ex();modal('خيارات أخرى',`<div class="more-list"><button class="btn" onclick="dialog.close();importDialog('${cid}')">استيراد الدرجات من Excel<small>درجات هذا الفصل من ملف</small></button><button class="btn" onclick="dialog.close();reviewDialog()">مراجعة البيانات<small>فحص الرصد قبل الطباعة</small></button></div>`)}
 function pEntry(){
- const e=ex();fixCls(e);const Q=e.mode==='quick';if(!Q)autoFull(e);if(!Q&&isPhone())UI.emode='paper'
+ const e=ex();fixCls(e);const Q=e.mode==='quick';if(!Q)autoFull(e)
  if(!e.classes.length||(Q?!(totalOf(e)>0):!e.items.length)){main.innerHTML=`<div class="card empty">${ico('settings',40)}<h2>أكمل الإعداد أولًا</h2><p class="muted">${!e.classes.length?'أضف فصلًا واحدًا على الأقل.':Q?'حدد الدرجة الكلية للاختبار.':'سجّل أسئلة الاختبار ودرجاتها.'}</p><button class="btn primary" onclick="go('setup')">فتح الإعداد</button></div>`;return}
  const c=clsOf(e,UI.ecls)
  main.innerHTML=`<div class="ph"><div><h1>رصد الدرجات</h1><p>${Q?`الدرجة من ${nf(totalOf(e))} · الخانة الفارغة: ${T('notRec1')} · «غ»: غياب`:UI.emode==='paper'?'تبدأ كل ورقة بالدرجة الكاملة، ويُسجَّل الخطأ فقط.':'تُعبَّأ الدرجة الكاملة، ثم تُعدَّل الأخطاء فقط.'}</p></div><div class="row wrapr">${revN(e)?`<button class="btn warnb" data-tour="review" onclick="reviewDialog()">مراجعة البيانات (${revN(e)})</button>`:''}<button class="btn" data-tour="import" onclick="entryMore('${c.id}')">خيارات أخرى ⋯</button><button class="btn primary" onclick="go('results')">النتائج ${ico('next',17)}</button></div></div>
- ${Q||isPhone()?'':`<div class="row wrapr between mb2" data-tour="emode" style="gap:10px">${chips([['paper','ورقة'],['grid','جدول']],UI.emode,'setEMode')}</div>`}
+ ${Q?'':`<div class="row wrapr between mb2" data-tour="emode" style="gap:10px">${chips([['paper','ورقة'],['grid','جدول']],UI.emode,'setEMode')}</div>`}
  ${Q?'':targetNote(e)+entryFlowNote(e)}<section class="card">${chips(e.classes.map(k=>[k.id,classLabel(e,k)]),UI.ecls,'setECls')}
  ${Q?quickGrid(e,c):UI.emode==='paper'?paperView(e,c):detailedGrid(e,c)}</section>`
  if(!Q&&UI.emode==='paper')bindPaper();else{updProgress();bindGrid()}
@@ -1115,8 +1130,8 @@ function setECls(id){paperLeave();UI.ecls=id;UI.pi=-1;UI.pfind='';rerender()}
 /* ============ رصد الأخطاء فقط: ورقة ورقة ============ */
 /* الأسئلة كلها تُعد بالدرجة الكاملة، وتُسجَّل الأخطاء فقط. عند أول تعديل في ورقة تُكمَّل خاناتها الفارغة بالدرجة الكاملة،
    وعند «حفظ والتالي» تُعلَّم «روجعت». الورقة التي لم تُلمس لا يُسجَّل لها شيء */
-const EMK='miyar-emode'
-UI.emode=(()=>{try{return localStorage.getItem(EMK)||'paper'}catch{return 'paper'}})();UI.pi=-1;UI.ptouch='';UI.pkb=false;UI.ppick=''
+const EMK='miyar-emode2'
+UI.emode=(()=>{try{return localStorage.getItem(EMK)||'grid'}catch{return 'grid'}})();UI.pi=-1;UI.ptouch='';UI.pkb=false;UI.ppick=''
 function setEMode(m){paperLeave();UI.emode=m;try{localStorage.setItem(EMK,m)}catch{}rerender()}
 const pName=(st,k)=>st.name||T('one')+' '+(k+1)
 const pNext=(c,from)=>{for(let k=from+1;k<c.students.length;k++){const s=c.students[k];if(!s.done&&!s.absent)return k}for(let k=0;k<=from&&k<c.students.length;k++){const s=c.students[k];if(!s.done&&!s.absent)return k}return -1}
@@ -1155,12 +1170,16 @@ function paperTouch(){const P=paperCur();if(!P||P.st.absent)return null;if(!Obje
 function paperTap(qid){const P=paperCur();if(!P)return;const q=P.e.items.find(x=>x.id===qid),mx=+q.max;UI.pkb=false
  if(mx>2){UI.ppick=UI.ppick===qid?'':qid;return rerender()}
  pushUndo(P);const T0=paperTouch();if(!T0)return;const v=isNum(T0.st.marks[qid])?T0.st.marks[qid]:mx
- /* نقر متكرر: كاملة، ثم (للفقرة ذات الدرجتين) درجة، ثم صفر، ثم كاملة */
- T0.st.marks[qid]=v>=mx?(mx>1?mx-1:0):v>0?0:mx;UI.ppick='';save();rerender()}
-function paperSet(qid,v){const P0=paperCur();if(P0)pushUndo(P0);const P=paperTouch();if(!P)return;P.st.marks[qid]=v;UI.ppick='';save();rerender()}
+ /* نقر متكرر: كاملة، ثم (للفقرة ذات الدرجتين) درجة، ثم صفر، ثم كاملة. ولا يزيد الخصم على ما نقصته في التحليل السريع */
+ const a=capTo(T0.e,T0.st,qid,v>=mx?(mx>1?mx-1:0):v>0?0:mx);if(a===null){(UI.pundo||[]).pop();capMsg(T0.e,T0.st);return}
+ T0.st.marks[qid]=a;UI.ppick='';save();rerender()}
+function paperSet(qid,v){const P0=paperCur();if(P0)pushUndo(P0);const P=paperTouch();if(!P)return;const a=capTo(P.e,P.st,qid,v);if(a===null){(UI.pundo||[]).pop();UI.ppick='';capMsg(P.e,P.st);return rerender()}P.st.marks[qid]=a;UI.ppick='';save();rerender()}
 /* السؤال كله خطأ بنقرة على عنوانه، ونقرة أخرى ترجعه صحيحًا */
 function paperQ(n){const P=paperCur();if(!P||P.st.absent)return;const its=P.e.items.filter(q=>q.q===n);if(!its.length)return;pushUndo(P);const T0=paperTouch();if(!T0)return
- const allZero=its.every(q=>T0.st.marks[q.id]===0);its.forEach(q=>{T0.st.marks[q.id]=allZero?+q.max:0});UI.ppick='';save();rerender()}
+ const allZero=its.every(q=>T0.st.marks[q.id]===0),x=refExp(T0.e,T0.st)
+ if(!allZero&&x!==null){const cut=sum(its.map(q=>(isNum(T0.st.marks[q.id])?T0.st.marks[q.id]:+q.max))),left=Math.round((refCalc(T0.e,T0.st)-x)*1e6)/1e6
+  if(cut>left+1e-9){(UI.pundo||[]).pop();toast(left>1e-9?`المتبقي للخصم ${nf(left)} فقط، والسؤال كله ${nf(cut)}. ${gw('انقري','انقر')} الفقرات الخاطئة وحدها.`:'');if(left<=1e-9)capMsg(T0.e,T0.st);return}}
+ its.forEach(q=>{T0.st.marks[q.id]=allZero?+q.max:0});UI.ppick='';save();rerender()}
 /* التراجع عن آخر تعديل في الأوراق */
 function pushUndo(P){UI.pundo=(UI.pundo||[]).slice(-19);UI.pundo.push({e:P.e.id,c:P.c.id,sid:P.st.id,marks:clone(P.st.marks),done:!!P.st.done,absent:!!P.st.absent,ref:P.st.ref})}
 function paperUndo(){const u=(UI.pundo||[]).pop();if(!u)return;const e=S.exams.find(x=>x.id===u.e),c=e&&clsOf(e,u.c),k=c?c.students.findIndex(s=>s.id===u.sid):-1;if(k<0){rerender();return}
@@ -1206,12 +1225,13 @@ function stHTML(e,st){if(st.absent)return `<span class="pl plg">${T('absent1')}<
 function detailedGrid(e,c){const HP=hasPaper(e),groups=HP?paperGroups(e).map(g=>({q:g.q,qs:[...g.qs].sort((a,b)=>a.p-b.p)})):orderedItems(e),flat=groups.flatMap(g=>g.qs),tot=totalOf(e),anyMark=c.students.some(s=>Object.values(s.marks).some(isNum))
  const h1=groups.map((g,gi)=>`<th class="sg ${gi%2?'gB':'gA'}" colspan="${g.qs.length}">${HP?'السؤال '+g.q:g.s?esc(g.s.name):'أسئلة غير مربوطة بمهارة'}</th>`).join('')
  const h2=groups.map((g,gi)=>g.qs.map(q=>{const k=HP&&skCol(e,q.skill);return `<th class="${gi%2?'gB':'gA'}"${k?` style="box-shadow:inset 0 -3px ${k}"`:''}><button class="colbtn" onclick="fillCol('${q.id}')" title="تعبئة عمود ${esc(q.label)}">${HP?esc(g.qs.length>1?parLab(e,q.p):String(g.q)):esc(q.label)}${+q.max!==1||!HP?`<small>من ${nf(+q.max)}</small>`:''}</button></th>`}).join('')).join('')
- const rows=c.students.map((st,r)=>{const cells=groups.map((g,gi)=>g.qs.map(q=>{const v=st.marks[q.id];return `<td class="${gi%2?'gB':'gA'}"><input data-k="g-${st.id}-${q.id}" data-q="${q.id}" data-r="${r}" data-c="${flat.indexOf(q)}" value="${isNum(v)?nf(v):''}" placeholder=" " inputmode="decimal" autocomplete="off" class="${isNum(v)&&v<+q.max?'low':''}" aria-label="${esc(st.name||T('one')+' '+(r+1))} ${esc(q.label)}" ${st.absent?'disabled':''}></td>`}).join('')).join('')
+ const hasRef=c.students.some(st=>refExp(e,st)!==null)
+ const rows=c.students.map((st,r)=>{const touched=Object.values(st.marks).some(isNum)||st.done,cells=groups.map((g,gi)=>g.qs.map(q=>{const v=st.marks[q.id],mx=+q.max,num=isNum(v),cls=st.absent?'':!touched?'pend':!num?'emp':v<mx?'low':'';return `<td class="${gi%2?'gB':'gA'}"><button type="button" class="gc ${cls}" data-k="g-${st.id}-${q.id}" data-q="${q.id}" data-r="${r}" data-c="${flat.indexOf(q)}" aria-label="${esc(st.name||T('one')+' '+(r+1))} ${esc(q.label)}: ${num?nf(v):nf(mx)} من ${nf(mx)}" ${st.absent?'disabled':''}>${st.absent?'':num?nf(v):touched?'':nf(mx)}</button></td>`}).join('')).join('')
   const I=studentInfo(e,st),R=res(e,st)
-  return `<tr data-s="${st.id}" class="${st.absent?'abs':''}"><td class="nmc"><div class="nmrow"><span class="ix">${r+1}</span><span class="rv ${st.done||st.absent?'ok':''}" title="${st.done?'روجعت الورقة':'لم تُراجع'}"></span><span class="n" title="${esc(st.name)}">${esc(st.name||T('one')+' '+(r+1))}</span><button class="mini" onclick="fillRow('${st.id}')" title="الدرجة الكاملة لهذه الورقة" aria-label="الدرجة الكاملة">${ico('check',14)}</button><button class="mini ${st.absent?'on':''}" onclick="toggleAbs('${st.id}')" title="${T('absent1')}" aria-pressed="${st.absent}">غ</button></div></td>${cells}<td class="tot num">${st.absent?'—':nf(I.total)}</td><td class="gd">${R.state==='rec'?gBadge(R.g):'—'}</td><td class="stc">${stHTML(e,st)}</td></tr>`}).join('')
+  return `<tr data-s="${st.id}" class="${st.absent?'abs':''}"><td class="nmc"><div class="nmrow"><span class="ix">${r+1}</span><span class="rv ${st.done||st.absent?'ok':''}" title="${st.done?'روجعت الورقة':'لم تُراجع'}"></span><span class="n" title="${esc(st.name)}">${esc(st.name||T('one')+' '+(r+1))}</span><button class="mini" onclick="fillRow('${st.id}')" title="الدرجة الكاملة لهذه الورقة" aria-label="الدرجة الكاملة">${ico('check',14)}</button><button class="mini ${st.absent?'on':''}" onclick="toggleAbs('${st.id}')" title="${T('absent1')}" aria-pressed="${st.absent}">غ</button>${hasRef?`<span class="rfm">${refCell(e,st)}</span>`:''}</div></td>${hasRef?`<td class="rfc">${refCell(e,st)}</td>`:''}${cells}<td class="tot num">${st.absent?'—':nf(I.total)}</td><td class="gd">${R.state==='rec'?gBadge(R.g):'—'}</td><td class="stc">${stHTML(e,st)}</td></tr>`}).join('')
  return `${anyMark?'':`<div class="cta"><div><h3>البداية</h3><p class="muted">تعبئة الدرجة الكاملة لكل ${T('students')} فصل ${esc(c.name)}، ثم تصحيح الأخطاء فقط.</p></div><button class="btn primary" onclick="fillAll()">${ico('fill')}تعبئة الدرجة الكاملة</button></div>`}
- <div class="toolbar"><div class="row wrapr">${anyMark?`<button class="btn soft sm" onclick="fillAll()">${ico('fill',16)}تعبئة الدرجة الكاملة</button>`:''}</div><div class="grow" style="max-width:420px" id="prog"></div></div>
- <div class="gw"><table class="grid"><thead><tr><th class="nmc" rowspan="2">${T('student')}</th>${h1}<th rowspan="2">المجموع<br><small>من ${nf(tot)}</small></th><th rowspan="2">التقدير</th><th rowspan="2">المهارات</th></tr><tr>${h2}</tr></thead><tbody>${rows}</tbody></table></div>
+ <div class="toolbar"><div class="row wrapr">${UI.pundo&&UI.pundo.length?`<button class="btn sm" onclick="paperUndo()">تراجع</button>`:''}${anyMark?`<button class="btn soft sm" onclick="fillAll()">${ico('fill',16)}تعبئة الدرجة الكاملة</button>`:''}</div><div class="grow" style="max-width:420px" id="prog"></div></div>
+ <div class="gw"><table class="grid dgrid"><thead><tr><th class="nmc" rowspan="2">${T('student')}</th>${hasRef?'<th rowspan="2" class="rfc">الخصم</th>':''}${h1}<th rowspan="2">المجموع<br><small>من ${nf(tot)}</small></th><th rowspan="2">التقدير</th><th rowspan="2">المهارات</th></tr><tr>${h2}</tr></thead><tbody>${rows}</tbody></table></div>
  `}
 function updProgress(){const e=ex(),c=clsOf(e,UI.ecls),el=$('#prog');if(!el||!c)return;const g=gstats(listOf(e,[c])),n=c.students.length
  if(e.mode==='quick'){el.innerHTML=`<div class="row between"><small>المرصودة <b>${g.n}</b> · ${T('absentP')} <b>${g.abs}</b> · ${T('notRecP')} <b class="${g.none?'err':''}">${g.none}</b></small><small>${n?Math.round((g.n+g.abs)*100/n):0}%</small></div><div class="prog"><span style="--w:${n?(g.n+g.abs)*100/n:0}%"></span></div>`;return}
@@ -1223,6 +1243,12 @@ function updRow(st){const e=ex(),tr=$(`tr[data-s="${st.id}"]`);if(!tr)return;con
  else{const I=studentInfo(e,st);tr.querySelector('.tot').textContent=st.absent?'—':nf(I.total);tr.querySelector('.gd').innerHTML=R.state==='rec'?gBadge(R.g):'—';tr.querySelector('.stc').innerHTML=stHTML(e,st);tr.querySelector('.rv')?.classList.toggle('ok',!!(st.done||st.absent))}
  updProgress()}
 function bindGrid(){const g=$('.grid');if(!g)return
+ g.addEventListener('click',ev=>{const b=ev.target.closest('.gc');if(b&&!b.disabled)gridTap(b)})
+ g.addEventListener('keydown',ev=>{const b=ev.target.closest&&ev.target.closest('.gc');if(!b)return
+  const mv=(dr,dc)=>{const n=$(`.grid .gc[data-r="${+b.dataset.r+dr}"][data-c="${+b.dataset.c+dc}"]`);if(n){ev.preventDefault();n.focus()}}
+  if(ev.key==='ArrowDown')return mv(1,0);if(ev.key==='ArrowUp')return mv(-1,0);if(ev.key==='ArrowLeft')return mv(0,1);if(ev.key==='ArrowRight')return mv(0,-1)
+  if(ev.key==='Enter'){ev.preventDefault();const all=$$('.grid .gc:not(:disabled)'),n=all[all.indexOf(b)+(ev.shiftKey?-1:1)];if(n)n.focus();return}
+  if(/^[0-9٠-٩.]$/.test(ev.key)){ev.preventDefault();gridSet(b,parseMark(ev.key))}})
  g.addEventListener('focusin',ev=>{if(ev.target.tagName==='INPUT'&&!ev.target.classList.contains('nmi'))setTimeout(()=>{try{ev.target.select()}catch{}},0)})
  g.addEventListener('input',ev=>{const t=ev.target;if(t.tagName!=='INPUT'||t.classList.contains('nmi'))return;const {e,st,q}=cellRef(t),v=parseMark(t.value),max=e.mode==='quick'?totalOf(e):+q.max
   if(v==='abs'){st.absent=true;st.done=true;save();rerender();toast(`سُجّل الغياب`);return}
@@ -1238,9 +1264,9 @@ function bindGrid(){const g=$('.grid');if(!g)return
   const vert=(d)=>{let r=+t.dataset.r,n;do{r+=d;n=$(`.grid input[data-r="${r}"][data-c="${t.dataset.c}"]`)}while(n&&n.disabled);if(n){n.focus();n.select()}}
   if(ev.key==='Enter'){ev.preventDefault();if(e.mode==='quick')return vert(ev.shiftKey?-1:1);const all=$$('.grid input:not(:disabled):not(.nmi)'),i=all.indexOf(t),n=all[i+(ev.shiftKey?-1:1)];if(n){n.focus();n.select()}}
   else if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();vert(ev.key==='ArrowDown'?1:-1)}})
- g.addEventListener('paste',ev=>{const t=ev.target;if(t.tagName!=='INPUT')return;const txt=(ev.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(txt.trim()))return
+ g.addEventListener('paste',ev=>{const t=ev.target.closest?ev.target.closest('input,.gc'):null;if(!t)return;const txt=(ev.clipboardData||window.clipboardData).getData('text');if(!/[\t\n]/.test(txt.trim()))return
   ev.preventDefault();const e=ex(),rows=txt.replace(/\r/g,'').replace(/\n+$/,'').split('\n').map(l=>l.split('\t'));const r0=+t.dataset.r,c0=+t.dataset.c;let n=0,bad=0,ab=0
-  rows.forEach((cells,dr)=>cells.forEach((val,dc)=>{const inp=$(`.grid input[data-r="${r0+dr}"][data-c="${c0+dc}"]`);if(!inp)return;const {st,q}=cellRef(inp)
+  rows.forEach((cells,dr)=>cells.forEach((val,dc)=>{const inp=$(`.grid [data-r="${r0+dr}"][data-c="${c0+dc}"]`);if(!inp||inp.classList.contains('rv'))return;const {st,q}=cellRef(inp)
    if(inp.classList.contains('nmi')){const nm=val.trim();if(nm){st.name=nm;n++}return}
    if(inp.disabled)return;const v=parseMark(val),max=e.mode==='quick'?totalOf(e):+q.max
    if(v==='')return;if(v==='abs'){st.absent=true;st.done=true;ab++;return}if(isNaN(v)||v<0||v>max){bad++;return}
@@ -1270,6 +1296,13 @@ function fillRow(sid){const e=ex(),c=clsOf(e,UI.ecls),st=c.students.find(s=>s.id
  const lower=e.items.filter(q=>isNum(st.marks[q.id])&&st.marks[q.id]<q.max).length
  if(lower&&!confirm(`في هذه الورقة ${lower} درجة أقل من الكاملة. استبدالها بالدرجة الكاملة؟`)){st.done=true;save();updRow(st);return}
  e.items.forEach(q=>st.marks[q.id]=+q.max);st.done=true;save();rerender()}
+/* الرصد بالنقر في الجدول: كل الخانات تبدأ صحيحة، والنقرة تُنقص الدرجة درجةً، وبعد الصفر ترجع كاملة */
+function gridTap(b){const {e,c,st,q}=cellRef(b);if(!st||!q)return;if(st.absent){toast('مسجّل غياب. يُلغى الغياب أولًا.');return}
+ const mx=+q.max,v=isNum(st.marks[q.id])?st.marks[q.id]:mx,nv=v>0?Math.max(0,Math.round((v-1)*1e6)/1e6):mx;gridSet(b,nv)}
+function gridSet(b,nv){const {e,c,st,q}=cellRef(b);if(!st||!q||st.absent||!isNum(nv)||nv<0||nv>+q.max)return
+ const before=clone(st.marks),done0=!!st.done;paperFill(e,st);const cur=st.marks[q.id],a=capTo(e,st,q.id,nv)
+ if(a===null){st.marks=before;st.done=done0;capMsg(e,st);return}
+ pushUndo({e,c,st:Object.assign({},st,{marks:before,done:done0})});st.marks[q.id]=a;markRes({page:'entry',cls:UI.ecls,cell:b.dataset.k,row:+b.dataset.r+1});capDone(e,st);if(a!==nv)toast(`خُصم ${nf(Math.round((cur-a)*1e6)/1e6)} فقط، وهو ما بقي من الخصم`);save();rerender()}
 function toggleAbs(sid){const e=ex(),c=clsOf(e,UI.ecls),st=c.students.find(s=>s.id===sid);st.absent=!st.absent;st.done=st.absent;save();rerender()}
 
 /* ============ النتائج ============ */
@@ -1979,6 +2012,19 @@ const refExp=(e,st)=>{if(!isNum(st.ref)||!(e.refTotal>0)||!e.items.length)return
 const refCalc=(e,st)=>sum(e.items.map(q=>{const v=st.marks[q.id];return isNum(v)?Math.min(v,+q.max):+q.max}))
 const refOK=(e,st,total)=>{const x=refExp(e,st);return x!==null&&!st.absent&&Math.abs((total??refCalc(e,st))-x)<1e-6}
 const refMismatch=(e,st)=>{const x=refExp(e,st);return x!==null&&!st.absent&&Math.abs(refCalc(e,st)-x)>1e-6}
+/* حد الخصم: لا يزيد المخصوم على ما نقصته الطالبة في التحليل السريع، وإرجاع الدرجة متاح دائمًا */
+function capTo(e,st,qid,nv){const x=refExp(e,st),q=e.items.find(i=>i.id===qid);if(!q)return nv;const cur=isNum(st.marks[qid])?st.marks[qid]:+q.max;if(x===null||nv>=cur)return nv
+ const left=Math.round((refCalc(e,st)-x)*1e6)/1e6;if(left<=1e-9)return null;return Math.max(nv,Math.round((cur-left)*1e6)/1e6)}
+function capMsg(e,st){const x=refExp(e,st),T2=itemsSum(e);toast(`اكتمل خصم ${gw('درجات هذه الطالبة','درجات هذا الطالب')} (${nf(Math.round((T2-x)*1e6)/1e6)}). لتغيير فقرة ${gw('ألغي','ألغِ')} علامة خطأ أولًا.`)}
+function capDone(e,st){const x=refExp(e,st);st.done=x===null?true:Math.abs(refCalc(e,st)-x)<1e-6}
+function refCell(e,st){const x=refExp(e,st);if(x===null||st.absent)return '<span class="muted">—</span>';const T2=itemsSum(e),need=Math.round((T2-x)*1e6)/1e6,left=Math.round((refCalc(e,st)-x)*1e6)/1e6,touched=Object.values(st.marks).some(isNum)
+ return `<span class="rfs ${Math.abs(left)<1e-6&&touched?'ok':left<0?'over':'left'}">${Math.abs(left)<1e-6&&touched?'✓'+(need>0?' '+nf(need):''):left<0?'زاد '+nf(-left):'باقي '+nf(touched?left:need)}</span><button type="button" class="link rfe" onclick="refEdit('${st.id}')" title="${gw('درجتها','درجته')} في التحليل السريع ${nf(st.ref)} من ${nf(e.refTotal)}">تعديل</button>`}
+/* تعديل الدرجة الكلية (من التحليل السريع) لطالبة، فتُصحَّح في التحليلين */
+function refEdit(sid){const e=ex(),c=clsOf(e,UI.ecls),st=c&&c.students.find(s=>s.id===sid);if(!st)return
+ modal('تعديل الدرجة الكلية',`<p>${esc(st.name||T('one'))}: ${gw('درجتها','درجته')} في التحليل السريع، وتُصحَّح هناك أيضًا.</p><form id="reF"><div class="fields"><label>الدرجة من ${nf(e.refTotal)}<input name="v" inputmode="decimal" value="${nf(st.ref)}" required></label></div><p class="err" id="reErr" role="alert"></p><div class="row mt"><button class="btn primary">حفظ</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div></form>`)
+ $('#reF').onsubmit=ev=>{ev.preventDefault();const v=parseMark(ev.target.v.value);if(!isNum(v)||v<0||v>e.refTotal){$('#reErr').textContent=`الدرجة بين 0 و${nf(e.refTotal)}.`;return}
+  st.ref=v;const Q=quickOf(e);if(Q){Q.classes.forEach(k=>k.students.forEach(s=>{if(s.id===st.qsid){s.score=v;Q.updatedAt=Date.now()}}))}
+  if(Object.values(st.marks).some(isNum))capDone(e,st);save();dialog.close();rerender();toast('صُحّحت الدرجة في التحليلين')}}
 function refBox(e,st,total){const x=refExp(e,st);if(x===null||st.absent)return ''
  const T2=itemsSum(e),need=Math.round((T2-x)*1e6)/1e6,cut=Math.round((T2-total)*1e6)/1e6,left=Math.round((need-cut)*1e6)/1e6,ok=Math.abs(left)<1e-6
  return `<div class="pp-ref ${ok?'ok':left<0?'over':''}" role="status"><span>${gw('درجتها','درجته')} في التحليل السريع <b>${nf(st.ref)}</b> من ${nf(e.refTotal)}${Math.abs(T2-e.refTotal)>1e-9?` <small>(تعادل ${nf(x)} من ${nf(T2)})</small>`:''}</span>
@@ -2805,8 +2851,11 @@ function skActTable(e){const A=analyze(e,'all'),acts=S.settings.actions,need=A.s
  const multi=e.classes.length>1
  return `<section class="card mt2 skacts" data-tour="skacts"><div class="hd"><div><h2>إجراءات المعالجة لكل مهارة</h2><p>${gw('حدّدي','حدّد')} الإجراءات لكل مهارة مرة واحدة، فتظهر أمام كل ${S.settings.gender==='m'?'طلاب':'طالبات'} العلاج${multi?' في كل الفصول':''} في بطاقات الخطة. ولاستثناء ${T('one')} ${gw('انقري','انقر')} مربعها في البطاقة.</p></div></div>
  <div class="tw mt2"><table class="tbl sktb"><thead><tr><th class="r">المهارة</th><th class="skc">عدد ${T('students')}</th>${acts.map(a=>`<th>${esc(a.name)}</th>`).join('')}</tr></thead><tbody>
+ ${need.length>1?`<tr class="skall"><td class="r"><b>جميع المهارات</b></td><td></td>${acts.map(a=>{const on=need.every(s=>((e.skActs||{})[s.sk.id]||{})[a.id]);return `<td><button type="button" class="ck ${on?'on':''}" onclick="skActAll('${a.id}')" aria-pressed="${on}" aria-label="${esc(a.name)}: جميع المهارات">${on?'✓':''}</button></td>`}).join('')}</tr>`:''}
  ${need.map(s=>{const m=(e.skActs||{})[s.sk.id]||{},k=e.skills.indexOf(s.sk);return `<tr><td class="r"><span class="skn" style="--c:${SKC[k%SKC.length]}">${k+1}</span>${esc(s.sk.name)}</td><td>${nf(s.lv[2].length)}</td>${acts.map(a=>`<td><button type="button" class="ck ${m[a.id]?'on':''}" onclick="skAct('${s.sk.id}','${a.id}')" aria-pressed="${!!m[a.id]}" aria-label="${esc(a.name)}: ${esc(s.sk.name)}">${m[a.id]?'✓':''}</button></td>`).join('')}</tr>`}).join('')}
  </tbody></table></div></section>`}
+function skActAll(aid){const e=ex();if(!e)return;const A=analyze(e,'all'),need=A.skills.filter(s=>s.lv[2].length);e.skActs=e.skActs||{};const all=need.every(s=>(e.skActs[s.sk.id]||{})[aid])
+ need.forEach(s=>{const m=e.skActs[s.sk.id]=e.skActs[s.sk.id]||{};if(all)delete m[aid];else m[aid]=true});save();rerender()}
 function skAct(sid,aid){const e=ex(),sk=e&&e.skills.find(x=>x.id===sid);if(!sk)return;e.skActs=e.skActs||{};const m=e.skActs[sid]=e.skActs[sid]||{};if(m[aid])delete m[aid];else m[aid]=true;save();rerender()}
 function pPlan(){
  const e=ex()
@@ -2814,9 +2863,9 @@ function pPlan(){
  if(!clsOf(e,UI.pcls))UI.pcls=e.classes[0].id
  if(!['plan','after','grid','student'].includes(UI.pview))UI.pview='plan'
  const c=clsOf(e,UI.pcls),A=analyze(e,c.id),need=A.skills.filter(s=>s.lv[2].length).sort((a,b)=>a.pct-b.pct),stu=missingRows(A),V=UI.pview
- if(UI.psk!=='all'&&!need.some(s=>s.sk.id===UI.psk))UI.psk=need[0]?.sk.id||''
+ if(!UI.psk)UI.psk='all';if(UI.psk!=='all'&&!need.some(s=>s.sk.id===UI.psk))UI.psk='all'
  if(UI.pst!=='all'&&!stu.some(r=>r.st.id===UI.pst))UI.pst=stu[0]?.st.id||''
- const sel=V==='plan'||V==='after'?`<label class="row">المهارة<select onchange="UI.psk=this.value;rerender()">${need.map(s=>`<option value="${s.sk.id}" ${UI.psk===s.sk.id?'selected':''}>${esc(s.sk.name)} (${s.lv[2].length})</option>`).join('')}<option value="all" ${UI.psk==='all'?'selected':''}>كل المهارات (${need.length} بطاقات للطباعة)</option></select></label>`
+ const sel=V==='plan'||V==='after'?`<label class="row">المهارة<select onchange="UI.psk=this.value;rerender()">${need.map(s=>`<option value="${s.sk.id}" ${UI.psk===s.sk.id?'selected':''}>${esc(s.sk.name)} (${s.lv[2].length})</option>`).join('')}<option value="all" ${UI.psk==='all'?'selected':''}>${V==='plan'?'كل المهارات في بطاقة واحدة':`كل المهارات (${need.length} بطاقات للطباعة)`}</option></select></label>`
   :V==='student'?`<label class="row">${T('nameOf')}<select onchange="setPSt(this.value)">${stu.map(r=>`<option value="${r.st.id}" ${UI.pst===r.st.id?'selected':''}>${esc(stName(r))} (${r.miss.length})</option>`).join('')}<option value="all" ${UI.pst==='all'?'selected':''}>${S.settings.gender==='m'?'كل الطلاب':'كل الطالبات'} (${stu.length===1?'تقرير واحد':stu.length===2?'تقريران':stu.length<=10?stu.length+' تقارير':stu.length+' تقريرًا'}، كل تقرير في صفحة)</option></select></label>`:''
  const head=`<div class="noPrint"><div class="ph"><div><h1>المعالجة</h1><p>${S.settings.gender==='m'?'لطلاب':'لطالبات'} العلاج فقط: بطاقة الخطة لكل مهارة، ورصد إعادة القياس، وتقرير مستقل لكل ${T('one')}.</p></div><div class="row wrapr"><button class="btn" onclick="go('settings')">${ico('edit',17)}تعديل الإجراءات</button><button class="btn primary" onclick="printPlan()" ${need.length&&V!=='grid'?'':'disabled'}>${ico('print')}طباعة أو حفظ PDF</button></div></div>
  <div class="card">${chips(e.classes.map(k=>[k.id,classLabel(e,k)]),UI.pcls,'setPCls')}
@@ -2826,6 +2875,7 @@ function pPlan(){
  let html
  if(V==='grid')html=remeasureGrid(e,c,A,need)
  else if(V==='student')html=(UI.pst==='all'?stu:stu.filter(r=>r.st.id===UI.pst)).map(r=>studentReport(e,c,r,need)).join('')
+ else if(V==='plan'&&UI.psk==='all')html=planAllCard(e,c,A,need)
  else{const list=UI.psk==='all'?need:need.filter(s=>s.sk.id===UI.psk);html=list.map(s=>V==='after'?afterCard(e,c,s):planCard(e,c,s)).join('')}
  main.innerHTML=head+`<div class="pview livewrap mt">${html}</div>`
  bindPlan()
@@ -2857,6 +2907,21 @@ function setPSt(v){UI.pst=v;rerender()}
 
 function setPView(v){UI.pview=v;rerender()}
 const planInfo=(e,c,s,n,extra)=>rInfo([['المادة',e.subject],['الصف',shortGrade(e.grade)],['الفصل',c.name],['اسم '+T('teacher'),S.settings.teacher],['المهارة',s.sk.name],[T('targetsN'),cnt(n)],...yrCells(e),...(extra?[extra]:[])])
+/* بطاقة الخطة العلاجية الشاملة: كل طالبات العلاج في الفصل وكل المهارات في ورقة واحدة */
+function planAllCard(e,c,A,need){const acts=S.settings.actions,rows=missingRows(A).filter(r=>r.c===c),HP=hasPaper(e)
+ const groups=HP?paperGroups(e).map(g=>({t:'السؤال '+g.q,qs:[...g.qs].sort((a,b)=>a.p-b.p)})):orderedItems(e).map(g=>({t:g.s?g.s.name:'أسئلة غير مربوطة',qs:g.qs}))
+ const h1=groups.map(g=>`<th colspan="${g.qs.length}">${esc(g.t)}</th>`).join('')
+ const h2=groups.map(g=>g.qs.map(q=>{const k=skCol(e,q.skill);return `<th class="it"${k?` style="box-shadow:inset 0 -.8mm ${k}"`:''}>${HP?esc(g.qs.length>1?parLab(e,q.p):String(q.q)):esc(q.label)}</th>`}).join('')).join('')
+ const body=rows.map((r,i)=>{const cells=groups.map(g=>g.qs.map(q=>{const v=r.st.marks[q.id],mx=+q.max,k=skCol(e,q.skill)||'#B4233F';return `<td>${isNum(v)&&v<mx?`<span class="px" style="--k:${k}">${v>0?nf(v):'✗'}</span>`:''}</td>`}).join('')).join('')
+  const sk=need.filter(s=>{const p=r.info.per[s.i];return p.complete&&p.level===2}).map(s=>`<span class="psk" style="--k:${skCol(e,s.sk.id)}">${skNo(e,s.sk.id)}</span>`).join('')
+  return `<tr><td>${i+1}</td><td class="nm">${esc(stName(r))}</td>${cells}<td>${sk}</td></tr>`}).join('')
+ const legend=need.map(s=>`<span><span class="psk" style="--k:${skCol(e,s.sk.id)}">${skNo(e,s.sk.id)}</span>${esc(s.sk.name)}</span>`).join('')
+ const acth=acts.map(a=>{const on=need.filter(s=>((e.skActs||{})[s.sk.id]||{})[a.id]);return on.length?`<span>☑ ${esc(a.name)}${on.length<need.length?` <small>(${on.map(s=>skNo(e,s.sk.id)).join('، ')})</small>`:''}</span>`:''}).join('')
+ return `<section class="sheet live">${rHeader(rTitle('بطاقة الخطة العلاجية',e,' · '),e.demo)}${rInfo([['المادة',e.subject],['الصف',shortGrade(e.grade)],['الفصل',c.name],['اسم '+T('teacher'),S.settings.teacher],[T('targetsN'),cnt(rows.length)],['المهارات المستهدفة',need.length],...yrCells(e)])}
+ <table class="rtb rb pall"><thead><tr><th rowspan="2" style="width:6mm">م</th><th rowspan="2" style="width:40mm">${T('nameOf')}</th>${h1}<th rowspan="2" style="width:16mm">المهارات</th></tr><tr>${h2}</tr></thead><tbody>${body}</tbody></table>
+ <div class="plg">${legend}</div>
+ <div class="pacts"><b>الإجراءات العلاجية:</b> ${acth||'<span class="muted">تُحدَّد في جدول «إجراءات المعالجة لكل مهارة».</span>'}</div>
+ ${rFoot(e.demo)}</section>`}
 function planCard(e,c,s){const acts=S.settings.actions,P=planOf(e,c,s.sk),rows=s.lv[2].filter(r=>r.c===c)
  return `<section class="sheet live">${rHeader(rTitle('بطاقة الخطة العلاجية',e,' · '),e.demo)}${planInfo(e,c,s,rows.length)}
  <table class="rtb ptb rb"><thead><tr><th style="width:7mm">م</th><th style="width:38mm">${T('nameOf')}</th><th style="width:15mm">المستوى قبل الخطة</th>${acts.map(a=>`<th>${esc(a.name)}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>{const p=r.info.per[s.i];return `<tr><td>${i+1}</td><td class="nm">${esc(stName(r))}</td><td>${pf(p.pct)}</td>${acts.map(a=>{const on=ckOn(e,P,s.sk,r.st.id,a.id);return `<td><button class="ck ${on?'on':''}" data-pk="${c.id}|${s.sk.id}" data-st="${r.st.id}" data-a="${a.id}" aria-pressed="${on}" aria-label="${esc(a.name)}: ${esc(stName(r))}">${on?'✓':''}</button></td>`}).join('')}</tr>`}).join('')}</tbody></table>
@@ -2937,7 +3002,7 @@ function guide(){const st=T('students'),one=T('one'),v=(a,b)=>S.settings.gender=
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
  <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.23-0004'
+const MIYAR_VERSION='2026.12.23-0049'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4',poster:'video/miyar-intro-poster.jpg',ok:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
