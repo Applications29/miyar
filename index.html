@@ -744,7 +744,7 @@ const note=(t,kind='')=>`<div class="notice ${kind}">${ico(kind==='warn'||kind==
 /* ============ التحليلات المحفوظة ============ */
 function pArchive(){
  const st=S.settings,list=[...S.exams].sort((a,b)=>b.updatedAt-a.updatedAt)
- const years=[...new Set(S.exams.map(e=>e.year).filter(Boolean))],subs=[...new Set(S.exams.map(e=>e.subject))],grades=[...new Set(S.exams.map(e=>e.grade))],pers=[...new Set(S.exams.map(e=>e.period).filter(Boolean))]
+ const years=[...new Set(S.exams.map(e=>e.year).filter(Boolean))],subs=[...new Set(S.exams.map(e=>e.subject))],grades=[...new Set(S.exams.map(e=>e.grade))],pers=[...new Set([...PERIODS,...S.exams.map(e=>e.period).filter(Boolean)])]
  const f=UI.f,q=normName(UI.q),P=UI.av==='prog'
  const shown=list.filter(e=>(!f.year||e.year===f.year)&&(!f.subject||e.subject===f.subject)&&(!f.grade||e.grade===f.grade)&&(!f.period||e.period===f.period)&&(!f.mode||e.mode===f.mode)&&(!q||normName(examLabel(e)+' '+e.classes.map(c=>c.name).join(' ')).includes(q)))
  const filtered=shown.length!==list.length
@@ -1657,7 +1657,7 @@ function pRoster(){const n=rosN(),N=T('students'),one=T('one')
    <div class="row wrapr mt2" style="gap:6px"><button class="btn sm soft" onclick="rosAddCls('${g.id}')">${ico('plus',16)}إضافة فصل</button><button class="btn sm" onclick="rosDelGrade('${g.id}')">${ico('trash',16)}حذف الصف</button></div></details>`}).join('')}
   <div class="row wrapr mt" style="gap:8px;justify-content:space-between"><button class="btn sm" onclick="rosAddGrade()">${ico('plus',16)}إضافة صف يدويًا</button><button class="link danger" onclick="rosClear()">حذف السجل كاملًا من هذا الجهاز</button></div>`}
  const undo=ROS_PRE_AT&&Date.now()-ROS_PRE_AT<14*864e5?`<div class="mt2">${note(`تغيّر السجل كاملًا ${ago(ROS_PRE_AT)} (استيراد ملف أو حذف). <button class="link" onclick="rosUndo()">استرجاع السجل السابق</button>`)}</div>`:''
- $('#main').innerHTML=`<div class="ph"><div><h1>سجل ${N}</h1><p class="muted">أسماء ${N} حسب الصفوف والفصول، محفوظة على هذا الجهاز فقط. عند إنشاء تحليل يُختار الفصل فتنزل أسماؤه جاهزة.</p></div>${tools}</div>${undo}${body}`
+ $('#main').innerHTML=`<div class="ph"><div><h1>سجل ${N}</h1><p class="muted">أسماء ${N} حسب الصفوف والفصول، محفوظة على هذا الجهاز فقط. عند إنشاء تحليل يُختار الفصل فتنزل أسماؤه جاهزة.</p></div>${n.c?tools:''}</div>${undo}${body}`
  bindRoster()}
 function rosClass(g,c){const one=T('one')
  return `<details class="ros-c" data-c="${c.id}" ${UI.rc[c.id]?'open':''}><summary><b>${esc(cLabel(c))}</b><span class="badge">${c.students.length}</span></summary>
@@ -1721,9 +1721,10 @@ function rosUpload(){RU={groups:[],errs:[]}
  dialog.classList.add('wide')
  $('#ruF').onchange=async ev=>{const fs=[...ev.target.files].slice(0,40);ev.target.value='';if(fs.length)await rosRead(fs)}}
 /* رقم الفصل من اسم الملف عند غيابه من الكشف، مثل «رابع 4.pdf» أو «4-4.xlsx» */
+const clsOnly=v=>{const t=cleanCell(v||'');if(!t||GRADEW.test(normName(toLatin(t))))return '';return clsClean(t)||t}
 const fileCls=src=>{const t=toLatin(String(src||'').replace(/\.[^.]+$/,'')).replace(/_+/g,' '),m=t.match(/(?:فصل|شعب\S*|أول|اول|ثان\S*|ثالث|رابع|خامس|سادس)\D{0,3}?(\d{1,2})(?!\d)/)||t.match(/(?:^|\D)\d{1,2}\s*[\/\-–]\s*(\d{1,2})(?!\d)/);return m?m[1]:''}
 async function rosRead(files){const box=$('#ruBox');box.innerHTML='<p class="muted mt">جارٍ قراءة الملفات…</p>';const G=new Map(),errs=[]
- const add=(src,gtxt,cls,names,defStage)=>{const gr=rGrade(gtxt,defStage)||rGrade(src,defStage);const c=clsClean(cls||'')||cleanCell(cls||'')||fileCls(src),k=(gr?gr.stage+'|'+gr.grade:'?|'+normName(gtxt||src))+'|'+(c?cKey(c):'?'+src+'|'+normName(gtxt||''))
+ const add=(src,gtxt,cls,names,defStage)=>{const gr=rGrade(gtxt,defStage)||rGrade(src,defStage);const c=clsOnly(cls)||fileCls(src),k=(gr?gr.stage+'|'+gr.grade:'?|'+normName(gtxt||src))+'|'+(c?cKey(c):'?'+src+'|'+normName(gtxt||''))
   let x=G.get(k);if(!x){x={k,stage:gr?gr.stage:'',grade:gr?gr.grade:'',gtxt:cleanCell(gtxt||''),cls:c,names:[],src:new Set(),on:true};G.set(k,x)}x.src.add(src)
   names.forEach(n=>{n=cleanCell(n).slice(0,120);if(n&&!x.names.some(m=>normName(m)===normName(n)))x.names.push(n)})}
  for(const f of files){try{if(f.size>25*1024*1024)throw new Error('big')
@@ -1743,7 +1744,7 @@ function rosSheet(sh){const rows=sh.rows||[],h=sh.h,L=sh.keys.map(k=>normH(k.lab
  let metaG='';for(let i=0;i<Math.max(0,h);i++){const t=normName(rows[i].map(cleanCell).filter(Boolean).join(' '));const m=t.match(/(?:^|\s)الصف\s*[:：\-]?\s*(.+?)(?=\s+(?:الفصل|الشعبه|الشعبة|القسم|المدرسه|المدرسة)|$)/);if(m){metaG=m[1];break}}
  const out=new Map()
  data.forEach(r=>{const nm=cleanCell(r[ni]);if(!/[\u0600-\u06FFA-Za-z]{2,}/.test(nm)||/^غ(ائب)?/.test(nm)&&nm.length<6)return
-  const cls=ci>=0?clsClean(r[ci])||cleanCell(r[ci]):sh.cls,gr=gi>=0?cleanCell(r[gi]):metaG||sh.name,k=gr+'|'+cls
+  const cls=ci>=0?clsOnly(r[ci]):sh.cls,gr=gi>=0?cleanCell(r[gi]):metaG||sh.name,k=gr+'|'+cls
   let g=out.get(k);if(!g){g={grade:gr,cls,names:[]};out.set(k,g)}g.names.push(nm.replace(/^[\d٠-٩]+[\s.\-–)]+/,''))})
  return [...out.values()]}
 function rosPrev(){const box=$('#ruBox'),G=RU.groups,on=G.filter(x=>x.on),miss=on.filter(x=>!x.grade).length
@@ -1761,7 +1762,7 @@ function rosPrev(){const box=$('#ruBox'),G=RU.groups,on=G.filter(x=>x.on),miss=o
  <p class="err" id="ruErr" role="alert"></p><div class="row mt"><button class="btn primary" id="ruGo" ${on.length?'':'disabled'}>${ico('check',17)}حفظ في السجل (${fcnt(on.length)}، ${cnt(sum(on.map(x=>x.names.length)))})</button><button class="btn" onclick="dialog.close()">إلغاء</button></div>`:''}`
  $$('.ruOn').forEach(x=>x.onchange=()=>{G[+x.dataset.i].on=x.checked;rosPrev()})
  $$('.ruG').forEach(x=>x.onchange=()=>{const g=G[+x.dataset.i];[g.stage,g.grade]=x.value?x.value.split('|'):['',''];rosPrev()})
- $$('.ruC').forEach(x=>x.onchange=()=>{const v=cleanCell(x.value).slice(0,30);G[+x.dataset.i].cls=v?clsClean(v)||v:'';rosPrev()})
+ $$('.ruC').forEach(x=>x.onchange=()=>{const v=cleanCell(x.value).slice(0,30);G[+x.dataset.i].cls=clsOnly(v);rosPrev()})
  const go=$('#ruGo');if(go)go.onclick=()=>{if(miss){$('#ruErr').textContent=`يُختار الصف لكل فصل مضمَّن (${miss} بلا صف)، أو يُلغى تضمينه.`;return}if(noC){$('#ruErr').textContent=`لم يُقرأ رقم الفصل من ${noC===1?'كشف واحد':noC===2?'كشفين':noC+' كشوف'}. ${gw('اكتبيه','اكتبه')} في خانة «الفصل» المظللة قبل الحفظ.`;const n=$('.ruC.need');if(n)n.focus();return}rosApply(on)}}
 function rosApply(list){let nc=0,uc=0
  list.forEach(x=>{let g=rosGrade(x.stage,x.grade);if(!g){g={id:uid(),stage:x.stage,grade:x.grade,classes:[]};S.roster.grades.push(g)}
@@ -2381,7 +2382,9 @@ const isClsH=t=>/(^|\s|ال)(فصل|شعب)/.test(t)&&!/دراس/.test(t)||/^(cl
 const fcnt=n=>n===1?'فصل واحد':n===2?'فصلان':n>=3&&n<=10?n+' فصول':n+' فصلًا'
 const rcnt=n=>n===1?'سجل واحد':n===2?'سجلان':n>=3&&n<=10?n+' سجلات':n+' سجلًا'
 /* اسم الفصل: «الرابع / 1» أو «4-1» أو «فصل 2» يُختصر إلى رقم الفصل كما في بقية البرنامج */
-const clsClean=v=>{const s=toLatin(cleanCell(v)),m=s.match(/^.*?(?:فصل|شعب|class|section|أول|اول|ثان|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)\D*?(\d{1,2})$/i)||s.match(/^\d{1,2}\s*[\/\-–_.]\s*(\d{1,2})$/);return (m?m[1]:s).slice(0,30)}
+/* اسم الصف وحده (مثل «رابع») ليس رقم فصل، فيُترك فارغًا لتكتبه المعلمة */
+const GRADEW=/^(?:الصف\s+)?(?:ال)?(?:اول|ثاني|ثانى|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)(?:\s+(?:ال)?(?:ابتدائي|ابتدائيه|ابتدائية|متوسط|ثانوي))?$/
+const clsClean=v=>{const s=toLatin(cleanCell(v)),d=s.match(/^(\d{1,2})\s*[\/\-–_.]?\s*(?:الصف\s+)?(?:ال)?(?:أول|اول|ثان\S*|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)\S*$/);if(d)return d[1];if(GRADEW.test(normName(s)))return '';const m=s.match(/^.*?(?:فصل|شعب|class|section|أول|اول|ثان|ثالث|رابع|خامس|سادس|سابع|ثامن|تاسع|عاشر)\D*?(\d{1,2})$/i)||s.match(/^\d{1,2}\s*[\/\-–_.]\s*(\d{1,2})$/);return (m?m[1]:s).slice(0,30)}
 const biVal=v=>{if(typeof v==='number')return Number.isFinite(v)?v:NaN;const s=normName(cleanCell(v));if(!s||/^[-–—_.]+$/.test(s))return '';if(/^(غ\.?|غائبة?|غائبه|غياب|abs|absent)$/i.test(s))return 'abs';if(/غ/.test(s))return NaN;return parseMark(s)}
 const hasData=(e,s)=>isNum(s.score)||Object.values(s.marks||{}).some(isNum)
 const qKey=x=>{const s=normH(x).replace(/\s+/g,''),d=s.match(/\d+/g);return {s,d:d&&d.length===1?d[0]:null,q:/^(س|سؤال|السؤال|q|ف|فقره|الفقره|بند)?\d+$/i.test(s.replace(/[\-_.]/g,''))}}
@@ -2934,7 +2937,7 @@ function guide(){const st=T('students'),one=T('one'),v=(a,b)=>S.settings.gender=
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
  <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.22-2353'
+const MIYAR_VERSION='2026.12.23-0004'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4',poster:'video/miyar-intro-poster.jpg',ok:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
