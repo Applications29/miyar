@@ -1,5 +1,5 @@
 /* مِعيار: يحفظ نسخة من البرنامج على الجهاز ليعمل دون إنترنت، ويجلب أحدث نسخة عند توفر الاتصال */
-const CACHE='miyar-2026.12.23-0049'
+const CACHE='miyar-2026.12.23-0133'
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png']
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))})
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))})
