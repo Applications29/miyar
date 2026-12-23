@@ -103,14 +103,17 @@ button.link{text-decoration:underline;font-weight:700;cursor:pointer}
 .bi-names{display:grid;gap:6px}.bi-names div{display:flex;gap:10px;font-size:.9rem;line-height:1.7}.bi-names b{min-width:70px}
 .bi-why{margin:0;padding-inline-start:20px;line-height:1.9}
 .cp-src{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:12px;padding:12px 14px;color:#0B5C57}.cp-src svg{margin-top:4px;flex:none}.cp-src div{display:grid;gap:2px}.cp-src span{font-size:.82rem;color:#4E6169}.cp-src small{color:#4E6169}
-.fp-resume{margin:22px 28px 0;background:#fff;border-radius:18px;box-shadow:0 10px 28px #3b4a7a14;padding:18px 26px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px 26px}
-.fp-resume .rs-h{display:flex;align-items:center;gap:10px;color:var(--petrol);padding-inline-end:22px;border-inline-end:1.5px solid var(--line);align-self:stretch}
-.fp-resume .rs-h h2{font-size:1.08rem;font-weight:700;margin:0;color:var(--petrol)}
-.fp-resume .rs-b{display:grid;gap:2px;min-width:0}.fp-resume .rs-b b{font-size:1.05rem;color:var(--ink)}.fp-resume .rs-b span{color:#4E6169;font-size:.9rem}.fp-resume small{color:#6A7D88;font-size:.82rem}
-.rs-p{height:7px;background:#E6EEF2;border-radius:9px;overflow:hidden;max-width:380px;margin-top:6px}.rs-p i{display:block;height:100%;background:linear-gradient(270deg,#17A398,#9C8FE0);border-radius:9px}
-.fp-resume .rs-a{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-@media (max-width:980px){.fp-resume{grid-template-columns:1fr;margin-inline:16px}.fp-resume .rs-h{border:0;padding:0}.fp-resume .rs-a{justify-content:flex-start}}
-@media (max-width:760px){.fp-resume{margin:14px 8px 0;padding:14px 16px}.fp-resume .rs-a .btn{flex:1 1 100%;justify-content:center}}
+body.touring main{padding-bottom:70vh}
+.fp-resume{margin:14px 28px 0;background:#fff;border-radius:16px;box-shadow:0 8px 24px #3b4a7a14;border:1.5px solid #CFE7E6;padding:12px 22px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 22px}
+.fp-resume .rs-h{display:flex;align-items:center;gap:8px;color:var(--petrol);padding-inline-end:20px;border-inline-end:1.5px solid var(--line);align-self:stretch}
+.fp-resume .rs-h h2{font-size:1rem;font-weight:700;margin:0;color:var(--petrol);white-space:nowrap}
+.fp-resume .rs-b{display:grid;gap:4px;min-width:0}.fp-resume .rs-l1{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px}.fp-resume .rs-b b{font-size:1rem;color:var(--ink)}.fp-resume .rs-b span{color:#4E6169;font-size:.86rem}.fp-resume small{color:#6A7D88;font-size:.8rem;white-space:nowrap}
+.fp-resume .rs-l2{display:flex;align-items:center;gap:10px}
+.rs-p{height:6px;background:#E6EEF2;border-radius:9px;overflow:hidden;flex:0 1 260px;min-width:90px}.rs-p i{display:block;height:100%;background:linear-gradient(270deg,#17A398,#9C8FE0);border-radius:9px}
+.fp-resume .rs-a{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+@media screen and (min-width:761px){.fp-hero.has-vid.has-res{padding-top:22px;padding-bottom:134px;grid-template-columns:minmax(0,1fr) minmax(0,.66fr)}.has-res+.fp-cards .fp-card{padding-top:20px;padding-bottom:18px;gap:12px}.has-res+.fp-cards .fp-ill{width:140px}}
+@media (max-width:980px){.fp-resume{grid-template-columns:1fr auto;margin-inline:16px}.fp-resume .rs-h{grid-column:1/-1;border:0;padding:0}.fp-resume .rs-a{flex-direction:column;align-items:stretch}}
+@media (max-width:760px){.fp-resume{grid-template-columns:1fr;margin:12px 8px 0;padding:12px 14px;gap:8px}.fp-resume .rs-a{flex-direction:row}.fp-resume .rs-a .btn{flex:1 1 100%;justify-content:center}}
 .flash{animation:flash 2.4s ease-out}@keyframes flash{0%,55%{background:#FFF1CC;box-shadow:inset 0 0 0 2px #E3AC4C}100%{background:transparent;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none;background:#FFF1CC}}
 .rv-sum{display:flex;gap:10px;flex-wrap:wrap}.rv-sum span{border-radius:10px;padding:6px 12px;font-size:.92rem;background:#F3F7FA}.rv-sum b{font-size:1.1rem;margin-inline-end:4px}
@@ -141,7 +144,7 @@ button.link.danger{color:#B4232F}
 .skn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;font-weight:800;font-size:.8rem;margin-inline-end:8px;vertical-align:middle;flex:none}
 td:has(>.skn){display:flex;align-items:center}
 .pp-st{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#FBFCFE}.pp-st>summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}.pp-st[open]{background:#fff}
-.st-rows{display:grid;gap:8px}.st-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:end;padding:8px 10px;border-radius:10px;background:#F6F8FB}.st-row b{align-self:center}.st-row label{margin:0}
+.st-rows{display:grid;gap:8px}.st-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:end;padding:8px 10px;border-radius:10px;background:#F6F8FB}.st-row b{align-self:center}.st-row label{margin:0}.st-m{display:grid;gap:4px}.st-tg{justify-self:start;background:none;border:0;padding:2px 0;color:var(--petrol);font-weight:700;font-size:.82rem;text-decoration:underline;cursor:pointer;font-family:inherit}.st-ml{font-weight:700;font-size:.9rem}.st-row.mx .st-m{align-self:center}.st-ms{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}.st-p{display:grid!important;justify-items:center;gap:3px!important;margin:0}.st-p span{font-size:.8rem;color:var(--muted);font-weight:700}.st-p input{width:56px!important;text-align:center}@media screen and (max-width:700px){.st-p input{width:48px!important}.st-ms{gap:6px}}
 .pg-bar{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:12px;box-shadow:0 6px 18px #13303A12}
 .pg-sk{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;text-align:right;min-width:150px;max-width:260px;padding:8px 12px 8px 12px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);border-right:6px solid var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);cursor:pointer;font:inherit;color:#13303A}
 .pg-sk .n{grid-row:1/3;width:26px;height:26px;border-radius:7px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.88rem}
@@ -826,7 +829,7 @@ function pHome(){
  const deco=`<svg class="fp-deco" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"><path d="M-20 70C120 90 190 180 210 300S300 420 360 440"/><path d="M-20 120C90 140 150 220 160 330S230 430 290 450"/><path d="M1220 70C1080 90 1010 180 990 300S900 420 840 440"/><path d="M1220 120C1110 140 1050 220 1040 330S970 430 910 450"/></g></svg>`
  main.innerHTML=`${loadNote?note(loadNote,'warn')+'<div class="mt2"></div>':''}
  ${!saveOK?note('الحفظ التلقائي غير متاح في طريقة الفتح الحالية. يُرجى حفظ نسخة احتياطية قبل إغلاق الصفحة.','warn')+'<div class="mt2"></div>':''}
- ${tourInvite()}<section class="fp-hero${V?' has-vid':''}">${deco}<div class="fp-txt"><h1>دقةٌ في القياس، <span>ووضوحٌ في الأثر</span></h1><p>منظومة رقمية لتحليل نواتج التعلّم وتشخيص الفاقد المهاري</p>${V?`<button type="button" class="fp-pill" onclick="playIntro()"><i>${PLAYI(16)}</i>تعرّفي على مِعيار</button>`:''}</div>${V?`<button type="button" class="fp-vid" onclick="playIntro()" aria-label="تشغيل الفيديو التعريفي: تعرّفي على مِعيار"><img alt="" src="${VID.poster}" loading="lazy" onerror="this.remove()"><span class="sh"></span><span class="pl">${PLAYI(30)}</span><span class="cp"><b>تعرّفي على مِعيار</b><span>جولة سريعة للتعرّف على البرنامج وآلية استخدامه</span></span></button>`:''}</section>
+ ${tourInvite()}<section class="fp-hero${V?' has-vid':''}${last?' has-res':''}">${deco}<div class="fp-txt"><h1>دقةٌ في القياس، <span>ووضوحٌ في الأثر</span></h1><p>منظومة رقمية لتحليل نواتج التعلّم وتشخيص الفاقد المهاري</p>${V?`<button type="button" class="fp-pill" onclick="playIntro()"><i>${PLAYI(16)}</i>تعرّفي على مِعيار</button>`:''}</div>${V?`<button type="button" class="fp-vid" onclick="playIntro()" aria-label="تشغيل الفيديو التعريفي: تعرّفي على مِعيار"><img alt="" src="${VID.poster}" loading="lazy" onerror="this.remove()"><span class="sh"></span><span class="pl">${PLAYI(30)}</span><span class="cp"><b>تعرّفي على مِعيار</b><span>جولة سريعة للتعرّف على البرنامج وآلية استخدامه</span></span></button>`:''}</section>
  <div class="fp-cards">
  <section class="fp-card"><div class="fp-row"><div><h2>تحليل سريع</h2><p>لديّ الدرجات الكلية فقط</p><p class="fp-more">عرض التقديرات ونسب النجاح</p></div><span class="fp-ill">${ILL_Q}</span></div>
  <button class="fp-btn q" onclick="newExam('','quick')">${m?'ابدأ':'ابدئي'} التحليل السريع${ARR}</button></section>
@@ -856,9 +859,9 @@ function resumeCard(m){const e=resumeExam();if(!e)return ''
  const where=r?[PN[r.page]||'',r.page==='entry'&&c?classLabel(e,c):'',r.page==='entry'&&r.row?'السطر '+r.row:''].filter(Boolean).join(' · '):''
  const g=gstats(listOf(e)),done=g.n+g.abs,F=firstEmpty(e)
  return `<section class="fp-resume" aria-labelledby="rsH"><div class="rs-h">${ico('clock',22)}<h2 id="rsH">${m?'استكمل من حيث توقفت':'استكملي من حيث توقفتِ'}</h2></div>
- <div class="rs-b"><b>${[e.subject,shortGrade(e.grade),e.period].filter(Boolean).map(esc).join(' · ')}</b><span>${where?'آخر موضع: '+esc(where)+' · '+ago(r.at):'آخر تعديل: '+ago(e.updatedAt)}</span>
- ${g.enrolled?`<div class="rs-p" role="progressbar" aria-label="نسبة الرصد" aria-valuenow="${Math.round(done*100/g.enrolled)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(done*100/g.enrolled)}%"></i></div><small>المرصود ${done} من ${g.enrolled}${F?'':' · اكتمل الرصد'}</small>`:''}</div>
- <div class="rs-a"><button class="btn primary" onclick="resumeWork()">متابعة العمل ${ico('next',17)}</button>${F?`<button class="btn" onclick="gotoFirstEmpty()">الانتقال إلى أول درجة غير مرصودة</button>`:''}</div></section>`}
+ <div class="rs-b"><div class="rs-l1"><b>${[e.subject,shortGrade(e.grade),e.period].filter(Boolean).map(esc).join(' · ')}</b><span>${where?'آخر موضع: '+esc(where)+' · '+ago(r.at):'آخر تعديل: '+ago(e.updatedAt)}</span></div>
+ ${g.enrolled?`<div class="rs-l2"><div class="rs-p" role="progressbar" aria-label="نسبة الرصد" aria-valuenow="${Math.round(done*100/g.enrolled)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(done*100/g.enrolled)}%"></i></div><small>المرصود ${done} من ${g.enrolled}${F?'':' · اكتمل الرصد'}</small></div>`:''}</div>
+ <div class="rs-a"><button class="btn primary" onclick="resumeWork()">متابعة العمل ${ico('next',17)}</button>${F?`<button class="btn sm" onclick="gotoFirstEmpty()">الانتقال إلى أول درجة غير مرصودة</button>`:''}</div></section>`}
 function flashEl(el){const t=el.closest('td')||el;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),2600)}
 function focusCell(k){const el=k&&document.querySelector(`[data-k="${CSS.escape(k)}"]`);if(!el||el.disabled)return false;el.scrollIntoView({block:'center',inline:'center'});el.focus({preventScroll:true});flashEl(el);return true}
 function resumeWork(){const e=resumeExam();if(!e)return;const r=RPOS&&RPOS.exam===e.id?RPOS:null
@@ -1131,7 +1134,7 @@ function pEntry(){
 /* إضافة فصل من صفحة الرصد مباشرة: من سجل الطالبات أو فصل جديد، ثم يُفتح الفصل المضاف للرصد */
 function watchNewCls(n0){const f=()=>{if(dialog.open)return;dialog.removeEventListener('close',f);const e=ex();if(e&&e.classes.length>n0&&page()==='entry'){UI.ecls=e.classes[n0].id;UI.pi=-1;rerender()}};dialog.addEventListener('close',f)}
 function addClsMenu(){const e=ex();if(!e)return;const n0=e.classes.length
- if(!rosN().c){classDialog();watchNewCls(n0);return}
+ const g=rosGrade(e.stage||'الابتدائية',e.grade);if(!(g&&g.classes.length)){classDialog();watchNewCls(n0);return}
  modal('إضافة فصل',`<div class="more-list"><button class="btn" id="acR">من سجل ${T('students')}<small>فصل محفوظ في السجل بأسمائه</small></button><button class="btn" id="acN">فصل جديد<small>كتابة الأسماء أو إرفاق ملف</small></button></div>`)
  $('#acR').onclick=()=>{dialog.close();rosAddDialog();watchNewCls(n0)};$('#acN').onclick=()=>{dialog.close();classDialog();watchNewCls(n0)}}
 function setECls(id){paperLeave();UI.ecls=id;UI.pi=-1;UI.pfind='';rerender()}
@@ -1880,11 +1883,10 @@ function rosPickHTML(stage,grade,taken){const n=rosN()
  ${g.classes.length>1?`<button type="button" class="link mt2" onclick="const b=[...this.closest('fieldset').querySelectorAll('input[name=rosC]:not(:disabled)')],on=b.some(x=>!x.checked);b.forEach(x=>x.checked=on)">تحديد الكل أو إلغاؤه</button>`:''}</fieldset>`}
 const rosPicked=root=>[...root.querySelectorAll('input[name=rosC]:checked')].map(x=>{const [g,c]=x.value.split('|');return rosFind(g,c,'').c}).filter(Boolean)
 const rosCopy=c=>({id:uid(),name:c.name,students:c.students.map(s=>({id:uid(),name:s.name,absent:false,done:false,marks:{},score:''}))})
-function rosAddDialog(){const e=ex();if(!e)return;const st=e.stage||'الابتدائية'
- modal('إضافة فصول من السجل',`<p>تُنسخ الفصول المختارة بأسمائها إلى هذا التحليل.</p><label class="mt2">الصف<select id="raG">${gOpts(st+'|'+e.grade)}</select></label><div id="raBox" class="mt2"></div><p class="err" id="raErr" role="alert"></p>
- <div class="row mt"><button class="btn primary" id="raGo">${ico('plus',17)}إضافة الفصول المختارة</button><button class="btn" onclick="dialog.close()">إلغاء</button></div>`)
- const sel=$('#raG'),draw=()=>{const [s,g]=sel.value.split('|');$('#raBox').innerHTML=rosPickHTML(s,g,e.classes.map(c=>c.name))};sel.onchange=draw;draw()
- $('#raGo').onclick=()=>{const L=rosPicked($('#raBox'));if(!L.length){$('#raErr').textContent='يُختار فصل واحد على الأقل.';return}
+function rosAddDialog(){const e=ex();if(!e)return;const st=e.stage||'الابتدائية',g=rosGrade(st,e.grade)
+ modal('إضافة فصول من السجل',`<p>تُنسخ الفصول المختارة بأسمائها إلى هذا التحليل.</p><div id="raBox" class="mt2">${g&&g.classes.length?rosPickHTML(st,e.grade,e.classes.map(c=>c.name)):`<p class="hint">لا يوجد ${esc(gLabel({stage:st,grade:e.grade}))} في سجل ${T('students')}.</p>`}</div><p class="err" id="raErr" role="alert"></p>
+ <div class="row mt">${g&&g.classes.length?`<button class="btn primary" id="raGo">${ico('plus',17)}إضافة الفصول المختارة</button>`:''}<button class="btn" onclick="dialog.close()">إلغاء</button></div>`)
+ const go=$('#raGo');if(go)go.onclick=()=>{const L=rosPicked($('#raBox'));if(!L.length){$('#raErr').textContent='يُختار فصل واحد على الأقل.';return}
   L.forEach(c=>e.classes.push(rosCopy(c)));save();dialog.close();rerender();toast(`أُضيف ${fcnt(L.length)} من السجل`)}}
 
 /* ============ ورقة الاختبار: هيكل الأسئلة والفقرات، وربط المهارات بالنقر ============ */
@@ -1907,7 +1909,7 @@ const itcnt=n=>n===1?'فقرة واحدة':n===2?'فقرتان':n<=10?n+' فقر
 /* الهيكل الحالي: لكل سؤال عدد فقراته ودرجتها الأكثر تكرارًا */
 function paperStruct(e){if(!hasPaper(e))return {rows:legacyItems(e)&&e.items.length<=30?e.items.map(q=>({n:1,m:+q.max||1})):[{n:1,m:1},{n:1,m:1},{n:1,m:1}],style:'num',total:''}
  const by=new Map();e.items.forEach(q=>{if(!by.has(q.q))by.set(q.q,[]);by.get(q.q).push(q)})
- const N=Math.max(...by.keys()),rows=[];for(let i=1;i<=N;i++){const a=by.get(i)||[],c={};a.forEach(q=>{c[+q.max]=(c[+q.max]||0)+1});const m=+(Object.entries(c).sort((x,y)=>y[1]-x[1])[0]||[1])[0];rows.push({n:Math.max(1,...a.map(q=>q.p),a.length?0:1),m})}
+ const N=Math.max(...by.keys()),rows=[];for(let i=1;i<=N;i++){const a=by.get(i)||[],c={};a.forEach(q=>{c[+q.max]=(c[+q.max]||0)+1});const m=+(Object.entries(c).sort((x,y)=>y[1]-x[1])[0]||[1])[0];const n=Math.max(1,...a.map(q=>q.p),a.length?0:1),row={n,m};if(a.some(q=>+q.max!==m)){row.ms=Array.from({length:n},(_,k)=>{const q=a.find(x=>x.p===k+1);return q?+q.max:m})}rows.push(row)}
  return {rows,style:abcOn(e)?'abc':'num',total:e.paper&&isNum(e.paper.total)?e.paper.total:''}}
 
 function paperSection(e){const has=hasPaper(e),leg=legacyItems(e)
@@ -1915,7 +1917,7 @@ function paperSection(e){const has=hasPaper(e),leg=legacyItems(e)
  ${stBox(e)}<div id="pgBox">${has||leg?pgHTML(e):''}</div>
  ${leg?`<details class="mt2 pg-adv" open><summary>جدول الأسئلة</summary>${advTable(e,has)}</details>`:has?'':`<div class="row wrapr mt2 pg-tools"><button class="btn sm" onclick="tplImport()">استيراد قالب اختبار</button></div>`}</section>`}
 /* «خيارات أخرى»: القوالب ودرجات الفقرات المختلفة، مطوية حتى تُطلب */
-function pgMore(){const e=ex();if(!e)return;modal('خيارات أخرى',`<div class="more-list">${e.items.length&&e.skills.length?`<button class="btn" onclick="dialog.close();tplExport()">تصدير قالب الاختبار<small>${gw('لمشاركته مع زميلاتك','لمشاركته مع زملائك')}، بلا أسماء ولا درجات</small></button>`:''}<button class="btn" onclick="dialog.close();tplImport()">استيراد قالب اختبار<small>ورقة معدّة ${gw('من زميلة','من زميل')}</small></button>${hasPaper(e)?`<button class="btn" onclick="advDialog()">درجات مختلفة لفقرات السؤال الواحد<small>إذا لم تكن فقرات السؤال بدرجة واحدة</small></button>`:''}</div>`)}
+function pgMore(){const e=ex();if(!e)return;modal('خيارات أخرى',`<div class="more-list">${e.items.length&&e.skills.length?`<button class="btn" onclick="dialog.close();tplExport()">تصدير قالب الاختبار<small>${gw('لمشاركته مع زميلاتك','لمشاركته مع زملائك')}، بلا أسماء ولا درجات</small></button>`:''}<button class="btn" onclick="dialog.close();tplImport()">استيراد قالب اختبار<small>ورقة معدّة ${gw('من زميلة','من زميل')}</small></button></div>`)}
 function advDialog(){const e=ex();if(!e)return;modal('درجات الفقرات',`<p class="hint">تُعدَّل درجة أي فقرة على حدة، والمهارة كذلك.</p>${advTable(e,true)}`);dialog.classList.add('wide')}
 function advTable(e,has){
  const rows=e.items.map(q=>`<tr><td>${has?`<b>${esc(q.label)}</b>`:`<input data-k="q-${q.id}-l" value="${esc(q.label)}" aria-label="رقم السؤال" onchange="setItem('${q.id}','label',this.value)">`}</td><td style="width:96px"><input data-k="q-${q.id}-m" class="ltr" inputmode="decimal" value="${nf(+q.max)}" aria-label="الدرجة" onchange="setItem('${q.id}','max',this.value);pgRedraw()"></td><td><select data-k="q-${q.id}-s" aria-label="المهارة" onchange="setItem('${q.id}','skill',this.value);pgRedraw()" style="${e.skills.some(s=>s.id===q.skill)?'':'border-color:#E59AAA;background:#FFF7F8'}"><option value="">— اختيار المهارة —</option>${e.skills.map(s=>`<option value="${s.id}" ${s.id===q.skill?'selected':''}>${esc(s.name)}</option>`).join('')}</select></td>${has?'':`<td style="width:50px"><button class="iconbtn danger" aria-label="حذف السؤال" title="حذف" onclick="delItem('${q.id}')">${ico('trash',17)}</button></td>`}</tr>`).join('')
@@ -1933,25 +1935,38 @@ function stBox(e){const has=hasPaper(e),st=stState(e),leg=legacyItems(e)
  <label>الدرجة الكلية للتحقق<input id="stTot" inputmode="decimal" value="${st.total===''?'':nf(+st.total)}" placeholder="اختياري"></label></div></details>
  <p class="err" id="stErr" role="alert"></p>
  <div class="row mt2"><button class="btn primary" type="button" onclick="stApply()">${has?'حفظ الهيكل':`${ico('check',17)}إنشاء الورقة`}</button>${has?`<button class="btn" type="button" onclick="stClose()">إلغاء</button>`:''}</div></details>`}
-const stRowsHTML=st=>st.rows.map((r,i)=>`<div class="st-row"><b>${qName(i+1)}</b><label>الفقرات<input type="number" min="1" max="40" inputmode="numeric" data-i="${i}" data-f="n" value="${r.n}"></label><label>درجة الفقرة<input inputmode="decimal" data-i="${i}" data-f="m" value="${nf(r.m)}"></label></div>`).join('')
+const stLab=(st,p)=>st.style==='abc'?(ABC[p-1]||String(p)):String(p)
+const stRowsHTML=st=>st.rows.map((r,i)=>`<div class="st-row${r.ms?' mx':''}"><b>${qName(i+1)}</b><label>الفقرات<input type="number" min="1" max="40" inputmode="numeric" data-i="${i}" data-f="n" value="${r.n}"></label>
+ ${r.ms?`<div class="st-m"><span class="st-ml">درجات الفقرات</span><button type="button" class="st-tg" data-i="${i}" data-f="one">درجة واحدة</button></div>
+ <div class="st-ms">${r.ms.map((v,k)=>`<label class="st-p"><span>${stLab(st,k+1)}</span><input inputmode="decimal" data-i="${i}" data-p="${k}" data-f="mp" value="${nf(v)}" aria-label="درجة الفقرة ${stLab(st,k+1)}"></label>`).join('')}</div>`
+ :`<div class="st-m"><label>درجة الفقرة<input inputmode="decimal" data-i="${i}" data-f="m" value="${nf(r.m)}"></label>${r.n>1?`<button type="button" class="st-tg" data-i="${i}" data-f="ms">درجات مختلفة</button>`:''}</div>`}</div>`).join('')
+const stRowSum=r=>r.ms?sum(r.ms):r.n*(+r.m||0)
 function stOpen(){const d=$('#stD');if(!d)return;d.open=true;d.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(()=>{const n=$('#stN');if(n)n.focus({preventScroll:true})},250)}
 function stClose(){UI.st=null;rerender()}
-function stInfo(st){const n=sum(st.rows.map(r=>r.n)),t=sum(st.rows.map(r=>r.n*(+r.m||0))),T2=parseMark(String(st.total))
+function stInfo(st){const n=sum(st.rows.map(r=>r.n)),t=sum(st.rows.map(stRowSum)),T2=parseMark(String(st.total))
  return `المجموع: ${itcnt(n)}، ومجموع درجاتها ${nf(t)}${isNum(T2)&&T2>0?(Math.abs(t-T2)<1e-9?' <span class="ok">✓ تطابق الدرجة الكلية</span>':` <span class="err">لا تطابق الدرجة الكلية ${nf(T2)} (الفرق ${nf(Math.abs(t-T2))})</span>`):''}`}
 function bindSt(){const e=ex(),st=UI.st;if(!$('#stN')||!st)return
  const info=()=>{$('#stInfo').innerHTML=stInfo(st)}
- $('#stN').oninput=ev=>{const N=Math.max(1,Math.min(30,Math.round(numv(ev.target.value))||1));while(st.rows.length<N)st.rows.push({n:1,m:st.rows.length?st.rows[st.rows.length-1].m:1});st.rows.length=N
-  $('#stRows').innerHTML=stRowsHTML(st);bindRows();info()}
- const bindRows=()=>$$('#stRows input').forEach(x=>x.oninput=()=>{const r=st.rows[+x.dataset.i];if(x.dataset.f==='n')r.n=Math.max(1,Math.min(40,Math.round(numv(x.value))||1));else{const m=parseMark(x.value);r.m=isNum(m)&&m>0?m:r.m}info()})
- bindRows();$('#stStyle').onchange=ev=>{st.style=ev.target.value};$('#stTot').oninput=ev=>{st.total=ev.target.value;info()}}
+ const redraw=()=>{$('#stRows').innerHTML=stRowsHTML(st);bindRows();info()}
+ $('#stN').oninput=ev=>{const N=Math.max(1,Math.min(30,Math.round(numv(ev.target.value))||1));while(st.rows.length<N)st.rows.push({n:1,m:st.rows.length?st.rows[st.rows.length-1].m:1});st.rows.length=N;redraw()}
+ const bindRows=()=>{$$('#stRows input').forEach(x=>x.oninput=()=>{const r=st.rows[+x.dataset.i],f=x.dataset.f
+   if(f==='n'){const was=r.n;r.n=Math.max(1,Math.min(40,Math.round(numv(x.value))||1));if(r.ms){while(r.ms.length<r.n)r.ms.push(+r.m||1);r.ms.length=r.n}
+    if(r.n!==was&&(r.ms||(was===1)!==(r.n===1))){const id=x.dataset.i;redraw();const y=$(`#stRows input[data-i="${id}"][data-f="n"]`);if(y){y.focus();try{y.setSelectionRange(y.value.length,y.value.length)}catch{}}return}}
+   else if(f==='mp'){const m=parseMark(x.value);if(isNum(m)&&m>0)r.ms[+x.dataset.p]=m}
+   else{const m=parseMark(x.value);r.m=isNum(m)&&m>0?m:r.m}info()})
+  $$('#stRows .st-tg').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=st.rows[i]
+   if(b.dataset.f==='ms'){r.ms=Array.from({length:r.n},()=>+r.m||1);r.force=false;redraw();const y=$(`#stRows input[data-i="${i}"][data-f="mp"]`);if(y)y.focus()}
+   else{const c={};r.ms.forEach(v=>{c[v]=(c[v]||0)+1});r.m=+(Object.entries(c).sort((a,b)=>b[1]-a[1])[0]||[1])[0];r.ms=null;r.force=true;redraw()}})}
+ bindRows();$('#stStyle').onchange=ev=>{st.style=ev.target.value;if(st.rows.some(r=>r.ms))redraw()};$('#stTot').oninput=ev=>{st.total=ev.target.value;info()}}
 function stApply(){const e=ex(),st=UI.st,err=t=>{$('#stErr').textContent=t}
- if(st.rows.some(r=>!(r.n>=1&&r.n<=40)||!(isNum(+r.m)&&+r.m>0)))return err('عدد الفقرات من 1 إلى 40، والدرجة رقم أكبر من صفر.')
+ if(st.rows.some(r=>!(r.n>=1&&r.n<=40)||!(isNum(+r.m)&&+r.m>0)||(r.ms&&r.ms.some(v=>!(isNum(+v)&&+v>0)))))return err('عدد الفقرات من 1 إلى 40، والدرجة رقم أكبر من صفر.')
  if(sum(st.rows.map(r=>r.n))>300)return err('الحد 300 فقرة في الاختبار الواحد.')
  const T2=parseMark(String(st.total));if(st.total!==''&&!(isNum(T2)&&T2>0))return err('الدرجة الكلية رقم أكبر من صفر، أو تُترك فارغة.')
  const old=new Map(),prev=hasPaper(e)?paperStruct(e):null;if(hasPaper(e))e.items.forEach(q=>old.set(q.q+'|'+q.p,q))
  const keep=new Set(),out=[]
  st.rows.forEach((r,i)=>{for(let p=1;p<=r.n;p++){const k=(i+1)+'|'+p,o=old.get(k),pm=prev&&prev.rows[i]?prev.rows[i].m:null
-  if(o){keep.add(o.id);if(pm===null||+o.max===+pm)o.max=+r.m;o.q=i+1;o.p=p;out.push(o)}else out.push({id:uid(),label:'',max:+r.m,skill:'',q:i+1,p})}})
+  const mx=r.ms&&r.n>1?+r.ms[p-1]:+r.m
+  if(o){keep.add(o.id);if(r.ms&&r.n>1||r.force||pm===null||+o.max===+pm)o.max=mx;o.q=i+1;o.p=p;out.push(o)}else out.push({id:uid(),label:'',max:mx,skill:'',q:i+1,p})}})
  const gone=e.items.filter(q=>!keep.has(q.id)),hit=gone.filter(q=>anyMarks(e,[q.id]))
  if(legacyItems(e)){if(anyMarks(e,e.items.map(q=>q.id)))return err('في الأسئلة الحالية درجات مرصودة، فلا يمكن استبدالها بالهيكل. تبقى كما هي.')
   if(!confirm(`يُستبدل جدول الأسئلة الحالي (${e.items.length}) بالهيكل الجديد، ويُنقل ربط المهارات بالترتيب. متابعة؟`))return
@@ -2769,7 +2784,8 @@ function tourGo(k){if(!TOUR)return;const i=TOUR.i+k;if(i<0)return;if(i>=TOUR.ste
 function tourShow(i){const T0=TOUR,s=T0.steps[i],n=T0.steps.length,d=T0.d;T0.i=i
  d.querySelector('.tr-n').textContent=`مرشد مِعيار · ${i+1} من ${n}`;d.querySelector('h3').textContent=s.t;d.querySelector('p').innerHTML=s.x
  d.querySelector('[data-a=prev]').hidden=i===0;const nx=d.querySelector('[data-a=next]');nx.textContent=i===n-1?'إنهاء':'التالي';d.querySelector('.tr-skip').hidden=i===n-1
- const r=s.el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-20)s.el.scrollIntoView({block:r.height>innerHeight*.6?'start':'center'})
+ const r=s.el.getBoundingClientRect(),ch=d.querySelector('.tr-card').offsetHeight,room=r.top-ch-24>=64||r.bottom+ch+24<=innerHeight
+ if(r.top<70||r.bottom>innerHeight-20||!room){if(r.height+ch+40<=innerHeight-70)scrollTo({top:scrollY+r.top-70,behavior:'instant'});else s.el.scrollIntoView({block:r.height>innerHeight*.6?'start':'center'})}
  tourPlace();nx.focus({preventScroll:true})}
 function tourPlace(){if(!TOUR)return;const s=TOUR.steps[TOUR.i],d=TOUR.d,sp=d.querySelector('.tr-spot'),cd=d.querySelector('.tr-card'),vw=innerWidth,vh=innerHeight,pad=6
  if(!s.el.isConnected){endTour(false,true);return}
@@ -3027,7 +3043,7 @@ function guide(){const st=T('students'),one=T('one'),v=(a,b)=>S.settings.gender=
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
  <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.23-0223'
+const MIYAR_VERSION='2026.12.23-0308'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4',poster:'video/miyar-intro-poster.jpg',ok:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
