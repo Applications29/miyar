@@ -987,7 +987,7 @@ function newExam(copyId='',mode){
  <label id="gradeBox">الصف</label>
  <label>الفترة التقويمية<select name="period" id="period">${periodOpts(src?.period||'')}</select></label>
  <label>العام الدراسي<input name="year" class="fixd" readonly tabindex="-1" value="${esc(st.year||'1448هـ')}"></label>
- <label>الفصل الدراسي<select name="term"><option value="">—</option>${termOpts(src?.term||st.term).map(t=>`<option ${(src?.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>الفصل الدراسي<select name="term"><option value="">—</option>${termOpts(src?.term||st.term).map(t=>`<option ${(src?.term||st.term)===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
  <label>الدرجة الكلية للاختبار<input name="total" inputmode="decimal" value="20"></label>
  ${src?`<label class="check full"><input type="checkbox" name="withClasses" checked> نسخ الفصول وأسماء ${T('students')} (دون الدرجات)</label>`:''}
  </div>${src?'':'<div id="nfRos" class="mt2"></div>'}<p class="err" id="nfErr" role="alert"></p><div class="row mt"><button class="btn primary" type="submit">إنشاء التحليل</button><button class="btn" type="button" onclick="dialog.close()">إلغاء</button></div></form>`)
@@ -1025,7 +1025,7 @@ function copyDialog(id){const src=S.exams.find(x=>x.id===id);if(!src)return
  <label id="cpGrade">الصف</label>
  <label>الفترة التقويمية<select name="period">${pers.map(p=>`<option ${p===per?'selected':''}>${esc(p)}</option>`).join('')}</select></label>
  <label>العام الدراسي<input name="year" maxlength="20" value="${esc(src.year||st.year||'')}" placeholder="مثل: 1448هـ"></label>
- <label>الفصل الدراسي<select name="term"><option value="">—</option>${termOpts(src.term||st.term).map(t=>`<option ${(src.term||st.term)===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>الفصل الدراسي<select name="term"><option value="">—</option>${termOpts(src.term||st.term).map(t=>`<option ${(src.term||st.term)===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
  <label class="qOnly">الدرجة الكلية للاختبار<input name="total" inputmode="decimal" value="${esc(nf(src.mode==='quick'?+src.total:itemsSum(src))||20)}"></label>
  <label class="dOnly">معيار إتقان المهارة (%)<input name="limit" inputmode="numeric" value="${D?src.limit:st.mastery||80}"></label>
  <label class="dOnly">حد التعزيز (%)<input name="reinforce" inputmode="numeric" value="${D?src.reinforce:st.reinforce||60}"></label></div>
@@ -1067,7 +1067,7 @@ function pSetup(){
  ${(L=>L.length?note(L.join('<br>'),'warn')+'<div class="mt2"></div>':'')(iss.filter(x=>!Q||!x.includes('أي فصل')))}
  ${Q?'<!--cls-->':''}<section class="card${Q?' mt':''}" data-tour="exam">${Q?`<details class="exd" ${totalOf(e)>0?'':'open'}><summary>تعديل بيانات الاختبار</summary>`:'<h2>١. بيانات الاختبار</h2>'}<div class="fields">
  <label class="subjL">المادة${subjField(e.subject,'e-subject')}</label>${fld('grade','الصف',e.grade)}<label>الفترة التقويمية<select data-k="e-period" onchange="setEx('period',this.value)">${periodOpts(e.period)}</select></label>${fld('year','العام الدراسي',e.year,e.year?'readonly class="fixd" tabindex="-1"':'')}
- <label>الفصل الدراسي<select data-k="e-term" onchange="setEx('term',this.value)"><option value="">—</option>${termOpts(e.term).map(t=>`<option ${e.term===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ <label>الفصل الدراسي<select data-k="e-term" onchange="setEx('term',this.value)"><option value="">—</option>${termOpts(e.term).map(t=>`<option ${e.term===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
  ${Q?fld('total','الدرجة الكلية للاختبار',nf(+e.total),'inputmode="decimal"'):`${fld('limit','معيار إتقان المهارة (%)',e.limit,'inputmode="numeric"')}${fld('reinforce','حد التعزيز (%)',e.reinforce,'inputmode="numeric"')}`}
  </div>${Q?'':`<div class="legend mt2" id="lvLegend">${legendHTML(e)}</div>`}${Q?'</details>':''}</section>
  ${Q?'':`<section class="card mt" data-tour="skills"><div class="hd"><div><h2>٢. المهارات التي يقيسها الاختبار</h2><p>كل مهارة في سطر. يمكن تعديل الاسم مباشرة.</p></div></div><div id="skBox">${skTableHTML(e)}</div>
@@ -2475,7 +2475,7 @@ const yrCells=e=>[['العام الدراسي',e.year],['الفصل الدراس
 const exPhrase=p=>/^(ال)?اختبار/.test(p)?p:'اختبار '+p
 const rTitle=(t,e,sep)=>e&&e.period?(sep?t+sep+exPhrase(e.period):t.replace(/\s*في الاختبار$/,'')+' في '+exPhrase(e.period)):t
 function rHeader(title,demo){const st=S.settings,logo=st.moeLogo||MOE_LOGO
- return `<div class="rh"><div class="lg">${logo?`<img src="${esc(logo)}" alt="شعار وزارة التعليم">`:''}</div><div class="mid">${st.school?`<div class="sch">${esc(st.school)}</div>`:''}<div class="rt1">${title}</div></div>
+ return `<div class="rh"><div class="lg">${logo?`<img src="${esc(logo)}" alt="شعار وزارة التعليم">`:''}</div><div class="mid">${st.school?`<div class="sch">${esc(st.school)}</div>`:''}<div class="rt1">${esc(title)}</div></div>
  <div class="gov"><div>المملكة العربية السعودية</div><div class="moe">وزارة التعليم</div>${st.edu?`<div class="adm">${esc(st.edu)}</div>`:''}${st.schoolLogo?`<div class="slg"><img src="${esc(st.schoolLogo)}" alt="شعار المدرسة"></div>`:''}${demo?'<span class="demoL">نموذج توضيحي</span>':''}</div></div>`}
 const rInfo=cells=>`<div class="info${cells.length===9?' c3':cells.length===10?' c5':''}">${cells.map(([l,v])=>`<div><b>${l}</b><span>${esc(v===''||v==null?'—':v)}</span></div>`).join('')}</div>`
 function rFoot(demo,before=''){const st=S.settings
@@ -2627,7 +2627,7 @@ function pSettings(){const st=S.settings,f=(k,l,ph='')=>`<label>${l}<input data-
  ${pickF('edu','الإدارة العامة للتعليم',EDUS)}${pickF('school','اسم المدرسة',SCHOOLS)}${f('teacher','اسم المعلم أو المعلمة')}${f('principal','اسم مدير أو مديرة المدرسة')}
  <label>نوع المدرسة<select data-k="st-gender" onchange="setSt('gender',this.value)"><option value="f" ${st.gender!=='m'?'selected':''}>بنات</option><option value="m" ${st.gender==='m'?'selected':''}>بنين</option></select></label>
  ${pickF('year','العام الدراسي الافتراضي',YEARS)}
- <label>الفصل الدراسي الافتراضي<select onchange="setSt('term',this.value)"><option value="">—</option>${termOpts(st.term).map(t=>`<option ${st.term===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
+ <label>الفصل الدراسي الافتراضي<select onchange="setSt('term',this.value)"><option value="">—</option>${termOpts(st.term).map(t=>`<option ${st.term===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label></div>
  </section>
  <section class="card mt"><h2>حد الإتقان</h2><div class="fields"><label>النسبة المقترحة للاختبارات الجديدة (%)<input inputmode="decimal" value="${+st.cutPct>0?nf(+st.cutPct):''}" placeholder="تُسأل عنها المعلمة" onchange="setCutPct(this.value)"></label>${st.adv?`<label>معيار إتقان المهارة (%)<input inputmode="numeric" value="${st.mastery}" onchange="setSt('mastery',this.value)"></label>`:''}${st.adv?`<label>حد التعزيز (%)<input inputmode="numeric" value="${st.reinforce}" onchange="setSt('reinforce',this.value)"></label>`:''}</div><p class="hint mt2">تُحفظ من آخر اختيار، ويمكن تغييرها لكل اختبار من صفحة «المهارات». وليس لها علاقة بدرجة النجاح.</p><label class="check mt2"><input type="checkbox" ${st.adv?'checked':''} onchange="setSt('adv',this.checked);rerender()"> إظهار ورقة الاختبار وربط الأسئلة بالمهارات (متقدم) <span class="hint">من صفحة النتائج</span></label></section>
  ${actionsHTML()}
@@ -3391,7 +3391,7 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-0225'
+const MIYAR_VERSION='2026.12.28-0235'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4?v=3',poster:'video/miyar-intro-poster.jpg?v=3',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
