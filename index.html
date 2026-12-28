@@ -344,10 +344,10 @@ footer.foot{padding:22px 0 30px;color:var(--muted);font-size:.85rem}
 .fp-vid .cp b{font-size:1.12rem;font-weight:600}.fp-vid .cp span{font-size:.86rem;opacity:.92}
 .fp-pill{display:none}
 .fp-vid:focus-visible,.fp-pill:focus-visible{outline:3px solid var(--petrol);outline-offset:3px}
-dialog.vdlg{width:min(980px,96vw);padding:0;background:#0E2530;color:#fff;overflow:hidden}
+dialog.vdlg{width:min(980px,94vw,calc((100dvh - 110px)*16/9));padding:0;background:none;border:0;box-shadow:none;color:#fff;overflow:visible}.vx{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 0 10px;padding:0;border:0;border-radius:50%;background:#fff;color:#13303A;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.22)}.vx:focus-visible{outline:3px solid #7B61C9;outline-offset:2px}
 dialog.vdlg .hd{padding:10px 12px 10px 20px;margin:0}dialog.vdlg .hd h2{color:#fff}dialog.vdlg .iconbtn{color:#fff}
-dialog.vdlg video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.vwrap{position:relative}.vload{position:absolute;inset:0;width:100%;border:0;background:rgba(14,37,48,.55);color:#fff;font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}.vload[hidden]{display:none}.vload i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:vspin .9s linear infinite;display:flex;align-items:center;justify-content:center}.vload.tap i{width:68px;height:68px;border:0;background:#fff;color:var(--petrol);animation:none;padding-left:4px}@keyframes vspin{to{transform:rotate(1turn)}}
+dialog.vdlg video{display:block;width:100%;aspect-ratio:16/9;background:#E3EEF8;object-fit:cover}dialog.vdlg video:fullscreen{object-fit:contain;background:#000}
+.vwrap{position:relative;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,50,.35)}dialog.vdlg .verr{background:#0E2530;border-radius:16px}.vload{position:absolute;inset:0;width:100%;border:0;background:rgba(14,37,48,.55);color:#fff;font:inherit;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer}.vload[hidden]{display:none}.vload i{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:vspin .9s linear infinite;display:flex;align-items:center;justify-content:center}.vload.tap i{width:68px;height:68px;border:0;background:#fff;color:var(--petrol);animation:none;padding-left:4px}@keyframes vspin{to{transform:rotate(1turn)}}
 dialog.vdlg .verr{padding:48px 24px;text-align:center;color:#fff;line-height:1.8}
 @media (prefers-reduced-motion:reduce){.fp-vid .pl{transition:none}}
 .fp-cards{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:-118px 28px 0}
@@ -3422,7 +3422,7 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-1510'
+const MIYAR_VERSION='2026.12.28-1515'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4?v=3',poster:'video/miyar-intro-poster.jpg?v=3',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
@@ -3431,13 +3431,13 @@ function checkVideo(){if(VID.hide||VID.ok||!/^https?:$/.test(location.protocol)|
  fetch(VID.src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok&&/video\//.test(r.headers.get('content-type')||'')){VID.ok=true;if(page()==='home')render()}}).catch(()=>{})}
 /* لمسة واحدة تكفي: تُعرض طبقة تحميل فوق الفيديو حتى يبدأ فعلًا، فلا توقفه لمسة ثانية أثناء التحميل، ولا تظهر أزرار التحكم قبل بدئه */
 function playIntro(){if(!VID.ok)return;dialog.classList.remove('wide');dialog.classList.add('vdlg')
- dialog.innerHTML=`<div class="hd"><h2 id="dlgT">تعرّفي على مِعيار</h2><button class="iconbtn" aria-label="إغلاق الفيديو" onclick="dialog.close()">${ico('x',22)}</button></div><div class="vwrap"><video playsinline webkit-playsinline preload="auto" poster="${VID.poster}" aria-labelledby="dlgT"></video><button type="button" class="vload"><i aria-hidden="true"></i><span role="status">جارٍ تحميل الفيديو…</span></button></div>`
+ dialog.innerHTML=`<button type="button" class="vx" aria-label="إغلاق الفيديو" onclick="dialog.close()">${ico('x',20)}</button><div class="vwrap"><video playsinline webkit-playsinline preload="auto" poster="${VID.poster}" aria-label="تعرّفي على مِعيار"></video><button type="button" class="vload"><i aria-hidden="true"></i><span role="status">جارٍ تحميل الفيديو…</span></button></div>`
  const v=dialog.querySelector('video'),L=dialog.querySelector('.vload'),tx=L.querySelector('span');let on=false,n=0
  const tap=()=>{if(on)return;L.classList.add('tap');L.querySelector('i').innerHTML=PLAYI(30);tx.textContent='اضغطي للتشغيل'}
  const go=()=>{L.classList.remove('tap');L.querySelector('i').innerHTML='';tx.textContent='جارٍ تحميل الفيديو…';const p=v.play();if(p)p.catch(err=>{if(on||!v.isConnected)return;if(err&&err.name==='AbortError'&&n++<3)return setTimeout(()=>{if(!on&&v.isConnected)go()},250);tap()})}
  v.addEventListener('playing',()=>{on=true;L.hidden=true;v.controls=true},{once:true})
  v.addEventListener('error',()=>{if(!v.isConnected||!v.getAttribute('src'))return;const d=document.createElement('div');d.className='verr';d.textContent='تعذّر تشغيل الفيديو الآن. تأكّدي من الاتصال بالإنترنت ثم حاولي مرة أخرى.';dialog.querySelector('.vwrap').replaceWith(d)})
- L.onclick=go;v.src=VID.src;if(!dialog.open)dialog.showModal();go()
+ dialog.onclick=ev=>{if(ev.target===dialog&&dialog.classList.contains('vdlg'))dialog.close()};L.onclick=go;v.src=VID.src;if(!dialog.open)dialog.showModal();go()
  setTimeout(()=>{if(!on&&v.isConnected&&!L.classList.contains('tap'))tx.textContent='الاتصال بطيء، ما زال الفيديو يُحمَّل…'},9000)}
 dialog.addEventListener('close',()=>{const v=dialog.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.querySelectorAll('source').forEach(x=>x.remove());v.load()}dialog.classList.remove('vdlg')})
 addEventListener('online',checkVideo)
