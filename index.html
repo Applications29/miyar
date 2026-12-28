@@ -3433,7 +3433,7 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-1630'
+const MIYAR_VERSION='2026.12.28-1645',MIYAR_NEWS='تنبيه أوضح عند كتابة درجة أكبر من الدرجة الكلية، ودقة أعلى في حساب النسب.'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4?v=4',poster:'video/miyar-intro-poster.jpg?v=4',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
@@ -3455,29 +3455,36 @@ addEventListener('online',checkVideo)
 /* ============ جرس الإشعارات: يظهر عليه رقم عند صدور نسخة أحدث ============ */
 /* يقرأ رقم الإصدار من ملف صغير في الموقع نفسه، ولا يُرسل أي بيانات */
 const BELL='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 5.5 2.2 7 2.2 7H3.8S6 14.5 6 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',verNum=v=>+String(v||'').replace(/\D/g,'')
-let UPD=null,UPAT=0
-function bellDraw(){const b=$('#bellBtn');if(!b)return;b.classList.toggle('has',!!UPD);b.innerHTML=BELL+(UPD?'<span class="bdg">1</span>':'');b.setAttribute('aria-label',UPD?'الإشعارات: يوجد تحديث جديد':'الإشعارات: لا جديد')}
-async function updCheck(force){if(UPD||!/^https?:$/.test(location.protocol)||navigator.onLine===false||!force&&Date.now()-UPAT<6e5)return;UPAT=Date.now()
+let UPD=null,UPAT=0,NEWV=false
+/* البرنامج يتحدّث وحده عند الفتح، فتبقى علامة الجرس حتى تقرأ المعلمة الجديد. من تفتحه أول مرة لا يظهر لها شيء */
+const SEENK=RSK.replace('resume','seen')
+const seenSet=v=>{try{localStorage.setItem(SEENK,v)}catch{}}
+function bellNews(){let v=null;try{v=localStorage.getItem(SEENK)}catch{return}
+ if(v===null&&!S.exams.length)return seenSet(MIYAR_VERSION)
+ NEWV=verNum(v)<verNum(MIYAR_VERSION);bellDraw()}
+function bellDraw(){const b=$('#bellBtn');if(!b)return;const on=!!UPD||NEWV;b.classList.toggle('has',on);b.innerHTML=BELL+(on?'<span class="bdg">1</span>':'');b.setAttribute('aria-label',on?'الإشعارات: يوجد تحديث جديد':'الإشعارات: لا جديد')}
+async function updCheck(force){if(UPD||!/^https?:$/.test(location.protocol)||navigator.onLine===false||!force&&Date.now()-UPAT<6e4)return;UPAT=Date.now()
  try{const r=await fetch('sw.js?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const t=await r.text(),v=(t.match(/miyar-(\d{4}\.\d{2}\.\d{2}-\d{4})/)||[])[1];if(!v||verNum(v)<=verNum(MIYAR_VERSION))return
   UPD={v,news:((t.match(/^\/\/ NEWS: (.+)$/m)||[])[1]||'').slice(0,200)};bellDraw()}catch{}}
 function bellClose(){const x=$('#bellBox');if(x)x.remove();const b=$('#bellBtn');if(b)b.setAttribute('aria-expanded','false')}
-async function bellToggle(){if($('#bellBox'))return bellClose();if(!UPD)await updCheck(true);if($('#bellBox'))return;const b=$('#bellBtn'),x=document.createElement('div');x.id='bellBox';x.className='bellbox noPrint';x.setAttribute('role','region');x.setAttribute('aria-label','الإشعارات')
- x.innerHTML=UPD?`<b>يوجد تحديث جديد لمِعيار</b>${UPD.news?`<p>${esc(UPD.news)}</p>`:''}<p>لا يؤثر التحديث في الأسماء والدرجات المحفوظة.</p><button type="button" class="btn primary" id="updGo">تحديث الآن</button>`:`<b>لا توجد إشعارات جديدة</b><p>${navigator.onLine===false?'لا يوجد اتصال بالإنترنت للتحقق من التحديثات.':'أنتِ على أحدث نسخة من مِعيار.'}</p><small>الإصدار ${MIYAR_VERSION}</small>`
+async function bellToggle(){if($('#bellBox'))return bellClose();if(!UPD&&!NEWV)await updCheck(true);if($('#bellBox'))return;const b=$('#bellBtn'),x=document.createElement('div');x.id='bellBox';x.className='bellbox noPrint';x.setAttribute('role','region');x.setAttribute('aria-label','الإشعارات')
+ x.innerHTML=UPD?`<b>يوجد تحديث جديد لمِعيار</b>${UPD.news?`<p>${esc(UPD.news)}</p>`:''}<p>لا يؤثر التحديث في الأسماء والدرجات المحفوظة.</p><button type="button" class="btn primary" id="updGo">تحديث الآن</button>`:NEWV?`<b>يوجد تحديث جديد لمِعيار</b><p>${esc(MIYAR_NEWS)}</p><p>وصلكِ التحديث تلقائيًا، وبياناتكِ المحفوظة كما هي.</p><small>الإصدار ${MIYAR_VERSION}</small>`:`<b>لا توجد إشعارات جديدة</b><p>${navigator.onLine===false?'لا يوجد اتصال بالإنترنت للتحقق من التحديثات.':'أنتِ على أحدث نسخة من مِعيار.'}</p><small>الإصدار ${MIYAR_VERSION}</small>`
+ if(!UPD&&NEWV){NEWV=false;seenSet(MIYAR_VERSION);bellDraw()}
  document.body.appendChild(x);const q=b.getBoundingClientRect(),w=x.offsetWidth;x.style.top=Math.round(q.bottom+8)+'px';x.style.left=Math.round(Math.max(12,Math.min(innerWidth-w-12,q.left+q.width/2-w/2)))+'px';b.setAttribute('aria-expanded','true');const g=$('#updGo');if(g){g.onclick=()=>updGo(g);g.focus()}}
 async function updGo(g){g.disabled=true;g.textContent='جارٍ التحديث…'
  try{clearTimeout(saveTimer);await persist()
   const u=location.pathname,res=await fetch(u,{cache:'reload'}),t=await res.text(),v=(t.match(/MIYAR_VERSION='([^']+)'/)||[])[1];if(!res.ok||verNum(v)<=verNum(MIYAR_VERSION))throw 0
   try{const k=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(k)await k.update()}catch{}
-  try{sessionStorage.setItem('miyar-upd','1')}catch{}location.reload()}
+  seenSet(v);try{sessionStorage.setItem('miyar-upd','1')}catch{}location.reload()}
  catch{g.disabled=false;g.textContent='تحديث الآن';toast('لم يكتمل التحديث. تأكّدي من الإنترنت، ثم حاولي بعد دقائق.')}}
-document.addEventListener('click',ev=>{if($('#bellBox')&&!ev.target.closest('#bellBox,#bellBtn'))bellClose()});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#bellBox')){bellClose();$('#bellBtn').focus()}})
+document.addEventListener('click',ev=>{if($('#bellBox')&&ev.target.isConnected&&!ev.target.closest('#bellBox,#bellBtn'))bellClose()});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#bellBox')){bellClose();$('#bellBtn').focus()}})
 addEventListener('hashchange',bellClose);addEventListener('resize',bellClose);addEventListener('scroll',bellClose,{passive:true})
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});addEventListener('online',()=>updCheck(true));setInterval(()=>{if(!document.hidden)updCheck()},18e5)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});addEventListener('online',()=>updCheck(true));setInterval(()=>{if(!document.hidden)updCheck()},3e5)
 function bellInit(){bellDraw();try{if(sessionStorage.getItem('miyar-upd')){sessionStorage.removeItem('miyar-upd');setTimeout(()=>toast('تم تحديث مِعيار إلى أحدث نسخة'),600)}}catch{}setTimeout(()=>updCheck(true),1500)}
 function webInstall(){if(!/^https?:$/.test(location.protocol))return
  const add=(rel,href,extra)=>{const l=document.createElement('link');l.rel=rel;l.href=href;if(extra)Object.assign(l,extra);document.head.appendChild(l)}
  add('manifest','manifest.webmanifest');add('apple-touch-icon','icons/apple-touch-icon.png');add('icon','icons/icon-192.png',{type:'image/png'})
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 ;(async()=>{webInstall();checkVideo();bellInit();setTimeout(voiceInit,0);$('#brand').innerHTML=mark()+'<div><b>مِعيار</b></div>';$('#helpBtn').innerHTML=ico('book',20)+'<span>دليل الاستخدام</span>';$('#menuBtn').innerHTML=ico('menu',24)
- await load();await loadUndo();await loadPre();await rosLoadPre();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}saveOK=storeMode!=='mem';S.notes=S.notes||{};setSaved();render()})()
+ await load();await loadUndo();await loadPre();await rosLoadPre();try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch{}saveOK=storeMode!=='mem';S.notes=S.notes||{};setSaved();render();bellNews()})()
 </script></body></html>
