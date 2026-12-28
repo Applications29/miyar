@@ -2516,7 +2516,7 @@ function rDonut(G){if(!G.n)return '<p class="rnote">لا توجد درجات م�
  <div class="dleg">${GR.map((g,i)=>`<span><i style="--c:${GC[i]}"></i>${g.k} ${pf(G.pc[i])}</span>`).join('')}</div></div>`}
 const rBars=G=>{const mx=Math.max(1,...G.c);return `<div class="rbars">${GR.map((g,i)=>`<div class="rbar"><span>${g.k}</span><span class="trk"><span style="--c:${GC[i]};width:${G.c[i]*100/mx}%"></span></span><b>${G.c[i]}</b></div>`).join('')}</div>`}
 const bx=(t,inner,pad)=>`<div class="bx"><h4>${t}</h4>${pad?`<div class="bdy">${inner}</div>`:inner}</div>`
-const keyTable=()=>`<table class="rtb"><tbody>${GR.map((g,i)=>`<tr><td class="gc" style="${gvars(i)};width:42%">${g.k}</td><td>${g.r}</td></tr>`).join('')}</tbody></table><p class="rnote">«ضعيف»: أقل من 50%، ويقابله «راسب» في الدرجة النهائية للمادة.</p>`
+const keyTable=()=>`<table class="rtb"><tbody>${GR.map((g,i)=>`<tr><td class="gc" style="${gvars(i)};width:42%">${g.k}</td><td>${g.r}</td></tr>`).join('')}</tbody></table>`
 const indTable=G=>`<table class="rtb"><tbody>${[['متوسط النسبة',pf(G.mean)],['الدرجات المرصودة',G.n],[T('absentP'),G.abs],[T('notRecP'),G.none]].map(([a,b])=>`<tr><td style="background:#F3F7FA;font-weight:700;width:58%">${a}</td><td><b>${b}</b></td></tr>`).join('')}</tbody></table>`
 const countTable=G=>`<table class="rtb"><tbody>${GR.map((g,i)=>`<tr><td class="gc" style="${gvars(i)};width:55%">${g.k}</td><td><b>${G.c[i]}</b></td></tr>`).join('')}<tr><td style="background:#EAF3F6;font-weight:800">المجموع الكلي</td><td><b>${G.n}</b></td></tr></tbody></table>`
 const pctTable=G=>`<table class="rtb"><tbody>${GR.map((g,i)=>`<tr><td class="gc" style="${gvars(i)};width:55%">${g.k}</td><td><b>${pf(G.pc[i])}</b></td></tr>`).join('')}<tr><td style="background:#EAF3F6;font-weight:800">النسبة الكلية</td><td><b>${G.n?'100%':'—'}</b></td></tr></tbody></table>`
@@ -3433,7 +3433,7 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-1620'
+const MIYAR_VERSION='2026.12.28-1630'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4?v=4',poster:'video/miyar-intro-poster.jpg?v=4',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
