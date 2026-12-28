@@ -1656,7 +1656,10 @@ async function pdfFont(D,fd){fd=D.deref(fd)||{};const base=(D.deref(fd.BaseFont)
   if(Array.isArray(dif)){let c=0;dif.forEach(x=>{x=D.deref(x);if(typeof x==='number')c=x;else if(x&&x.name){F.diff.set(c++,x.name)}})}}
  const gname=n=>{let m=n.match(/^uni((?:[0-9A-Fa-f]{4})+)/);if(m)return m[1].match(/.{4}/g).map(h=>String.fromCharCode(parseInt(h,16))).join('');m=n.match(/^u([0-9A-Fa-f]{4,6})$/);if(m)return String.fromCodePoint(parseInt(m[1],16));if(n.length===1)return n
   const S={space:' ',period:'.',comma:',',hyphen:'-',colon:':',slash:'/',zero:'0',one:'1',two:'2',three:'3',four:'4',five:'5',six:'6',seven:'7',eight:'8',nine:'9',parenleft:'(',parenright:')',underscore:'_'};return S[n]||''}
- F.uni=c=>{if(F.map.has(c)){const u=F.map.get(c);if(u&&!/^[\u0000-\u001F]$/.test(u))return u}
+ /* الطباعة من آيباد وآيفون تكتب جدول حروف خاطئًا للفراغ والأرقام (الفراغ «7» أو «/»، والأرقام حروفًا).
+    إذا اتفق الخط المضمَّن مع ترتيب Arial المعروف على رمز لاتيني وخالفهما الجدول، يُعتمد الخط */
+ const fix=c=>{if(!F.two||c2g||!/arial/i.test(base))return '';const o=gmap.get(c)||F.fam&&F.fam.get(c),k=c>=3&&c<=97?String.fromCharCode(c+29):'';return k&&o===k?k:''}
+ F.uni=c=>{if(F.map.has(c)){const k=fix(c);if(k)return k;const u=F.map.get(c);if(u&&!/^[\u0000-\u001F]$/.test(u))return u}
   if(F.two){const g=c2g&&c*2+1<c2g.length?c2g[c*2]<<8|c2g[c*2+1]:c;let u=gmap.get(g)||F.fam&&F.fam.get(g)||'';if(!u&&/arial/i.test(base))u=pArial(g);if(!u&&g===3)u=' ';if(!u){F.miss++;u='\uFFFD'}return u}
   if(F.diff&&F.diff.has(c)){const u=gname(F.diff.get(c));if(u)return u}
   return c<32?' ':pWin.decode(new Uint8Array([c]))}
@@ -1707,14 +1710,14 @@ function pVis(u,rev){if(!rev||!u.some(x=>pRTL.test(x)))return u.join('')
  return o.join('')}
 const pNorm=s=>s.replace(/[\uFBFC\uFBFD]/g,'\u0649').replace(/[\uFBFE\uFBFF]/g,'\u064A').normalize('NFKC').replace(/\u06CC/g,'\u064A').replace(/[\u06BE\u06C1]/g,'\u0647').replace(/\u06A9/g,'\u0643').replace(/[\u064B-\u0652\u0670]/g,'').replace(/\uFFFD/g,'؟').replace(/\s+/g,' ').trim()
 function pdfLines(items,rev){const L=[]
- ;[...items].sort((a,b)=>b.y-a.y).forEach(it=>{const l=L.find(l=>Math.abs(l.y-it.y)<=Math.max(1.5,Math.min(l.h,it.h)*.45));if(l){l.it.push(it);l.h=Math.max(l.h,it.h)}else L.push({y:it.y,h:it.h,it:[it]})})
+ ;items.filter(it=>it.u.some(x=>x.trim())).sort((a,b)=>b.y-a.y).forEach(it=>{const l=L.find(l=>Math.abs(l.y-it.y)<=Math.max(1.5,Math.min(l.h,it.h)*.45));if(l){l.it.push(it);l.h=Math.max(l.h,it.h)}else L.push({y:it.y,h:it.h,it:[it]})})
  return L.map(l=>{l.it.sort((a,b)=>a.x0-b.x0);const cells=[];let c=null
   l.it.forEach(it=>{const gap=c?it.x0-c.x1:0;if(!c||gap>Math.max(l.h*.9,5)){c={u:[],x0:it.x0,x1:it.x1};cells.push(c)}else if(gap>l.h*.16&&c.u[c.u.length-1]!==' '&&it.u[0]!==' ')c.u.push(' ');c.u.push(...it.u);c.x1=Math.max(c.x1,it.x1)})
   const cs=cells.map(c=>({t:pNorm(pVis(c.u,rev)).slice(0,200),x0:c.x0,x1:c.x1})).filter(c=>c.t)
   if(cs.some(c=>pRTL.test(c.t)))cs.reverse()
   return {y:l.y,h:l.h,cells:cs}}).filter(l=>l.cells.length)}
 /* الكشف: سطر العناوين، ثم صف لكل اسم مرتبًا بالفصل */
-const pLab=t=>normName(t).replace(/[:：]/g,'').replace(/\s+/g,' ').trim()
+const pLab=t=>{const v=normName(t).replace(/[:：]/g,'').replace(/\s+/g,' ').trim(),j=v.replace(/ /g,'');return /^(الصف|الفصل|الشعبه|الشعبة)$/.test(j)?j:v}
 function pdfMeta(lines){let cls='',grade=''
  lines.forEach(l=>l.cells.forEach((c,i)=>{const t=normName(c.t),lab=pLab(c.t),nx=()=>{for(let k=i+1;k<l.cells.length;k++){const v=pLab(l.cells[k].t);if(v)return v}return ''}
   let m=t.match(/^(?:الفصل|الشعبه|الشعبة|فصل)\s*[:：]\s*(.+)$/);if(!cls&&(m||/^(الفصل|الشعبه|الشعبة)$/.test(lab))){const v=m?pLab(m[1]):nx();if(v&&!/دراس|^ال(اول|ثاني)/.test(v))cls=v}
@@ -1722,25 +1725,38 @@ function pdfMeta(lines){let cls='',grade=''
  if(!cls||!grade)lines.forEach(l=>{const t=normName(l.cells.map(c=>c.t).join('  '))
   if(!cls){const m=t.match(/(?:^|\s)(?:الفصل|الشعبه|الشعبة)\s*[:：]\s*([^\s:،,]+)/);if(m&&!/دراس/.test(m[1]))cls=pLab(m[1])}
   if(!grade){const m=t.match(/(?:^|\s)الصف\s*[:：]\s*(.+?)(?=\s+[^\s:]+\s*[:：]|\s{2,}|$)/);if(m&&!/^\d+$/.test(m[1]))grade=pLab(m[1])}})
+ grade=grade.replace(/\s+(الفصل|الشعبه|الشعبة|القسم|العام|الماده|المادة)(\s.*)?$/,'')
  return {cls,grade}}
+/* كشف بلا سطر عناوين: أسطر فيها اسم من ثلاث كلمات فأكثر وفي العمود نفسه. خمسة أسماء على الأقل، وتُراجَع قبل الحفظ */
+const PNOT=/(وزاره|وزارة|المملكه|المملكة|مدرس|الاداره|الادارة|اداره|ادارة|تعليم|كشف|اسماء|بيان|قائم|الصف|الفصل|الماده|المادة|الفتره|الفترة|العام|الدراسي|الابتدائي|المتوسط|تاريخ|توقيع|معلم|مدير|المجموع|صفحه|صفحة)/
+function pdfBare(pages){const G=new Map();let last={cls:'',grade:''};const C=[]
+ pages.forEach((lines,pi)=>{const m=pdfMeta(lines),pm={cls:m.cls||last.cls,grade:m.grade||last.grade};last=pm
+  lines.forEach(l=>{let b=null;l.cells.forEach(c=>{const t=c.t.replace(/^[\d٠-٩]{1,3}\s*[.\-–)]?\s*/,'').replace(/\s*[.\-–(]?\s*[\d٠-٩]{1,3}$/,'').trim(),w=t.split(' ');if(w.length>=3&&w.length<=9&&/^[\u0621-\u064A\u0640 ]+$/.test(t)&&!PNOT.test(normName(t))&&(!b||w.length>b.n))b={t,n:w.length,a:c.x0,z:c.x1}});if(b)C.push({...b,pi,pm})})})
+ if(C.length<5)return []
+ const md=k=>C.map(c=>c[k]).sort((a,b)=>a-b)[C.length>>1],a0=md('a'),z0=md('z'),K=C.filter(c=>Math.min(c.z,z0)-Math.max(c.a,a0)>=(z0-a0)*.5);if(K.length<5||K.length<C.length*.7)return []
+ K.forEach(c=>{const k=c.pm.grade+'|'+c.pm.cls;if(!G.has(k))G.set(k,{cls:c.pm.cls,grade:c.pm.grade,labels:['اسم الطالب'],ni:0,si:-1,rows:[],pages:new Set()});const g=G.get(k);g.rows.push({r:[c.t],p:c.pi+1});g.pages.add(c.pi+1)})
+ return [...G.values()]}
 function pdfSheet(pages){
- const nameLike=t=>/[\u0600-\u06FF]{2,}/.test(t)&&!/report\s*id/i.test(t),groups=[],G=new Map();let cols=null,last={cls:'',grade:''},bad=0
- pages.forEach((lines,pi)=>{const hi=lines.findIndex(l=>l.cells.some(c=>{const h=normH(c.t);return H_NAME.test(h)&&!H_NOTSTU.test(h)}))
+ const nameLike=t=>/[\u0600-\u06FF]{2,}/.test(t)&&!/report\s*id/i.test(t),groups=[],G=new Map(),isH=(c,l)=>{const h=normH(c.t);return !H_NOTSTU.test(h)&&(H_NAME.test(h)||l.cells.length>1&&/^((ال)?اسماء( .*)?|(ال)?(طالبه|طالب|طالبات|طلاب))$/.test(h))};let cols=null,last={cls:'',grade:''},bad=0
+ pages.forEach((lines,pi)=>{const hi=lines.findIndex(l=>l.cells.some(c=>isH(c,l)))
   const meta=pdfMeta(hi>=0?lines.slice(0,hi):lines.filter(l=>!l.cells.some(c=>/^[0-9٠-٩]{1,4}$/.test(c.t)))),pm={cls:meta.cls||last.cls,grade:meta.grade||last.grade};last=pm
-  if(hi>=0){const hc=lines[hi].cells;cols={labels:hc.map(c=>c.t),cells:hc}}
+  if(hi>=0){const hc=lines[hi].cells;cols={labels:hc.map(c=>c.t),cells:hc,ni:hc.findIndex(c=>isH(c,lines[hi]))}}
   if(!cols)return
   /* الأعمدة من مواقع البيانات نفسها (الأسماء تُحاذى يمينًا وقد تتجاوز عرض عنوانها)، ثم يُربط كل عمود بأقرب عنوان */
-  const ni=cols.labels.findIndex(t=>H_NAME.test(normH(t))),body=(hi>=0?lines.slice(hi+1):lines),rows=[],H=cols.cells
+  const ni=cols.ni,body=(hi>=0?lines.slice(hi+1):lines),rows=[],H=cols.cells
   const cl=[];body.filter(l=>l.cells.some(c=>/[\u0600-\u06FF]{2,}/.test(c.t))).flatMap(l=>l.cells.map(c=>[c.x0,c.x1])).sort((a,b)=>a[0]-b[0]).forEach(([a,b])=>{const k=cl[cl.length-1];if(k&&a<k[1]-.5)k[1]=Math.max(k[1],b);else cl.push([a,b])})
   const near=(a,b)=>{let best=-1,bo=0;H.forEach((h,i)=>{const o=Math.min(b,h.x1)-Math.max(a,h.x0);if(o>bo){bo=o;best=i}});if(best<0){let d=1e9;H.forEach((h,i)=>{const dd=Math.abs((a+b)/2-(h.x0+h.x1)/2);if(dd<d){d=dd;best=i}})}return best}
-  const hm=cl.map(([a,b])=>near(a,b)),colOf=c=>{const m=(c.x0+c.x1)/2,k=cl.findIndex(([a,b])=>m>=a-1&&m<=b+1);return k>=0?hm[k]:near(c.x0,c.x1)}
+  const hm=cl.map(([a,b])=>near(a,b))
+  if(cl.length&&!hm.includes(ni)){const wc=cl.map(([a,b])=>sum(body.flatMap(l=>l.cells.filter(c=>c.x0>=a-1&&c.x1<=b+1&&!/[:：]/.test(c.t)).map(c=>(c.t.match(/[\u0600-\u06FF]{2,}/g)||[]).length)))),k=wc.indexOf(Math.max(...wc));if(wc[k]>0)hm[k]=ni}
+  const colOf=c=>{const m=(c.x0+c.x1)/2,k=cl.findIndex(([a,b])=>m>=a-1&&m<=b+1);return k>=0?hm[k]:near(c.x0,c.x1)}
   body.forEach(l=>{const r=cols.labels.map(()=>'');l.cells.forEach(c=>{const k=colOf(c);if(k>=0)r[k]=r[k]?r[k]+' '+c.t:c.t});if(normH(r[ni])===normH(cols.labels[ni]))return;rows.push({y:l.y,r})})
   const gaps=rows.slice(1).map((x,k)=>rows[k].y-x.y).filter(g=>g>0).sort((a,b)=>a-b),pitch=gaps.length>=3?gaps[gaps.length>>1]:0,M=[]
   rows.forEach(x=>{const p=M[M.length-1];if(p&&pitch&&p.y-x.y<pitch*.7&&(!x.r[ni]||!p.r[ni]||!x.r.some((v,k)=>k!==ni&&v&&p.r[k]))){x.r.forEach((v,k)=>{if(v)p.r[k]=p.r[k]?p.r[k]+' '+v:v});p.y=x.y}else M.push({y:x.y,r:[...x.r]})})
   const key=pm.grade+'|'+pm.cls;let g=G.get(key);if(!g){g={cls:pm.cls,grade:pm.grade,labels:cols.labels,ni,rows:[],pages:new Set()};G.set(key,g);groups.push(g)}
-  M.forEach(x=>{const nm=x.r[ni]||'';if(!nameLike(nm))return;if(nm.includes('؟'))bad++;g.rows.push({r:x.r,p:pi+1});g.pages.add(pi+1)})})
+  M.forEach(x=>{const nm=x.r[ni]||'';if(!nameLike(nm)||normName(nm).replace(/ة/g,'ه').split(' ').every(w=>/^(م|ع|عدد|رقم|(ال)?اسم|(ال)?(طالبه|طالب|طالبات|طلاب)|(ال)?رباعي|رباعيا|التوقي|التوقيع|ملاحظات|الملاحظات)$/.test(w)))return;if(nm.includes('؟'))bad++;g.rows.push({r:x.r,p:pi+1});g.pages.add(pi+1)})})
  groups.forEach(g=>{const si=g.labels.findIndex((t,k)=>k!==g.ni&&g.rows.length&&g.rows.every(x=>/^[0-9٠-٩]{1,4}$/.test(x.r[k]||'')))
   g.si=si;if(si>=0){const seen=new Set();g.rows=g.rows.sort((a,b)=>+toLatin(a.r[si])-+toLatin(b.r[si])).filter(x=>{const k=toLatin(x.r[si])+'|'+normName(x.r[g.ni]);if(seen.has(k))return false;seen.add(k);return true})}})
+ if(!groups.some(g=>g.rows.length)){groups.length=0;groups.push(...pdfBare(pages))}
  const ck=g=>{const n=parseInt(toLatin(g.cls),10);return isNaN(n)?1e6:n}
  return {groups:groups.filter(g=>g.rows.length).sort((a,b)=>ck(a)-ck(b)||String(a.grade).localeCompare(b.grade,'ar')),bad}}
 async function pdfRead(buf){const D=await pdfDoc(buf),P=pdfPages(D);if(!P.length)throw new Error('pdfnot')
@@ -3433,7 +3449,7 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-1700'
+const MIYAR_VERSION='2026.12.28-1930'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4?v=4',poster:'video/miyar-intro-poster.jpg?v=4',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
