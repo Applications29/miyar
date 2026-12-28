@@ -305,7 +305,7 @@ table{border-collapse:separate;border-spacing:0;width:100%}
 .grid input{width:52px;height:34px;text-align:center;padding:3px;border-radius:7px;direction:ltr;font-weight:700}
 .grid input.nmi{width:190px;text-align:right;direction:rtl;font-weight:500}.grid td.nmq{min-width:230px}.grid .nmt{display:block;font-weight:600;white-space:nowrap;padding:0 4px}
 .grid input:placeholder-shown:not(.nmi){background:#FFFBEA;border:1px dashed #E2C06A}
-.grid input.bad{border:1.5px solid #C8394E;background:#FDEDF0}
+.grid input.rej{border:1.5px dashed #C8394E;background:#FDEDF0}.grid input.bad{border:1.5px solid #C8394E;background:#FDEDF0}
 .grid input.low{color:#9B2C3F;background:#FFF7F8;border-color:#EDC9D0}
 .grid tr.abs td{background:#F5F6F8!important;color:#98A5B0}.grid tr.abs input{opacity:.4}
 .grid .pc{min-width:70px;direction:ltr}.grid .gd{min-width:86px}.grid .tot{font-weight:800;min-width:60px}.grid .stc{min-width:150px}
@@ -579,7 +579,7 @@ const uid=()=>'x'+Math.random().toString(36).slice(2,10)
 const sum=a=>a.reduce((x,y)=>x+y,0)
 const isNum=v=>typeof v==='number'&&Number.isFinite(v)
 const clone=x=>JSON.parse(JSON.stringify(x))
-const r2=x=>Math.round(x*100)/100
+const r2=x=>(x<0?-1:1)*Math.round(Math.abs(x)*100+1e-4)/100
 const nf=x=>isNum(x)?String(r2(x)):'—'
 const pf=x=>isNum(x)?'\u2066'+r2(x)+'%\u2069':'—'
 const AR='٠١٢٣٤٥٦٧٨٩',FA='۰۱۲۳۴۵۶۷۸۹'
@@ -607,7 +607,7 @@ function fitPreview(){document.querySelectorAll('.pview').forEach(v=>{const cs=g
   if(!wr){wr=document.createElement('div');wr.className='sfit';sh.parentElement.insertBefore(wr,sh);wr.appendChild(sh)}
   Object.assign(wr.style,{width:W*f+'px',height:H*f+'px'});sh.style.transform=`scale(${f})`})})}
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fitSheets,120)})
-function parseMark(s){s=toLatin(s).trim().replace(/[٫,،]/g,'.');if(s==='')return '';if(/غ/.test(s))return 'abs';if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
+function parseMark(s){s=toLatin(s).trim().replace(/[٫,،]/g,'.').replace(/^(\d+)\.$/,'$1');if(s==='')return '';if(/غ/.test(s))return 'abs';if(!/^(\d+(\.\d+)?|\.\d+)$/.test(s))return NaN;return parseFloat(s)}
 const normName=x=>toLatin(String(x||'')).trim().replace(/[\u064b-\u065f\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ')
 const shortGrade=g=>String(g||'').replace(/^الصف\s+/,'')
 
@@ -1375,15 +1375,15 @@ function bindGrid(){const g=$('.grid');if(!g)return
   if(/^[0-9٠-٩.]$/.test(ev.key)){ev.preventDefault();gridSet(b,parseMark(ev.key))}})
  g.addEventListener('focusin',ev=>{if(ev.target.tagName==='INPUT'&&!ev.target.classList.contains('nmi')){const t=ev.target,v=t.value;setTimeout(()=>{try{if(t.value===v&&document.activeElement===t)t.select()}catch{}},0)}})
  g.addEventListener('input',ev=>{const t=ev.target;if(t.tagName!=='INPUT'||t.classList.contains('nmi'))return;const {e,st,q}=cellRef(t),v=parseMark(t.value),max=e.mode==='quick'?totalOf(e):+q.max
-  GAB=0
+  GAB=0;t.classList.remove('rej')
   if(v==='abs'){const r0=+t.dataset.r;st.absent=true;st.done=true;save();rerender();const n=$$('.grid input:not(:disabled):not(.nmi)').find(x=>+x.dataset.r>r0);if(n){n.focus();n.select();GAB=Date.now()}toast(`سُجّل الغياب`);return}
   if(v===''){if(e.mode==='quick')st.score='';else st.marks[q.id]='';t.className=t.classList.contains('sc')?'sc':''}
-  else if(isNaN(v)||v<0||v>max){t.classList.add('bad');return}
+  else if(isNaN(v)||v<0||v>max){t.classList.add('bad');if(e.mode==='quick')st.score='';else st.marks[q.id]='';updRow(st);save();return}
   else{if(e.mode==='quick')st.score=v;else st.marks[q.id]=v;t.classList.remove('bad');t.classList.toggle('low',e.mode==='detailed'&&v<max)}
   st.done=true;updRow(st);save()})
  g.addEventListener('change',ev=>{const t=ev.target;if(!t.classList.contains('nmi'))return;const {st}=cellRef(t);st.name=t.value.trim();save()})
  g.addEventListener('focusout',ev=>{const t=ev.target;if(t.tagName!=='INPUT'||t.classList.contains('nmi')||!ex()||!clsOf(ex(),UI.ecls))return;const {e,st,q}=cellRef(t);if(!st||e.mode!=='quick'&&!q)return;const cur=e.mode==='quick'?st.score:st.marks[q.id],max=e.mode==='quick'?totalOf(e):+q.max
-  if(t.classList.contains('bad')){toast(`القيمة «${t.value}» غير مقبولة: الدرجة بين 0 و${nf(max)}، أو «غ» للغياب.`);t.classList.remove('bad')}
+  if(t.classList.contains('bad')){toast(`القيمة «${t.value}» غير مقبولة: الدرجة بين 0 و${nf(max)}، أو «غ» للغياب. لم تُسجَّل أي درجة في هذه الخانة.`);t.classList.remove('bad');t.classList.add('rej')}
   t.value=isNum(cur)?nf(cur):''})
  g.addEventListener('keydown',ev=>{const t=ev.target;if(t.tagName!=='INPUT')return;const e=ex()
   const vert=(d)=>{let r=+t.dataset.r,n;do{r+=d;n=$(`.grid input[data-r="${r}"][data-c="${t.dataset.c}"]`)}while(n&&n.disabled);if(n){n.focus();n.select()}}
@@ -3432,7 +3432,7 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-1540'
+const MIYAR_VERSION='2026.12.28-1600'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
 const VID={src:'video/miyar-intro.mp4?v=4',poster:'video/miyar-intro-poster.jpg?v=4',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
