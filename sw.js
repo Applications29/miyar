@@ -1,6 +1,6 @@
 /* مِعيار: يحفظ نسخة من البرنامج على الجهاز ليعمل دون إنترنت، ويجلب أحدث نسخة عند توفر الاتصال */
-// NEWS: عرض أبسط للفيديو التعريفي دون شريط علوي.
-const CACHE='miyar-2026.12.28-1515'
+// NEWS: فيديو تعريفي يملأ الشاشة، وبطاقة «استكملي من حيث توقفتِ» أقصر وتختفي بعد إنهاء التقرير.
+const CACHE='miyar-2026.12.28-1540'
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png']
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))})
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))})

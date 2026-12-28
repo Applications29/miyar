@@ -113,7 +113,8 @@ body.touring main{padding-bottom:70vh}
 .fp-resume .rs-a{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 @media screen and (min-width:761px){.fp-hero.has-vid.has-res{padding-top:22px;padding-bottom:134px;grid-template-columns:minmax(0,1fr) minmax(0,.66fr)}.has-res+.fp-cards .fp-card{padding-top:20px;padding-bottom:18px;gap:12px}.has-res+.fp-cards .fp-ill{width:140px}}
 @media (max-width:980px){.fp-resume{grid-template-columns:1fr auto;margin-inline:16px}.fp-resume .rs-h{grid-column:1/-1;border:0;padding:0}.fp-resume .rs-a{flex-direction:column;align-items:stretch}}
-@media (max-width:760px){.fp-resume{grid-template-columns:1fr;margin:12px 8px 0;padding:12px 14px;gap:8px}.fp-resume .rs-a{flex-direction:row}.fp-resume .rs-a .btn{flex:1 1 100%;justify-content:center}}
+.fp-resume{position:relative;padding-inline-end:52px}.fp-resume .rs-x{position:absolute;top:50%;inset-inline-end:8px;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:#6A7D88;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer}.fp-resume .rs-x:hover{background:#F1F4F6}.fp-resume .rs-x:focus-visible{outline:3px solid var(--petrol)}
+@media (max-width:760px){.fp-resume{display:flex;align-items:center;margin:12px 8px 0;padding:8px 14px 8px 48px;gap:10px}.fp-resume .rs-h{display:none}.fp-resume .rs-b{flex:1}.fp-resume .rs-l1 span,.fp-resume .rs-l2{display:none}.rs-w{display:none}.fp-resume .rs-b b{font-size:.86rem;font-weight:600;line-height:1.5;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.fp-resume .rs-l1{display:block;min-width:0}.fp-resume .rs-a{flex:none;flex-direction:row}.fp-resume .rs-a .btn+.btn{display:none}.fp-resume .rs-a .btn{min-height:40px;padding:6px 14px;font-size:.9rem}.fp-resume .rs-x{inset-inline-end:4px}}
 .flash{animation:flash 2.4s ease-out}@keyframes flash{0%,55%{background:#FFF1CC;box-shadow:inset 0 0 0 2px #E3AC4C}100%{background:transparent;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.flash{animation:none;background:#FFF1CC}}
 .rv-sum{display:flex;gap:10px;flex-wrap:wrap}.rv-sum span{border-radius:10px;padding:6px 12px;font-size:.92rem;background:#F3F7FA}.rv-sum b{font-size:1.1rem;margin-inline-end:4px}
@@ -837,6 +838,7 @@ function render(){
  abar(p,e)
  ;({home:pHome,archive:pArchive,roster:pRoster,setup:pSetup,entry:pEntry,results:pResults,diag:pDiag,plan:pPlan,reports:pReports,compare:pCompare,settings:pSettings})[p]()
  fitSheets();if(p==='settings'&&typeof bindPick==='function')bindPick()
+ if(p==='reports'&&e&&workComplete(e))finMark(e)
  if(WORK.includes(p)&&e)markRes(p==='entry'?{page:p,cls:UI.ecls,...(RPOS&&RPOS.exam===e.id&&RPOS.cls===UI.ecls?{}:{cell:'',row:0}),y:0}:{page:p,y:0,...(p==='reports'?{rtype:UI.rtype}:{})})
  if(UI.after){const f=UI.after;UI.after=null;setTimeout(f,0)}
  tourHook(p)
@@ -953,14 +955,21 @@ function firstEmpty(e,cls){cls=cls||(e&&e.classes)||[];if(!e||!cls.length)return
  for(const c of cls)for(const s of c.students){if(s.absent)continue
   if(Q){if(!isNum(s.score))return {c,s,k:'s-'+s.id}}else{const q=qs.find(q=>!isNum(s.marks[q.id]));if(q)return {c,s,k:`g-${s.id}-${q.id}`}}}
  return null}
-function resumeCard(m){const e=resumeExam();if(!e)return ''
+/* تختفي البطاقة بعد طباعة التقرير أو تصديره، أو عند فتح التقارير والعمل مكتمل، أو بزر الإخفاء، وتعود إذا تغيّرت درجات التحليل أو مهاراته */
+const srt=o=>o&&typeof o==='object'?Object.keys(o).sort().map(k=>[k,srt(o[k])]).filter(x=>!(Array.isArray(x[1])&&!x[1].length)&&x[1]!==''&&x[1]!=null):typeof o==='boolean'?+o:o,FINK=RSK+'-fin',workSig=e=>{const d=dgR(e);return crc32(new TextEncoder().encode(JSON.stringify([+e.total||0,e.classes.map(c=>[c.id,c.students.map(s=>[s.id,isNum(s.score)?s.score:'',!!s.absent,srt(s.marks)])]),d.skills.map(k=>[k.id,k.name]),srt(d.x),srt(d.post)])))}
+function finGet(){try{return JSON.parse(localStorage.getItem(FINK)||'{}')||{}}catch{return {}}}
+function finMark(e){if(!e)return;const m=finGet();m[e.id]=workSig(e);const o={};Object.keys(m).filter(id=>S.exams.some(x=>x.id===id)).forEach(id=>o[id]=m[id]);try{localStorage.setItem(FINK,JSON.stringify(o))}catch{}}
+const finDone=e=>finGet()[e.id]===workSig(e)
+function workComplete(e){const g=gstats(listOf(e));return g.enrolled>0&&g.n>0&&!firstEmpty(e)&&(!isSk(e)||dgCalc(e).ready)}
+function resumeHide(){finMark(resumeExam());render();toast('أُخفيت البطاقة. التحليل محفوظ في صفحة «التحليلات».')}
+function resumeCard(m){const e=resumeExam();if(!e||finDone(e))return ''
  const r=RPOS&&RPOS.exam===e.id?RPOS:null,PN={setup:'إعداد التحليل',entry:'رصد الدرجات',results:'النتائج',diag:'المهارات',plan:'المعالجة',reports:'التقارير'},c=r&&r.cls?clsOf(e,r.cls):null
  const where=r?[PN[r.page]||'',r.page==='entry'&&c?classLabel(e,c):'',r.page==='entry'&&r.row?'السطر '+r.row:''].filter(Boolean).join(' · '):''
  const g=gstats(listOf(e)),done=g.n+g.abs,F=firstEmpty(e)
  return `<section class="fp-resume" aria-labelledby="rsH"><div class="rs-h">${ico('clock',22)}<h2 id="rsH">${m?'استكمل من حيث توقفت':'استكملي من حيث توقفتِ'}</h2></div>
  <div class="rs-b"><div class="rs-l1"><b>${[e.subject,shortGrade(e.grade),e.period].filter(Boolean).map(esc).join(' · ')}</b><span>${where?'آخر موضع: '+esc(where)+' · '+ago(r.at):'آخر تعديل: '+ago(e.updatedAt)}</span></div>
  ${g.enrolled?`<div class="rs-l2"><div class="rs-p" role="progressbar" aria-label="نسبة الرصد" aria-valuenow="${Math.round(done*100/g.enrolled)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(done*100/g.enrolled)}%"></i></div><small>المرصود ${done} من ${g.enrolled}${F?'':' · اكتمل الرصد'}</small></div>`:''}</div>
- <div class="rs-a"><button class="btn primary" onclick="resumeWork()">متابعة العمل ${ico('next',17)}</button>${F?`<button class="btn sm" onclick="gotoFirstEmpty()">الانتقال إلى أول درجة غير مرصودة</button>`:''}</div></section>`}
+ <div class="rs-a"><button class="btn primary" onclick="resumeWork()">متابعة<span class="rs-w">العمل</span> ${ico('next',17)}</button>${F?`<button class="btn sm" onclick="gotoFirstEmpty()">الانتقال إلى أول درجة غير مرصودة</button>`:''}</div><button type="button" class="rs-x" aria-label="إخفاء بطاقة المتابعة" title="إخفاء" onclick="resumeHide()">${ico('x',18)}</button></section>`}
 function flashEl(el){const t=el.closest('td')||el;t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),2600)}
 function focusCell(k){const el=k&&document.querySelector(`[data-k="${CSS.escape(k)}"]`);if(!el||el.disabled)return false;el.scrollIntoView({block:'center',inline:'center'});el.focus({preventScroll:true});flashEl(el);return true}
 function resumeWork(){const e=resumeExam();if(!e)return;const r=RPOS&&RPOS.exam===e.id?RPOS:null
@@ -2589,7 +2598,8 @@ function pReports(){
  bindNotes();bindDgPara()
 }
 const inFrame=(()=>{try{return window.self!==window.top}catch{return true}})()
-function printRep(){if(!inFrame)return window.print()
+function printRep(){finMark(ex())
+ if(!inFrame)return window.print()
  let ok=false;const h=()=>{ok=true};window.addEventListener('beforeprint',h);try{window.print()}catch{}
  setTimeout(()=>{window.removeEventListener('beforeprint',h);if(!ok)modal('الطباعة وحفظ PDF',`<p>المعاينة تمنع نافذة الطباعة. والزر يعمل عند فتح البرنامج في المتصفح مباشرة:</p><ol style="margin:10px 0 0;padding-inline-start:20px;line-height:2"><li>${gw('افتحي','افتح')} ملف البرنامج أو رابطه في Chrome أو Edge.</li><li>${gw('اضغطي','اضغط')} «طباعة أو حفظ PDF».</li><li>${gw('اختاري','اختر')} الطابعة، أو «حفظ بتنسيق PDF».</li></ol><div class="row mt"><button class="btn primary" onclick="dialog.close()">حسنًا</button></div>`)},300)}
 function setRType(t){UI.rtype=t;rerender()}
@@ -2707,7 +2717,7 @@ const p2=x=>isNum(x)?r2(x):''
 function gradeRows(e,classes){const rows=[H(['الصف والفصل','م',T('nameOf'),'الدرجة','النسبة %','التقدير','الحالة'])];classes.forEach(c=>c.students.forEach((s,i)=>{const R=res(e,s);rows.push([classLabel(e,c),i+1,s.name||'',R.state==='rec'?R.s:'',R.state==='rec'?p2(R.pct):'',R.state==='rec'?GR[R.g].k:'',R.state==='rec'?'مرصودة':R.state==='abs'?T('absent1'):T('notRec1')])}));return rows}
 function summaryRows(groups,showSub){const rows=[H(['الصف والفصل',T('enrolledP'),'المرصودة',T('absentP'),T('notRecP'),...GR.map(g=>g.k),'متوسط النسبة %'])],line=(l,G,s)=>[{v:l,s},{v:G.enrolled,s},{v:G.n,s},{v:G.abs,s},{v:G.none,s},...G.c.map(v=>({v,s})),{v:p2(G.mean),s}];let all=[]
  groups.forEach(({e,classes})=>{classes.forEach(c=>{const L=listOf(e,[c]);all=all.concat(L);rows.push(line(classLabel(e,c),gstats(L)))});if(showSub)rows.push(line('إجمالي '+e.grade,gstats(listOf(e,classes)),'b'))});rows.push(line('إجمالي كل الفصول',gstats(all),'t'));return rows}
-function exportXlsx(){const e=ex(),t=UI.rtype;let sheets=[],name=''
+function exportXlsx(){const e=ex(),t=UI.rtype;finMark(e);let sheets=[],name=''
  if(t==='diag'){sheets=dgXlsx(e,UI.rcls);name=`مِعيار - التشخيص والخطة - ${examLabel(e)}`}
  else if(t==='missing'){const A=analyze(e,UI.rcls),rows=missingRows(A);sheets=[{name:'المهارات المفقودة',rows:[H(['الفصل',T('nameOf'),'المهارات المفقودة','العدد']),...rows.map(r=>[r.c.name,stName(r),r.miss.join('، '),r.miss.length])],widths:[9,30,80,8]}];name=`مِعيار - المهارات المفقودة - ${examLabel(e)}`}
  else if(t==='skills'){const A=analyze(e,UI.rcls);sheets=[{name:'المهارات',rows:[H(['المهارة','الأسئلة','عدد الأسئلة',T('masteredP'),'تعزيز','علاج','المحللون','نسبة الإتقان %','نسبة الفاقد %','التصنيف']),...[...A.skills].filter(s=>s.n).sort((a,b)=>a.pct-b.pct).map(s=>[s.sk.name,s.items.map(q=>q.label).join('، '),s.items.length,s.lv[0].length,s.lv[1].length,s.lv[2].length,s.n,p2(s.pct),p2(100-s.pct),SK[s.g].k])],widths:[36,18,11,11,9,9,11,13,13,16]},
@@ -3312,7 +3322,7 @@ function studentReport(e,c,r,need){const acts=S.settings.actions
  ${rInfo([[T('nameOf'),stName(r)],['الفصل',c.name],['المادة',e.subject],['الصف',shortGrade(e.grade)],['اسم '+T('teacher'),S.settings.teacher],['عدد المهارات المفقودة',miss.length],...yrCells(e)])}
  <table class="rtb rb"><thead><tr><th style="width:7mm">م</th><th>المهارة المفقودة</th><th style="width:16mm">المستوى قبل الخطة</th><th>الإجراءات المنفذة</th><th style="width:18mm">درجة إعادة القياس</th><th style="width:19mm">المستوى بعد الخطة</th><th style="width:21mm">النتيجة</th></tr></thead><tbody>${body}</tbody></table>
  ${rFoot(e.demo)}</section>`}
-function printPlan(){const t=document.title,r=UI.pview==='student'&&UI.pst!=='all'?$('.pview .info span'):null
+function printPlan(){finMark(ex());const t=document.title,r=UI.pview==='student'&&UI.pst!=='all'?$('.pview .info span'):null
  if(r)document.title='تقرير المهارات المفقودة - '+r.textContent
  window.print();setTimeout(()=>{document.title=t},800)}
 function setPSt(v){UI.pst=v;rerender()}
@@ -3422,9 +3432,9 @@ ${S.settings.adv?` <li><b>التحليل التفصيلي من السريع (خ�
  <li><b>النتائج والتقارير:</b> تقرير الفصل، وملخص الصف، والملخص الإجمالي، والفاقد المهاري. الطباعة أو PDF أو Excel.</li>
 ${S.settings.adv?` <li><b>المعالجة (التفصيلي):</b> تُحدَّد الإجراءات العلاجية لكل مهارة مرة واحدة في جدول المهارات، فتظهر في بطاقة الخطة أمام كل من يحتاج علاجًا، ويمكن استثناء ${T('one')} بنقر مربعها. ثم درجة إعادة القياس لعرض المستوى قبل الخطة وبعدها. الإجراءات تُعدَّل من الإعدادات.</li>`:''}
  <li><b>المقارنة:</b> بين فترتين للمادة والصف نفسيهما.</li></ol>${note('البيانات في متصفح هذا الجهاز فقط. تُحفظ نسخة احتياطية بعد كل رصد من صفحة الإعدادات، ويمكن حفظها في مجلد OneDrive على الحاسب.','warn')}<div class="row wrapr mt2" style="gap:8px"><button class="btn soft sm" onclick="dialog.close();startTour('welcome')">${ico('book',16)}الجولة التعريفية</button>${TPAGES.includes(page())&&(ex()||page()==='roster')?`<button class="btn sm" onclick="dialog.close();startTour(page())||toast('لا توجد إرشادات متاحة في هذه الصفحة الآن')">إرشادات هذه الصفحة</button>`:''}</div><div class="row mt between"><button class="btn primary" onclick="dialog.close()">تم</button><small>الإصدار ${MIYAR_VERSION}</small></div>`)}
-const MIYAR_VERSION='2026.12.28-1515'
+const MIYAR_VERSION='2026.12.28-1540'
 /* الفيديو التعريفي: ملف اختياري بجانب البرنامج. يظهر عنصره فقط إذا وُجد الملف، ولا يُحمَّل إلا عند الضغط */
-const VID={src:'video/miyar-intro.mp4?v=3',poster:'video/miyar-intro-poster.jpg?v=3',ok:false,hide:false}
+const VID={src:'video/miyar-intro.mp4?v=4',poster:'video/miyar-intro-poster.jpg?v=4',ok:false,hide:false}
 const PLAYI=s=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.9-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"/></svg>`
 /* لإخفاء الفيديو التعريفي مؤقتًا: hide:true */
 function checkVideo(){if(VID.hide||VID.ok||!/^https?:$/.test(location.protocol)||navigator.onLine===false)return
